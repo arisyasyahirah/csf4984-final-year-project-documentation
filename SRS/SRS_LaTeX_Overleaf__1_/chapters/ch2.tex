@@ -1,0 +1,73 @@
+\chapter{Requirements Elicitation and Validation}
+\label{ch:elicitation}
+This chapter records where the requirements came from and what was done to check them. It reports only evidence that exists. The comparison with Google Maps, Moovit and MyRapid PULSE is in SPMP Chapter 2.
+
+\section{Requirement Sources}
+\begin{singlespace}\small
+\begin{longtable}{@{}P{0.100\textwidth}P{0.550\textwidth}P{0.220\textwidth}@{}}
+\caption{Requirement sources}\label{tab:sources}\\
+\toprule ID & Source & Date or version \\\midrule
+\endfirsthead
+\toprule ID & Source & Date or version \\\midrule
+\endhead
+SRC-01 & Google Form questionnaire, 45 anonymous responses from rail users & 25 Nov 2026 \\
+SRC-02 & Functional requirements list & Draft v4, 2 Nov 2026 \\
+SRC-03 & SPMP scope (1.5), coverage (1.5.2) and specification (3.2) & Interim 1, 12 Nov 2026 \\
+SRC-04 & Prasarana rapid-rail-kl GTFS Static feed, data.gov.my & Accessed 11 Nov 2026 (SPMP) \\
+\bottomrule
+\end{longtable}\end{singlespace}
+\subsection{Stakeholders}
+Rail users in four self-described groups (see 2.2) and the Train Manager role.
+
+\subsection{Documents}
+SRC-02 to SRC-04.
+
+\subsection{Existing Systems}
+Compared in SPMP Chapter 2. In the questionnaire, respondents said they plan trips with Google Maps (14 of 45), by following signs (13), by asking a friend or family member (7), and with MyRapid PULSE, Moovit, Waze, Grab or ChatGPT.
+
+\section{Elicitation Techniques}
+\subsection{Supporting Technique: Questionnaire (SRC-01)}
+Shared on 25 November 2026, 45 responses. Purpose: find where riders get confused, what they use now, which features they would use and how they feel about an AI guide. Self-described skill: first time or almost never 10, tourist 10, regular 18, rail pro 7. The summary is in Appendix~\ref{app:evidence}.
+
+\subsection{Document Analysis (SRC-02 to SRC-04)}
+The FR list gave the first 18 requirements. FR-1900 to FR-2100 were added by the developer on 8 December 2026 and are not in the FR list. The SPMP gave the nine scope items, the coverage and the technology constraints. The GTFS data gave the station-name and interchange constraints (A-01, A-02).
+
+\subsection{Conversational Technique: Interviews}
+The SPMP Gantt chart plans interviews with representative users (preparation 17 Nov, interviews 18 and 19 Nov, analysis 22 Nov 2026). No interview evidence is included in this draft. Add it as a new SRC ID when it is available.
+
+\section{Findings and Requirement Derivation}
+\begin{singlespace}\small
+\begin{longtable}{@{}P{0.100\textwidth}P{0.500\textwidth}P{0.270\textwidth}@{}}
+\caption{Elicitation findings and resulting requirements}\label{tab:findings}\\
+\toprule Source & Finding or evidence & Resulting IDs \\\midrule
+\endfirsthead
+\toprule Source & Finding or evidence & Resulting IDs \\\midrule
+\endhead
+SRC-03 & Nine in-scope items FT-01 to FT-09 (SPMP 1.5.1). & UC-01 to UC-06; FR-100 to FR-2100 \\
+SRC-03 & Languages are English and Malay (SPMP 1.5.2). 1 of 45 respondents also asked for Malay. & NFR-005 \\
+SRC-03 & Mobile-friendly web application for current Chrome and Edge (SPMP 3.2). & NFR-006 \\
+SRC-03 & The assistant never chooses the route. If it is unavailable, the manual planner is used (SPMP 1.3). & FR-1000; NFR-007; NFR-008 \\
+SRC-04 & No transfers file. Station names differ per line. & FR-400, FR-600 (A-01, A-02) \\
+SRC-01 & 26 of 45 said changing lines at an interchange is where they get confused. & UC-02; FR-600, FR-700 \\
+SRC-01 & 29 of 45 would use simple step-by-step directions with line changes explained. & FR-600 \\
+SRC-01 & 19 of 45 would use a best arrival station with the easiest interchange. 9 of 45 would use a walk or e-hail suggestion. & FR-700, FR-800 \\
+SRC-01 & Attitude to an AI guide: 14 yes, 18 only if they can also search routes themselves, 9 not sure, 4 no. & UC-03; FR-1000, FR-1100; NFR-007 \\
+Developer proposal (8 Dec 2026) & The Train Manager keeps the AI assistant on track by reviewing answers that users flag and by maintaining the station names it accepts. Not yet in the SPMP; the supervisor is to confirm. & UC-03; FR-1900 to FR-2100 \\
+SRC-01 & 10 of 45 want a journey history. & UC-04; FR-1200, FR-1300 \\
+SRC-01 & 6 of 45 want station notices and a user tips forum. & UC-05, UC-06; FR-900, FR-1400, FR-1500 to FR-1800 \\
+SRC-01 & 27 of 45 asked for real-time train delays. 11 of 45 asked for pictures or videos of interchanges. & Not covered. Open point 3. \\
+\bottomrule
+\end{longtable}\end{singlespace}
+\section{Validation and Prioritisation}
+Priority scheme: Must, Should, Could. All priorities and non-functional targets in this draft are \textbf{proposed} by the developer. Nothing has been approved by the supervisor or by stakeholders yet.
+
+\begin{singlespace}\small
+\begin{longtable}{@{}P{0.131\textwidth}P{0.225\textwidth}P{0.092\textwidth}P{0.422\textwidth}@{}}
+\caption{Validation record}\label{tab:validation}\\
+\toprule Date & Reviewer role & Version & Decisions and open issues \\\midrule
+\endfirsthead
+\toprule Date & Reviewer role & Version & Decisions and open issues \\\midrule
+\endhead
+26 Nov 2026 & Supervisor (planned) & 0.2 & Pending review. Open points are in Chapter 5. \\
+\bottomrule
+\end{longtable}\end{singlespace}

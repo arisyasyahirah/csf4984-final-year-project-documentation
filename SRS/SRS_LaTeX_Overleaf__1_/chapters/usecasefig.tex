@@ -1,0 +1,38 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+ uc/.style={ellipse,draw,align=center,minimum width=4.9cm,text width=4.4cm,minimum height=1.05cm,inner sep=1pt,fill=white},
+ act/.style={align=center,font=\small\bfseries}]
+\draw[thick] (3.4,-0.7) rectangle (12.1,12.6);
+\node[font=\small\bfseries] at (7.75,12.0) {\parbox{7.5cm}{\centering Smart Rail Journey Assistant\\for LRT and MRT System}};
+\node[uc] (u1) at (7.75,10.3) {UC-01\\Manage user accounts\\and registration};
+\node[uc] (u2) at (7.75,8.4) {UC-02\\Manage route searching};
+\node[uc] (u3) at (7.75,6.5) {UC-03\\Manage AI\\journey assistant};
+\node[uc] (u4) at (7.75,4.8) {UC-04\\Manage journey history};
+\node[uc] (u5) at (7.75,2.9) {UC-05\\Manage station notices\\and availability};
+\node[uc] (u6) at (7.75,0.7) {UC-06\\Manage forum};
+\newcommand{\stick}[3]{%
+ \draw (#1,#2+1.5) circle (0.22);
+ \draw (#1,#2+1.28)--(#1,#2+0.6);
+ \draw (#1-0.4,#2+1.05)--(#1+0.4,#2+1.05);
+ \draw (#1,#2+0.6)--(#1-0.3,#2);
+ \draw (#1,#2+0.6)--(#1+0.3,#2);
+ \node[act] at (#1,#2-0.45) {#3};}
+\stick{0.8}{9.0}{Guest}
+\stick{0.8}{2.6}{Registered\\user}
+\stick{14.2}{5.0}{Train\\Manager}
+\coordinate (G) at (1.2,10.0);
+\coordinate (R) at (1.2,3.7);
+\coordinate (A) at (13.8,6.0);
+\draw (G)--(u1.west);
+\draw (G)--(u2.west);
+\draw (R)--(u1.west);
+\draw (R)--(u2.west);
+\draw (R)--(u3.west);
+\draw (R)--(u4.west);
+\draw (R)--(u5.west);
+\draw (R)--(u6.west);
+\draw (A)--(u1.east);
+\draw (A)--(u5.east);
+\draw (A)--(u6.east);
+\draw (A)--(u3.east);
+\draw (A)--(u2.east);
+\end{tikzpicture}

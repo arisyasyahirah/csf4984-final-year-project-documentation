@@ -1,0 +1,30 @@
+\chapter{Summary}
+\label{ch:summary}
+The system helps first-time riders plan and follow LRT and MRT journeys in the Klang Valley. This SRS specifies the nine SPMP scope items as six use cases (accounts, route searching, AI journey assistant, journey history, station notices and availability, forum), 21 functional requirements (FR-100 to FR-2100) and 8 proposed non-functional requirements. The requirements come from the SPMP, the FR list (draft v4), the GTFS data and a 45-response questionnaire. The activity diagrams, domain model, sequence diagrams and CRUD matrix agree with the requirements.
+
+Nothing here is approved yet. The open points below affect the SDD, which starts after this document.
+
+\begin{singlespace}\small
+\begin{longtable}{@{}P{0.050\textwidth}P{0.460\textwidth}P{0.140\textwidth}P{0.220\textwidth}@{}}
+\caption{Open points}\label{tab:open}\\
+\toprule \# & Open point & Owner & Effect on design \\\midrule
+\endfirsthead
+\toprule \# & Open point & Owner & Effect on design \\\midrule
+\endhead
+1 & The use case diagram links Guest only to UC-01 and UC-02, but SPMP FT-09 says all users read forum notes (FR-1600). Confirm that guests read notes through the station page in UC-02, or add a Guest link to UC-06. & Developer & UC-06 actors, FR-1600 \\
+2 & The diagram links Train Manager to Manage user accounts, but only Train Manager login (FR-200) is specified. Decide if Train Managers also manage user accounts. & Supervisor & Possible new FR \\
+3 & 27 of 45 respondents asked for real-time delays. The SPMP uses GTFS Static and does not list this. Decide: out of scope or future work. & Supervisor & Data source, scope \\
+4 & Account deletion (FR-300): what happens to journeys, searches and forum notes. & Developer & Database delete rules \\
+5 & Train Manager accounts (FR-200): confirm they are created by the developer. & Developer & Login flow \\
+6 & Define the FR-700 weights (ride time, interchange walk, final walk), the FR-800 walk-to-e-hail threshold, the FR-500 ranking rule, and what FR-900 means by affected route and active notice. & Developer & Routing logic \\
+7 & Folders (FR-1300): cut first if workload is high. Folder rename and delete are not required. & Supervisor, Developer & SavedJourney, JourneyFolder \\
+8 & Repeating notices (FR-1400): needed or not. & Developer & StationNotice \\
+9 & Removed notes (FR-1800): record a reason and tell the user, or not. & Developer & FORUM\_NOTE \\
+10 & Add FRs for UC-02 step 2b (no route found) and UC-05 step 2a (missing field), or accept FR-400 and FR-1400 as covering them. & Developer & Error handling \\
+11 & Agree all priorities and NFR targets. & Supervisor & Test plan \\
+12 & Interviews planned in the SPMP (18 and 19 Nov): add the evidence if done. & Developer & Chapter 2 \\
+13 & FR-1900 to FR-2100 (Train Manager maintains the AI assistant) are new and are not in the SPMP wording of FT-06. Confirm with the supervisor and update the SPMP scope. & Supervisor & Scope, RTM \\
+\bottomrule
+\end{longtable}\end{singlespace}
+\textbf{Not in scope or deferred:} real-time delays, pictures or videos of interchanges (open point 3).
+

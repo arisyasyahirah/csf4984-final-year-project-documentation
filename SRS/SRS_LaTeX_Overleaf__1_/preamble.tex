@@ -1,0 +1,41 @@
+% Compile main.tex, not this package file.
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{indentfirst}
+\usepackage{titlesec}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{pdfpages}
+\usepackage{pdflscape}
+\usepackage{natbib}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric}
+\usepackage{url}
+\usepackage{multirow}
+\usepackage{setspace}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{Smart Rail Journey Assistant for LRT and MRT System}
+\titleformat*{\section}{\normalsize\bfseries}
+\titleformat*{\subsection}{\normalsize\bfseries}
+\titleformat{\chapter}[display]
+  {\normalsize\bfseries\filcenter}
+  {\MakeUppercase{\chaptername~\thechapter}}
+  {18pt}{\MakeUppercase}
+\titlespacing{\chapter}{0pt}{1cm}{24pt}
+\renewcommand*\contentsname{Table of Contents}
+\renewcommand{\bibname}{References}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}

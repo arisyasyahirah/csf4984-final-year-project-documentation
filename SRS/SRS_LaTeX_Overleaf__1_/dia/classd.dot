@@ -1,0 +1,29 @@
+digraph G {
+  rankdir=LR; nodesep=0.55; ranksep=1.1; splines=true;
+  node [shape=record, fontname="Times-Roman", fontsize=11, style=filled, fillcolor="#f7f7f7"];
+  edge [fontname="Times-Roman", fontsize=10, arrowhead=none, labeldistance=1.6, labelangle=0];
+  User [label="{User|userId\luserName\lemail\lrole\lstatus\l}"];
+  Station [label="{Station|stationId\lstationName\lalternativeNames\l}"];
+  Line [label="{Line|lineId\llineName\llineType\l}"];
+  StationNotice [label="{StationNotice|noticeId\ltitle\lmessage\lavailabilityStatus\lstartAt\lendAt\l}"];
+  SearchHistory [label="{SearchHistory|searchId\lsearchedAt\l}"];
+  JourneyFolder [label="{JourneyFolder|folderId\lfolderName\l}"];
+  SavedJourney [label="{SavedJourney|journeyId\ljourneyName\lrouteSummary\lsavedAt\l}"];
+  ForumNote [label="{ForumNote|noteId\lcontent\lcreatedAt\lupdatedAt\lisRemoved\l}"];
+  FlaggedAnswer [label="{FlaggedAnswer|flagId\lquestion\lanswer\lflaggedAt\lstatus\l}"];
+  AssistantSetting [label="{AssistantSetting|settingId\loffTopicReply\l}"];
+  User -> FlaggedAnswer [label="flags", taillabel="1", headlabel="0..*"];
+  User -> FlaggedAnswer [label="reviews (Train Manager)", taillabel="0..1", headlabel="0..*", style=dashed];
+  User -> SearchHistory [label="makes", taillabel="1", headlabel="0..*"];
+  User -> JourneyFolder [label="owns", taillabel="1", headlabel="0..*"];
+  User -> SavedJourney [label="saves", taillabel="1", headlabel="0..*"];
+  JourneyFolder -> SavedJourney [label="groups", taillabel="0..1", headlabel="0..*"];
+  User -> ForumNote [label="posts", taillabel="1", headlabel="0..*"];
+  User -> ForumNote [label="removes (Train Manager)", taillabel="0..1", headlabel="0..*", style=dashed];
+  User -> StationNotice [label="manages (Train Manager)", taillabel="1", headlabel="0..*"];
+  Station -> StationNotice [label="has", taillabel="1", headlabel="0..*"];
+  Station -> ForumNote [label="is about", taillabel="1", headlabel="0..*"];
+  Station -> Line [label="served by", taillabel="1..*", headlabel="1..*"];
+  Station -> SearchHistory [label="origin of", taillabel="1", headlabel="0..*"];
+  Station -> SavedJourney [label="start / end of", taillabel="2", headlabel="0..*"];
+}

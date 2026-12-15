@@ -1,0 +1,165 @@
+\chapter{Requirements Analysis and Traceability}
+\label{ch:analysis}
+This chapter checks the requirements of Chapter~\ref{ch:features} with analysis models. The same actor names, entity names and UC and FR IDs are used throughout. The domain model is kept at analysis level. Database tables, keys, data types and the full ERD are designed in the SDD.
+
+\section{Activity Diagrams}
+\label{sec:activity}
+There is one activity diagram for each of the six use cases. The swimlanes are the actors only: the Guest or Registered user and the Train Manager. There is no system lane. A check by the system is drawn as a decision with its guards, and a response of the system is written as what the actor sees. UC-04 has no Train Manager step, so it has one lane. Each diagram is one continuous flow with one start and one end, and it covers the two major activities of its use case. It shows the start and end points, the decisions with their guards and the exception paths from the use case flow tables. Every action carries the FR or NFR ID it supports. Where a branch returns to an earlier step, the arrow goes back to that step.
+
+\begin{figure}[p]
+\noindent Figure~\ref{fig:act1} shows the activity diagram for UC-01 Manage user accounts and registration (FR-100, FR-200). The guest registers (invalid or duplicate data loops back to the form), then logs in (wrong credentials loop back) and sees the page for the role. A Train Manager account leads to the Train Manager page.
+\par\medskip\centering
+\includegraphics[height=0.78\textheight,width=\textwidth,keepaspectratio]{dia/uc01.pdf}
+\caption{Activity diagram: UC-01 Manage user accounts and registration (FR-100, FR-200)}
+\label{fig:act1}
+\end{figure}
+\begin{figure}[p]
+\noindent Figure~\ref{fig:act2} shows the activity diagram for UC-02 Manage route searching (FR-400 to FR-900). The user enters the stations (registered users also see suggestions). Invalid stations and missing routes loop back to the input. After the directions, the flow gives the arrival station, the last-stretch option and any active notices from UC-05, which the Train Manager checks.
+\par\medskip\centering
+\includegraphics[height=0.78\textheight,width=\textwidth,keepaspectratio]{dia/uc02.pdf}
+\caption{Activity diagram: UC-02 Manage route searching (FR-400 to FR-900)}
+\label{fig:act2}
+\end{figure}
+\begin{figure}[p]
+\noindent Figure~\ref{fig:act3} shows the activity diagram for UC-03 Manage AI journey assistant (FR-1000, FR-1100, FR-1900 to FR-2100). The user asks a question. If the AI service is down the manual planner is offered. If the names are incomplete the assistant asks a follow-up question and the flow goes back to the extraction step. Off-topic questions get a fixed reply. The answer always comes from the route engine. The user can then flag the answer; the Train Manager reviews the flag, marks it fixed or no action, and updates the station names.
+\par\medskip\centering
+\includegraphics[height=0.78\textheight,width=\textwidth,keepaspectratio]{dia/uc03.pdf}
+\caption{Activity diagram: UC-03 Manage AI journey assistant (FR-1000, FR-1100, FR-1900 to FR-2100)}
+\label{fig:act3}
+\end{figure}
+\begin{figure}[p]
+\noindent Figure~\ref{fig:act4} shows the activity diagram for UC-04 Manage journey history (FR-1200, FR-1300). The user saves a journey, opens the history, then renames, groups or deletes. Cancelling a delete changes nothing.
+\par\medskip\centering
+\includegraphics[height=0.78\textheight,width=\textwidth,keepaspectratio]{dia/uc04.pdf}
+\caption{Activity diagram: UC-04 Manage journey history (FR-1200, FR-1300)}
+\label{fig:act4}
+\end{figure}
+\begin{figure}[p]
+\noindent Figure~\ref{fig:act5} shows the activity diagram for UC-05 Manage station notices and availability (FR-1400, FR-900). The Train Manager creates, updates or deletes a notice (a missing field is rejected, a delete needs confirmation). Users then see the change in route results.
+\par\medskip\centering
+\includegraphics[height=0.78\textheight,width=\textwidth,keepaspectratio]{dia/uc05.pdf}
+\caption{Activity diagram: UC-05 Manage station notices and availability (FR-1400, FR-900)}
+\label{fig:act5}
+\end{figure}
+\begin{figure}[p]
+\noindent Figure~\ref{fig:act6} shows the activity diagram for UC-06 Manage forum (FR-1500, FR-1600). A user opens a station and sees its notes. A registered user may then post a note (invalid notes are rejected) and the Train Manager may remove a note. Editing or deleting own notes (FR-1700) is in the Chapter 3 flows.
+\par\medskip\centering
+\includegraphics[height=0.78\textheight,width=\textwidth,keepaspectratio]{dia/uc06.pdf}
+\caption{Activity diagram: UC-06 Manage forum (FR-1500, FR-1600)}
+\label{fig:act6}
+\end{figure}
+\section{Domain Class Diagram}
+\label{sec:domain}
+The domain class diagram in Figure~\ref{fig:domain} shows the concepts of the system, their main attributes and how they relate, with multiplicities. It is kept at analysis level: there are no methods, controllers, data types, primary keys or foreign keys. Those belong to the SDD, where the same concepts become the ERD and the database design. Guests are not stored. The AI chat is not stored (assumption). Interchanges are derived at run time from station distance (A-01), so they are not a class. Station and line data are loaded from the GTFS feed, outside the use cases.
+
+\begin{landscape}
+\begin{figure}[htbp]
+\centering
+% --- CHANGED TO YOUR NEW PDF HERE ---
+\includegraphics[width=20cm]{image/classd_v4.pdf}
+% ------------------------------------
+\caption{Domain class diagram (FR-100 to FR-2100)}
+\label{fig:domain}
+\end{figure}
+\end{landscape}
+
+\begin{singlespace}\small
+\begin{longtable}{@{}P{0.145\textwidth}P{0.495\textwidth}P{0.230\textwidth}@{}}
+\caption{Domain classes and the requirements they support}\label{tab:domain}\\
+\toprule Class & How it supports the requirements & Requirements \\\midrule
+\endfirsthead
+\toprule Class & How it supports the requirements & Requirements \\\midrule
+\endhead
+User & Registered users and Train Managers. role separates them. A password is stored hashed (NFR-002). & FR-100, FR-200, FR-300 \\
+Station & Official station list used to validate names and build routes. It also holds the spelling variants of each name that the assistant accepts. & FR-400, FR-600, FR-700, FR-2100 \\
+Line & An LRT, MRT or monorail line. A station can be on many lines and a line has many stations. & FR-600, FR-700 \\
+StationNotice & Train Manager notice or availability status for one station, with start and end time so it can expire. & FR-900, FR-1400 \\
+SearchHistory & A registered user's past searches, used to rank suggestions. & FR-500 \\
+JourneyFolder & A user's folder for saved journeys. & FR-1300 \\
+SavedJourney & A saved journey between two stations. The folder is optional. & FR-1200, FR-1300 \\
+ForumNote & A user's note about one station. Train Manager removal sets isRemoved. & FR-1500 to FR-1800 \\
+AssistantQuery & A question a registered user asked the assistant and the answer it gave, with a flag status (open, fixed, no action) set when the user flags it. Reviewed by a Train Manager. & FR-1000, FR-1900, FR-2000 \\
+\bottomrule
+\end{longtable}\end{singlespace}
+\textbf{Relationships in words.} One user makes many searches, owns many folders, saves many journeys and posts many notes. One folder groups zero or many journeys, and a journey is in at most one folder. One station has many notices and many notes. A station is served by one or more lines and a line serves one or more stations. Searches and saved journeys each point to an origin station and, for saved journeys, a destination station. A Train Manager (a User) manages many notices, may remove many notes and reviews many flagged answers. A registered user asks many assistant questions and may flag the answers. A Train Manager reviews many flagged questions and maintains many station names.
+
+\section{System Sequence Diagrams}
+There is one system sequence diagram for each use case. Each shows the messages between the actors and the system for the use case, with loops for retries and alt blocks for the alternative paths. Figure~\ref{fig:ssd1} to Figure~\ref{fig:ssd6} cover UC-01 to UC-06.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{dia/ssd1.pdf}
+\caption{System sequence diagram: UC-01 Manage user accounts and registration (FR-100, FR-200)}
+\label{fig:ssd1}
+\end{figure}
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{dia/ssd2.pdf}
+\caption{System sequence diagram: UC-02 Manage route searching (FR-400 to FR-900)}
+\label{fig:ssd2}
+\end{figure}
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{dia/ssd3.pdf}
+\caption{System sequence diagram: UC-03 Manage AI journey assistant (FR-1000, FR-1100, FR-1900 to FR-2100)}
+\label{fig:ssd3}
+\end{figure}
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{dia/ssd4.pdf}
+\caption{System sequence diagram: UC-04 Manage journey history (FR-1200, FR-1300)}
+\label{fig:ssd4}
+\end{figure}
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{dia/ssd5.pdf}
+\caption{System sequence diagram: UC-05 Manage station notices and availability (FR-1400, FR-900)}
+\label{fig:ssd5}
+\end{figure}
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{dia/ssd6.pdf}
+\caption{System sequence diagram: UC-06 Manage forum (FR-1500, FR-1600)}
+\label{fig:ssd6}
+\end{figure}
+\clearpage
+\section{CRUD Matrix}
+C create, R read, U update, D delete. A dash means no interaction.
+
+\begin{singlespace}\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}P{0.160\textwidth}P{0.076\textwidth}P{0.076\textwidth}P{0.076\textwidth}P{0.076\textwidth}P{0.076\textwidth}P{0.076\textwidth}P{0.076\textwidth}P{0.076\textwidth}P{0.076\textwidth}@{}}
+\caption{CRUD matrix: use cases against domain classes}\label{tab:crud}\\
+\toprule Use case & User & Station & Line & Station Notice & Search History & Journey Folder & Saved Journey & Forum Note & Assistant Query \\\midrule
+\endfirsthead
+\toprule Use case & User & Station & Line & Station Notice & Search History & Journey Folder & Saved Journey & Forum Note & Assistant Query \\\midrule
+\endhead
+UC-01 Manage user accounts and registration & C,R,U,D & --- & --- & --- & --- & --- & --- & --- & --- \\
+UC-02 Manage route searching & --- & R & R & R & C,R & --- & --- & --- & --- \\
+UC-03 Manage AI journey assistant & --- & R,U & R & --- & --- & --- & --- & --- & C,R,U \\
+UC-04 Manage journey history & --- & R & --- & --- & --- & C,R & C,R,U,D & --- & --- \\
+UC-05 Manage station notices and availability & R & R & --- & C,R,U,D & --- & --- & --- & --- & --- \\
+UC-06 Manage forum & R & R & --- & --- & --- & --- & --- & C,R,U,D & --- \\
+\bottomrule
+\end{longtable}\end{singlespace}
+Every D has a requirement: User (FR-300), SavedJourney (FR-1300), StationNotice (FR-1400), ForumNote (FR-1700). Train Manager removal of a note is an update of the isRemoved attribute (FR-1800). FR-1300 does not say folders can be renamed or deleted, so none is shown (open point 7). What happens to a deleted user's other records is open point 4.
+
+\section{Requirement Coverage and RTM Link}
+Every use case has at least one FR and every FR maps to one use case step: UC-01 FR-100 to FR-300, UC-02 FR-400 to FR-900, UC-03 FR-1000, FR-1100 and FR-1900 to FR-2100, UC-04 FR-1200 and FR-1300, UC-05 FR-1400 (and FR-900), UC-06 FR-1500 to FR-1800. Two exceptions have no FR yet: UC-02 step 2b and UC-05 step 2a (open point 10). The full RTM is the separate file RTM\_Smart\_LRT\_Guide\_v6.xlsx. It reuses the IDs above and links them to design, implementation and test evidence as the project develops. Its SRS reference column now points to the sections and figures of this document. No requirement is marked designed, implemented or passed. The AI-use declaration (SPMP Gantt, January 2027) will be recorded alongside the implementation evidence.
+
+\section{Consistency and Validation Review}
+\begin{singlespace}\small
+\begin{longtable}{@{}P{0.430\textwidth}P{0.460\textwidth}@{}}
+\caption{Consistency and validation review}\label{tab:review}\\
+\toprule Check & Result in this draft \\\midrule
+\endfirsthead
+\toprule Check & Result in this draft \\\midrule
+\endhead
+Scope, actors, use case diagram, SPMP scope and FR catalogue agree & Agree, except Guest has no link to Manage forum while FR-1600 lets all users read notes (open point 1). \\
+Every ID is unique and stable and every referenced ID exists & Yes. \\
+Success, alternate and exception paths have clear outcomes & Yes. Two exceptions have no FR (open point 10). \\
+Requirements state observable behaviour and acceptance criteria & Yes. Thresholds in FR-700, FR-800 and FR-500 are still to be defined (open point 6). \\
+NFRs have a metric or check and a verification method & Yes. Targets are proposed (open point 11). \\
+CRUD agrees with the domain model and the flows & Yes. \\
+Decisions and open issues are recorded with owners & Yes, see Chapter 5. \\
+\bottomrule
+\end{longtable}\end{singlespace}
