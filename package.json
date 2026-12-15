@@ -1,0 +1,20 @@
+{
+  "name": "fyp-documents",
+  "version": "1.0.0",
+  "description": "Final Year Project documentation and LaTeX files",
+  "main": "index.js",
+  "scripts": {
+    "autopush": "git add . && (git diff --cached --quiet || git commit -m \"Auto-commit: update FYP documents\") && git push origin main"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arisyasyahirah/csf4984-final-year-project-documentation.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/arisyasyahirah/csf4984-final-year-project-documentation/issues"
+  },
+  "homepage": "https://github.com/arisyasyahirah/csf4984-final-year-project-documentation#readme"
+}
