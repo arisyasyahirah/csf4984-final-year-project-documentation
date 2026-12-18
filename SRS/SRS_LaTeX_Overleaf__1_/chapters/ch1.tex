@@ -1,0 +1,120 @@
+\chapter{Introduction}
+\label{ch:introduction}
+\section{Purpose and Intended Audience}
+This Software Requirements Specification (SRS) defines what the Smart Rail Journey Assistant 
+for LRT and MRT System must do. This is version 1.0 of the SRS for CSF4984 Final Year Project I, Session 2026/2027.
+Several audiences will use it to understand what the system must do.
+The student developer will use it to design, implement and test the system.
+The supervisor willuse it to check that the requirements are complete, consistent and feasible.
+The rail users as steakholders will use it to check that the system meetes their needs.
+The SRS is also the reference for the Software Design Description (SDD), 
+the Requirements Tracebility Matrix (RTM) and the Test Plan.
+
+\section{Scope and System Context}
+Problem
+
+Rail users in the Klang Valley travel on several LRT, MRT and monorail lines that meet at interchange stations. 
+Station names differ between lines, interchanges can be hard to follow and information about station problems is not easy to find. 
+General map applications give a route but dosen't explain abt the interchange itself.
+
+Objectives
+
+The objectives of the project as set in the SPMP are 
+to identify the journey problems of LRT and MRT users in the Klang valley and define the functional requirements of the system, 
+to design a hybrid journey 
+
+\begin{singlespace}\small
+\begin{longtable}{@{}P{0.457\textwidth}P{0.147\textwidth}P{0.266\textwidth}@{}}
+\caption{Scope items mapped to use cases and requirements}\label{tab:scope}\\
+\toprule SPMP scope item & Use case & Requirements \\\midrule
+\endfirsthead
+\toprule SPMP scope item & Use case & Requirements \\\midrule
+\endhead
+FT-01 User accounts and registration (guest, registered user, Train Manager) & UC-01 & FR-100, FR-200, FR-300 \\
+FT-02 Route search with frequent station suggestions & UC-02 & FR-400, FR-500 \\
+FT-03 Step-by-step directions showing line changes & UC-02 & FR-600 \\
+FT-04 Recommended arrival station with the easiest interchange & UC-02 & FR-700 \\
+FT-05 Walking or e-hailing suggestion for the last stretch & UC-02 & FR-800 \\
+FT-06 AI journey assistant with follow-up questions and manual planner fallback & UC-03 & FR-1000, FR-1100, FR-1900 to FR-2100, NFR-007 \\
+FT-07 Journey history (save, view, rename, delete, folders) & UC-04 & FR-1200, FR-1300 \\
+FT-08 Station notices managed by the Train Manager & UC-05 (shown in UC-02) & FR-1400, FR-900 \\
+FT-09 Station forum (registered users post, all users read, Train Manager removes) & UC-06 & FR-1500 to FR-1800 \\
+\bottomrule
+\end{longtable}\end{singlespace}
+\textbf{Out of scope (SPMP 1.5.1):} bus, taxi and e-hailing routing or booking; membership, payment processing, ticketing and e-card features; advertisements as a system function; training a new AI model; official station safety ratings; native mobile app.
+
+\textbf{Coverage (SPMP 1.5.2):} Klang Valley rail lines in the Prasarana rapid-rail-kl GTFS Static feed (LRT, MRT and monorail; bus services such as the BRT Sunway Line are excluded). Languages: English and Malay.
+
+\textbf{External elements:} the GTFS Static feed from data.gov.my \citep{gtfs2026} and a large language model reached through the Groq API.
+
+\section{User Classes and Characteristics}
+\begin{singlespace}\small
+\begin{longtable}{@{}P{0.105\textwidth}P{0.383\textwidth}P{0.383\textwidth}@{}}
+\caption{User classes and access}\label{tab:users}\\
+\toprule User class & Description & Access \\\midrule
+\endfirsthead
+\toprule User class & Description & Access \\\midrule
+\endhead
+Guest & Visitor without an account. Mostly tourists and other first-time riders (SPMP 4.3.7). Works on a phone browser. & Search routes, view station notices and forum notes, register. \\
+Registered user & A guest who has registered and logged in. A guest who has registered and logged in. & Search routes, view notices and forum notes, and also: profile, station suggestions, AI assistant, journey history, posting and editing own forum notes. \\
+Train Manager & Internal user who manages notices and moderates the forum. Not a customer (SPMP 4.3.7). & Create, update and delete station notices and availability. Remove inappropriate forum notes. Review flagged assistant answers and maintain the station names the assistant accepts. \\
+\bottomrule
+\end{longtable}\end{singlespace}
+Stakeholders are the supervisor, the developer and the rail users above. The GTFS data provider and the AI service provider are external systems, not actors.
+
+\section{Definitions, Acronyms and Abbreviations}
+\begin{singlespace}\small
+\begin{longtable}{@{}P{0.225\textwidth}P{0.645\textwidth}@{}}
+\caption{Definitions, acronyms and abbreviations}\label{tab:terms}\\
+\toprule Term & Meaning \\\midrule
+\endfirsthead
+\toprule Term & Meaning \\\midrule
+\endhead
+SRS / SPMP / SDD / RTM & Software Requirements Specification / Software Project Management Plan / Software Design Description / Requirements Traceability Matrix \\
+UC / FR / NFR & Use case / functional requirement / non-functional requirement \\
+FT & Feature (scope) item in SPMP 1.5.1 \\
+LRT / MRT & Light Rail Transit / Mass Rapid Transit \\
+GTFS & General Transit Feed Specification, the format of the static rail data \\
+Interchange & A station where a rider changes from one line to another \\
+Route engine & Computes routes with Dijkstra's algorithm \citep{dijkstra1959} on the GTFS Static data. The AI assistant must call it and must never choose a route itself. \\
+Station notice & A Train Manager message about a station, for example a closure or a lift out of service \\
+Forum note & A registered user's note about a concern at a station. User opinion, not an official rating. \\
+\bottomrule
+\end{longtable}\end{singlespace}
+\section{Assumptions, Dependencies and Constraints}
+\begin{singlespace}\small
+\begin{longtable}{@{}P{0.080\textwidth}P{0.140\textwidth}P{0.430\textwidth}P{0.220\textwidth}@{}}
+\caption{Assumptions, dependencies and constraints}\label{tab:assume}\\
+\toprule ID & Type & Statement & If it fails \\\midrule
+\endfirsthead
+\toprule ID & Type & Statement & If it fails \\\midrule
+\endhead
+A-01 & Assumption & The GTFS data has no transfers file, so interchanges are derived from station distance (FR-600). & Directions may show wrong changes. Validate against the official line map. \\
+A-02 & Assumption & Station names differ per line in the GTFS data and are validated against the official station list (FR-400). & Valid stations may be rejected. \\
+A-03 & Assumption & Train Manager accounts are created by the developer, not through registration (FR-200). & A Train Manager creation flow must be added. \\
+A-04 & Assumption & Saved journeys are stored in the account database and are not available offline (FR-1200). & Offline storage becomes a new requirement. \\
+A-05 & Assumption & The AI assistant calls the route engine and checks station names. It never picks the route (FR-1000). & Answers may be wrong or invented. \\
+A-06 & Assumption & Station notices are typed in by the Train Manager. There is no live feed from the rail operator. & Notices may be out of date. \\
+D-01 & Dependency & The Prasarana rapid-rail-kl GTFS Static feed from data.gov.my. & Route data becomes outdated or unavailable. \\
+D-02 & Dependency & The Groq API (free tier, rate-limited, reached over the internet) for the language model behind the AI assistant. The exact model is chosen in the SDD (SPMP 4.3.8). & The assistant is unavailable. The manual planner is the fallback (NFR-007). \\
+C-01 & Constraint & Mobile-friendly web application used in a normal browser. The technology stack is in SPMP 3.2. Design detail belongs to the SDD. & Not applicable. \\
+C-02 & Constraint & Free to use. No payments, ticketing or subscriptions. & Not applicable. \\
+\bottomrule
+\end{longtable}\end{singlespace}
+\section{Related Documents}
+\label{sec:rtmlink}
+\begin{singlespace}\small
+\begin{longtable}{@{}P{0.349\textwidth}P{0.349\textwidth}P{0.171\textwidth}@{}}
+\caption{Related documents}\label{tab:related}\\
+\toprule Document & What it covers & Status \\\midrule
+\endfirsthead
+\toprule Document & What it covers & Status \\\midrule
+\endhead
+SPMP: Software Project Management Plan, Smart Rail Journey Assistant for LRT and MRT System & Problem (1.2), solution (1.3), objectives (1.4), scope (1.5), related works (Chapter 2), methodology (Chapter 3), milestones and Gantt chart (Chapter 4) & Interim 1, 12 Nov 2026 \\
+RTM: RTM Smart LRT Guide v6.xlsx & Links each FR and NFR in this SRS to design, implementation and evidence. Reuses the IDs here. & Draft, separate file \\
+SDD & Architecture, database and ERD, routing and recommendation logic, interface & Planned 10 Dec 2026 (SPMP 4.1) \\
+Test plan & Test cases for the FRs and NFRs & Planned (SPMP 3.1) \\
+\bottomrule
+\end{longtable}\end{singlespace}
+\section{Document Overview}
+Chapter~\ref{ch:elicitation} records where the requirements came from and how they were checked. Chapter~\ref{ch:features} presents the use cases, the functional requirements and the non-functional requirements. Chapter~\ref{ch:analysis} presents the activity diagrams, the domain class diagram, the system sequence diagrams, the CRUD matrix and the link to the RTM. Chapter~\ref{ch:summary} summarises the specification and the open points. References and the supporting evidence follow.
