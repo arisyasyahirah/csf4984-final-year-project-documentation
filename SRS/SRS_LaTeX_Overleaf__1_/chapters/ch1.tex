@@ -129,30 +129,24 @@ Train Manager & Keeps station notices current. Moderates the forum and the AI as
 An actor is a person who uses the system. A stakeholder is anyone who has an interest in the system, even if they do not use it. Rail users and the Train Manager are both actors and stakeholders. The supervisor and the developer are stakeholders only, because they review and build the system but do not use it. The GTFS data provider, the AI service provider and the map provider are external systems, not actors.
 
 \section{Definitions, Acronyms and Abbreviations}
-\\begin{description}[leftmargin=0pt, labelindent=0pt, style=nextline, itemsep=2pt]
-    \item[SRS] Software Requirements Specification.
-    \item[SPMP] Software Project Management Plan.
-    \item[SDD] Software Design Description.
-    \item[RTM] Requirements Traceability Matrix.
-    \item[UC] Use case: an actor's goal and the interaction needed to achieve it.
-    \item[FR] Functional requirement: a specific, verifiable system behaviour.
-    \item[NFR] Non-functional requirement: a measurable quality requirement or constraint.
-    \item[FT] Feature (scope) item in the SPMP.
-    \item[LRT / MRT] Light Rail Transit / Mass Rapid Transit.
-    \item[UC-001 to UC-006, FR-001 to FR-025, NFR-xxx-nn] Identifiers of the use cases, of the functional requirements and of the non-functional requirements (for example NFR-REL-01). They do not change when sections are renumbered.
-    \item[GTFS] General Transit Feed Specification. GTFS Static is the format of the timetable and station data used by the system.
-    \item[Interchange] A station where a rider changes from one line to another.
-    \item[Interchange guidance] Pictures and left, straight or right instructions that lead a rider from one platform to the next at an interchange. Text steps are shown where no picture exists.
-    \item[Route engine] The part of the system that computes routes with Dijkstra's algorithm (Dijkstra, 1959) on the GTFS Static data.
-    \item[Recommended route] The route option with the lowest total score, shown first. Other options are labelled by their strength, such as fewest interchanges or least walking.
-    \item[Journey in progress] The state from the moment a registered user starts a journey until they arrive or stop it.
-    \item[Live position] The user's current location shown on the map during a journey in progress. It is used only while the system is open and is never stored.
-    \item[Scheduled train position] The location of a train shown on the journey map, calculated from the GTFS timetable for the current time of day. It is a simulation, not a live position, so it does not show delays. It is labelled as scheduled on the screen.
-    \item[Station notice] A message from the Train Manager about a station, for example a closure or a lift out of service. It has a start and an end time. Status: active or expired.
-    \item[Forum note] A registered user's note about a station. It is a user opinion, not an official rating.
-    \item[Flagged conversation] A saved copy of an AI question and answer that was flagged. Reason: off-topic (set by the system) or user report (set by the user). Status: open, reviewed or no action.
-    \item[Guest, Registered user, Train Manager] The three user classes described in Section 1.3.
-\end{description}
+\begin{singlespace}\small
+\begin{longtable}{@{}P{0.225\textwidth}P{0.645\textwidth}@{}}
+\caption{Definitions, acronyms and abbreviations}\label{tab:terms}\\
+\toprule Term & Meaning \\\midrule
+\endfirsthead
+\toprule Term & Meaning \\\midrule
+\endhead
+SRS / SPMP / SDD / RTM & Software Requirements Specification / Software Project Management Plan / Software Design Description / Requirements Traceability Matrix \\
+UC / FR / NFR & Use case / functional requirement / non-functional requirement \\
+FT & Feature (scope) item in SPMP 1.5.1 \\
+LRT / MRT & Light Rail Transit / Mass Rapid Transit \\
+GTFS & General Transit Feed Specification, the format of the static rail data \\
+Interchange & A station where a rider changes from one line to another \\
+Route engine & Computes routes with Dijkstra's algorithm \citep{dijkstra1959} on the GTFS Static data. The AI assistant must call it and must never choose a route itself. \\
+Station notice & A Train Manager message about a station, for example a closure or a lift out of service \\
+Forum note & A registered user's note about a concern at a station. User opinion, not an official rating. \\
+\bottomrule
+\end{longtable}\end{singlespace}
 \section{Assumptions, Dependencies and Constraints}
 \begin{singlespace}\small
 \begin{longtable}{@{}P{0.080\textwidth}P{0.140\textwidth}P{0.430\textwidth}P{0.220\textwidth}@{}}
