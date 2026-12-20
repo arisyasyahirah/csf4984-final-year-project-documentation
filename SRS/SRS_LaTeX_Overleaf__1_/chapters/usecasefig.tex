@@ -1,38 +1,31 @@
-\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
- uc/.style={ellipse,draw,align=center,minimum width=4.9cm,text width=4.4cm,minimum height=1.05cm,inner sep=1pt,fill=white},
- act/.style={align=center,font=\small\bfseries}]
-\draw[thick] (3.4,-0.7) rectangle (12.1,12.6);
-\node[font=\small\bfseries] at (7.75,12.0) {\parbox{7.5cm}{\centering Smart Rail Journey Assistant\\for LRT and MRT System}};
-\node[uc] (u1) at (7.75,10.3) {UC-01\\Manage user accounts\\and registration};
-\node[uc] (u2) at (7.75,8.4) {UC-02\\Manage route searching};
-\node[uc] (u3) at (7.75,6.5) {UC-03\\Manage AI\\journey assistant};
-\node[uc] (u4) at (7.75,4.8) {UC-04\\Manage journey history};
-\node[uc] (u5) at (7.75,2.9) {UC-05\\Manage station notices\\and availability};
-\node[uc] (u6) at (7.75,0.7) {UC-06\\Manage forum};
-\newcommand{\stick}[3]{%
- \draw (#1,#2+1.5) circle (0.22);
- \draw (#1,#2+1.28)--(#1,#2+0.6);
- \draw (#1-0.4,#2+1.05)--(#1+0.4,#2+1.05);
- \draw (#1,#2+0.6)--(#1-0.3,#2);
- \draw (#1,#2+0.6)--(#1+0.3,#2);
- \node[act] at (#1,#2-0.45) {#3};}
-\stick{0.8}{9.0}{Guest}
-\stick{0.8}{2.6}{Registered\\user}
-\stick{14.2}{5.0}{Train\\Manager}
-\coordinate (G) at (1.2,10.0);
-\coordinate (R) at (1.2,3.7);
-\coordinate (A) at (13.8,6.0);
-\draw (G)--(u1.west);
-\draw (G)--(u2.west);
-\draw (R)--(u1.west);
-\draw (R)--(u2.west);
-\draw (R)--(u3.west);
-\draw (R)--(u4.west);
-\draw (R)--(u5.west);
-\draw (R)--(u6.west);
-\draw (A)--(u1.east);
-\draw (A)--(u5.east);
-\draw (A)--(u6.east);
-\draw (A)--(u3.east);
-\draw (A)--(u2.east);
+\begin{tikzpicture}[scale=0.8,transform shape,font=\small]
+  % actor: x, y (head centre), label
+  \def\actor#1#2#3{%
+    \draw (#1,#2) circle (0.2);
+    \draw (#1,#2-0.2)--(#1,#2-0.9);
+    \draw (#1-0.4,#2-0.5)--(#1+0.4,#2-0.5);
+    \draw (#1,#2-0.9)--(#1-0.3,#2-1.5);
+    \draw (#1,#2-0.9)--(#1+0.3,#2-1.5);
+    \node[align=center,below,font=\small\bfseries] at (#1,#2-1.5) {#3};}
+  % system boundary and title
+  \draw (3,-0.5) rectangle (10,14.3);
+  \node[align=center,font=\small\bfseries] at (6.5,13.55) {Smart Rail Journey Assistant\\for LRT and MRT System};
+  % use cases (all ellipses have the same width, so the lines on the right fan out cleanly)
+  \draw (6.5,12.0) ellipse (2.9 and 0.9); \node[align=center] at (6.5,12.0) {UC-001\\Manage user accounts\\and registration};
+  \draw (6.5, 9.8) ellipse (2.9 and 0.9); \node[align=center] at (6.5, 9.8) {UC-002\\Manage route searching};
+  \draw (6.5, 7.6) ellipse (2.9 and 0.9); \node[align=center] at (6.5, 7.6) {UC-003\\Manage AI\\journey assistant};
+  \draw (6.5, 5.4) ellipse (2.9 and 0.9); \node[align=center] at (6.5, 5.4) {UC-004\\Manage journey history};
+  \draw (6.5, 3.2) ellipse (2.9 and 0.9); \node[align=center] at (6.5, 3.2) {UC-005\\Manage station notices\\and availability};
+  \draw (6.5, 1.0) ellipse (2.9 and 0.9); \node[align=center] at (6.5, 1.0) {UC-006\\Manage forum};
+  % actors
+  \actor{0.8}{10.0}{Guest}
+  \actor{0.8}{5.5}{Registered\\user}
+  \actor{12.2}{6.5}{Train\\Manager}
+  % Guest: UC-001, UC-002
+  \draw (1.2,9.5) -- (3.6,12.0);
+  \draw (1.2,9.5) -- (3.6,9.8);
+  % Registered user: UC-001 to UC-006
+  \foreach \y in {12.0,9.8,7.6,5.4,3.2,1.0} \draw (1.2,5.0) -- (3.6,\y);
+  % Train Manager: UC-001, UC-003, UC-005, UC-006 (not UC-002)
+  \foreach \y in {12.0,7.6,3.2,1.0} \draw (9.4,\y) -- (11.8,6.0);
 \end{tikzpicture}
