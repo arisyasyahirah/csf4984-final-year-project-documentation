@@ -5,7 +5,7 @@ Chapter~\ref{ch:features} describes the user goals first (use cases), then the d
 \section{Use Cases}
 \label{sec:usecases}
 \subsection{Actors and Use Case Diagram}
-Figure~\ref{fig:usecases} is the project use case diagram. It shows the system boundary, the actors (Guest, Registered user and Train Manager) and the use cases UC-001 to UC-006. Each use case is described below with a specification table and a flow table that maps each step to its functional requirements.
+Figure~\ref{fig:usecases} is the project use case diagram. The actors are Guest, Registered user and Train Manager. The three actors are separate roles, so no generalization is used: each actor is linked to its own use cases, as in the table below. Guest is linked only to UC-01 and UC-02. The Train Manager is also linked to UC-02, to check that a new notice shows on a route search (see open point 1 in Chapter~\ref{ch:summary} for the forum). No include or extend relationship is asserted.
 
 \begin{figure}[htbp]
 \centering
@@ -13,501 +13,360 @@ Figure~\ref{fig:usecases} is the project use case diagram. It shows the system b
 \caption{Use case diagram: Smart Rail Journey Assistant for LRT and MRT System}
 \label{fig:usecases}
 \end{figure}
+
+\begin{singlespace}\small
+\begin{longtable}{@{}P{0.337\textwidth}P{0.219\textwidth}P{0.130\textwidth}P{0.184\textwidth}@{}}
+\caption{Actors and the use cases they take part in}\label{tab:actors}\\
+\toprule Use case & Guest & Registered user & Train Manager \\\midrule
+\endfirsthead
+\toprule Use case & Guest & Registered user & Train Manager \\\midrule
+\endhead
+UC-01 Manage user accounts and registration & Yes (register) & Yes & Yes (log in) \\
+UC-02 Manage route searching & Yes & Yes & Yes (check notices) \\
+UC-03 Manage AI journey assistant & No & Yes (ask, flag) & Yes (review, maintain) \\
+UC-04 Manage journey history & No & Yes & No \\
+UC-05 Manage station notices and availability & No (guests see notices in UC-02) & Yes (view) & Yes (manage) \\
+UC-06 Manage forum & No (see open point 1) & Yes & Yes (remove notes) \\
+\bottomrule
+\end{longtable}\end{singlespace}
+\subsection{Use Case Register and Writing Guide}
+IDs are stable and do not depend on section or table numbers: UC-01 and so on for use cases, FR-100 and so on for functional requirements (kept from the RTM), and NFR-001 and so on for quality requirements, in one running sequence without categories. Approved IDs are not renumbered or reused. Each use case below has a specification table and a flow table. The mapping column holds requirement IDs only; return points are written in the description.
+
+\begin{singlespace}\small
+\begin{longtable}{@{}P{0.180\textwidth}P{0.700\textwidth}@{}}
+\caption{Use case register}\\
+\toprule Use case & Name and actor \\\midrule
+\endfirsthead
+\toprule Use case & Name and actor \\\midrule
+\endhead
+UC-01 & Manage user accounts and registration - Guest, Registered user, Train Manager. \\
+UC-02 & Manage route searching - Guest, Registered user, Train Manager. \\
+UC-03 & Manage AI journey assistant - Registered user. \\
+UC-04 & Manage journey history - Registered user. \\
+UC-05 & Manage station notices and availability - Train Manager. \\
+UC-06 & Manage forum - Registered user, Train Manager; all users read. \\
+\bottomrule
+\end{longtable}\end{singlespace}
 \clearpage
-\subsubsection*{UC-001: Manage User Accounts and Registration}
+\subsection{UC-01: Manage User Accounts and Registration}
+\label{uc:uc01}
 \begin{singlespace}\small
 \begin{longtable}{@{}P{0.240\textwidth}P{0.680\textwidth}@{}}
-\caption{UC-001: Manage User Accounts and Registration --- specification}\\
+\caption{UC-01: Manage User Accounts and Registration --- specification}\\
 \toprule Field & Description \\\midrule
 \endfirsthead
 \toprule Field & Description \\\midrule
 \endhead
-Primary actor(s) / priority & Guest (register), Registered user (log in, profile), Train Manager (log in) / Must \\
-Purpose & A user wants to register, log in, log out and manage their own account so that they can use the features that need an account. \\
+Primary actor / priority & Guest (register), Registered user (log in, profile), Train Manager (log in) / Must \\
 Stakeholders and interests & Rail users: a simple account. Train Manager: access to Train Manager pages. \\
-Goal and trigger & A user wants to register, log in, log out or manage their own profile. \\
-Preconditions & Registration and login: the user is not logged in. Profile and logout: the user is logged in. Train Manager accounts are created by the developer, not through registration. \\
-Success postcondition & The account is created, the session is started or ended, or the profile is changed as requested. \\
-Failure postcondition & No account is created, no session is started and no profile change is saved. \\
+Goal and trigger & A user wants to register, log in or manage their own profile. \\
+Preconditions & Registration and login: user is not logged in. Profile: user is logged in. \\
+Success postcondition & Account created, session started, or profile changed as requested. \\
+Failure postcondition & No account is created and no profile change is saved. \\
 Relationships & Other protected use cases need a session from this use case. No include or extend asserted. \\
-Related NFRs & No use case specific NFR. The system-wide NFRs of Section~\ref{sec:nfr} apply. \\
-Document / design reference & SRS section 3.1.1; Use case diagram UC-001 (Figure~\ref{fig:usecases}) \\
 \bottomrule
 \end{longtable}\end{singlespace}
 \begin{singlespace}\small
 \begin{longtable}{@{}P{0.090\textwidth}P{0.580\textwidth}P{0.200\textwidth}@{}}
-\caption{UC-001: Manage User Accounts and Registration --- flows and requirement mapping}\\
+\caption{UC-01: Manage User Accounts and Registration --- flows and requirement mapping}\\
 \toprule Step & Actor action and result & Mapped FR IDs \\\midrule
 \endfirsthead
 \toprule Step & Actor action and result & Mapped FR IDs \\\midrule
 \endhead
-1 & Guest submits registration details (name, email, password). The system validates them. & FR-001 \\
-2 & The system creates the account and confirms registration. & FR-001 \\
-3 & Registered user or Train Manager submits their email and password. The system checks them. & FR-002 \\
-4 & The system starts a session and shows the page for the user's role. & FR-002 \\
-5 & Registered user opens the profile. The system displays it. & FR-004 \\
-6 & Registered user updates the profile or deletes the account. The system saves the change or removes the account. & FR-004, FR-005 \\
-7 & User logs out. The system ends the session. & FR-003 \\
-1a & Invalid data or duplicate email at step 1: the system explains the problem. Return to step 1. & FR-001 \\
-3a & Wrong credentials at step 3: the system shows a generic failure message. The user may retry step 3 or end. & FR-002 \\
-6a & Invalid profile data at step 6: the system explains the problem. Return to step 6. & FR-004 \\
-6b & The user cancels the account deletion: no change. End. & FR-005 \\
+1 & Guest submits registration details. & FR-100 \\
+2 & Guest sees that the account is created and registration is confirmed. & FR-100 \\
+3 & Registered user or Train Manager submits credentials. & FR-200 \\
+4 & The user sees the page for their role (registered user or Train Manager). & FR-200 \\
+5 & Registered user opens the profile and sees it. & FR-300 \\
+6 & Registered user updates the profile or deletes the account and sees the result. & FR-300 \\
+1a & Invalid data or duplicate email at step 1: the guest sees the problem explained. Return to step 1. & FR-100 \\
+3a & Wrong credentials at step 3: the user sees a generic failure. User may retry step 3 or end. & FR-200 \\
+6a & User cancels the account deletion: no change. End. & FR-300 \\
 \bottomrule
 \end{longtable}\end{singlespace}
 \clearpage
-\subsubsection*{UC-002: Manage Route Searching}
+\subsection{UC-02: Manage Route Searching}
+\label{uc:uc02}
 \begin{singlespace}\small
 \begin{longtable}{@{}P{0.240\textwidth}P{0.680\textwidth}@{}}
-\caption{UC-002: Manage Route Searching --- specification}\\
+\caption{UC-02: Manage Route Searching --- specification}\\
 \toprule Field & Description \\\midrule
 \endfirsthead
 \toprule Field & Description \\\midrule
 \endhead
-Primary actor(s) / priority & Guest, Registered user / Must for steps 1 to 8, Should for steps 9 to 11, Could for step 12 \\
-Purpose & A rider wants to plan a journey between two stations and follow it, so that they know where to board, where to change lines and when to get off. \\
-Stakeholders and interests & Rail users: clear directions and an easy interchange. \\
-Goal and trigger & A user wants directions between two stations. \\
-Preconditions & The station and route data from the GTFS feed are loaded. Location permission is optional. Steps 9 to 12 need a logged-in Registered user. \\
-Success postcondition & The user has a chosen route with directions. A Registered user may have a journey in progress, which ends on arrival or when stopped. \\
-Failure postcondition & No route is displayed and the user is told why. Location is never stored. \\
-Relationships & UC-005 notices are shown at step 9. UC-003 falls back to this use case. UC-004 saves a result from it. No include or extend asserted. \\
-Related NFRs & NFR-001, NFR-004, NFR-005, NFR-006, NFR-007, NFR-008, NFR-011, NFR-017. The system-wide NFRs of Section~\ref{sec:nfr} also apply. \\
-Document / design reference & SRS section 3.1.1; Use case diagram UC-002 (Figure~\ref{fig:usecases}) \\
+Primary actor / priority & Guest, Registered user, Train Manager (checks that a new notice shows) / Must \\
+Stakeholders and interests & First-time riders: clear directions and an easy interchange. \\
+Goal and trigger & User wants directions between two stations. \\
+Preconditions & The station list and route data from the GTFS feed are loaded. \\
+Success postcondition & Directions, arrival station recommendation, last-stretch suggestion and any active notices are displayed. \\
+Failure postcondition & No route is displayed and the user is told why. \\
+Relationships & UC-05 notices are shown at step 6. UC-03 offers this use case as its fallback. No include or extend asserted. \\
 \bottomrule
 \end{longtable}\end{singlespace}
 \begin{singlespace}\small
 \begin{longtable}{@{}P{0.090\textwidth}P{0.580\textwidth}P{0.200\textwidth}@{}}
-\caption{UC-002: Manage Route Searching --- flows and requirement mapping}\\
+\caption{UC-02: Manage Route Searching --- flows and requirement mapping}\\
 \toprule Step & Actor action and result & Mapped FR IDs \\\midrule
 \endfirsthead
 \toprule Step & Actor action and result & Mapped FR IDs \\\midrule
 \endhead
-1 & User opens the home page. The system shows the rail information section and the route search. & FR-006 \\
-2 & User enters a start station by typing, or lets the system detect their location. The system suggests similar stations, nearest first when the location is known. & FR-007 \\
-3 & User chooses the start station. & FR-006 \\
-4 & User enters and chooses a destination station in the same way. & FR-006 \\
-5 & User presses Search. The system validates both stations and computes the route options. & FR-006 \\
-6 & The system shows the route options side by side, each labelled by its strength (for example fastest, fewest interchanges, least walking), with one route recommended. & FR-008 \\
-7 & User chooses the recommended route or another option. & FR-009 \\
-8 & The system shows step-by-step directions with the line changes, interchange pictures with left, straight or right guidance, and a walking or e-hailing suggestion for the last stretch. & FR-009, FR-010, FR-011 \\
-9 & (Registered user only) The system shows the active station notices on the route. & FR-012 \\
-10 & (Registered user only) User chooses Start journey. The system shows a map with the user's live position and the station they are at. & FR-013 \\
-11 & The system updates the position until the user arrives or stops the journey. & FR-013, FR-014 \\
-12 & (Registered user only) The system also shows the scheduled positions of trains on the route's line on the map, labelled as scheduled. & FR-025 \\
-2a & Location permission is denied or the position is unavailable at step 2: the user types the station instead. Continue at step 2. & FR-007 \\
-3a & The typed start name matches no station at step 3: the system tells the user. Return to step 2. & FR-006 \\
-4a & The typed destination matches no station at step 4: the system tells the user. Return to step 4. & FR-006 \\
-5a & Start and destination are the same at step 5: the system tells the user. Return to step 3. & FR-006 \\
-5b & No route is found at step 5: the system tells the user. Return to step 2. & FR-008 \\
-8a & No picture exists for an interchange at step 8: the system shows text steps instead. Continue at step 8. & FR-010 \\
-10a & A Guest chooses Start journey at step 10: the system asks them to log in or register. End. & FR-013 \\
-11a & The position cannot be determined, for example underground, at step 11: the user confirms their current station manually. Continue at step 11. & FR-013 \\
-11b & The user stops the journey at step 11: the system stops updating the position. End. & FR-014 \\
-12a & The timetable data is unavailable at step 12: the system tells the user and the map shows only the user's position. Continue at step 11. & FR-025 \\
-Any & Any step: the route data or map is unavailable: the system tells the user, and text directions are still shown where possible. & NFR-004 \\
+1 & User enters a start and a destination station. A registered user sees frequently searched stations as suggestions. & FR-400, FR-500 \\
+2 & User sees the route when both stations are valid. & FR-400 \\
+3 & User reads step-by-step directions with line changes. & FR-600 \\
+4 & User sees the arrival station with the easiest interchange. & FR-700 \\
+5 & User sees a walking or e-hailing suggestion for the last stretch, without a named app. & FR-800 \\
+6 & User sees the active notices on the route. Train Manager runs the same search to check that a notice they added is shown. & FR-900 \\
+1a & A guest types a station: no suggestions are shown. Continue at step 2. & FR-500 \\
+2a & Invalid station name at step 2: the user is told it is not accepted. Return to step 1. & FR-400 \\
+2b & No route found at step 2: the user is told. Return to step 1. & None yet (open point 10) \\
 \bottomrule
-\end{longtable}
-A Guest sees steps 1 to 8.\end{singlespace}
+\end{longtable}\end{singlespace}
 \clearpage
-\subsubsection*{UC-003: Manage AI Journey Assistant}
+\subsection{UC-03: Manage AI Journey Assistant}
+\label{uc:uc03}
 \begin{singlespace}\small
 \begin{longtable}{@{}P{0.240\textwidth}P{0.680\textwidth}@{}}
-\caption{UC-003: Manage AI Journey Assistant --- specification}\\
+\caption{UC-03: Manage AI Journey Assistant --- specification}\\
 \toprule Field & Description \\\midrule
 \endfirsthead
 \toprule Field & Description \\\midrule
 \endhead
-Primary actor(s) / priority & Registered user (ask, flag) and Train Manager (review flagged conversations) / Must for asking, Should for flagging and review \\
-Purpose & A registered user wants help with a journey in everyday words, and the Train Manager wants to keep the assistant on topic. \\
-Stakeholders and interests & Riders who do not know what to enter. Developer: the assistant must never invent a route. Train Manager: the assistant stays on topic. \\
-Goal and trigger & A user wants help with a journey in everyday words. \\
-Preconditions & The user is logged in. Train Manager steps need a Train Manager session. \\
-Success postcondition & The user receives an answer that matches the route engine result. Flagged conversations are saved and can be reviewed. \\
+Primary actor / priority & Registered user (ask, flag) and Train Manager (review flags, maintain station names) / Must \\
+Stakeholders and interests & Riders who do not know what to enter. Developer: the assistant must never invent a route. Train Manager: the assistant stays on topic and recognises station names. \\
+Goal and trigger & User wants help with a journey in everyday words. \\
+Preconditions & User is logged in. Train Manager steps need a Train Manager session. \\
+Success postcondition & The user receives an answer that matches the route engine result. \\
 Failure postcondition & No unverified route is shown. The manual planner is offered. \\
-Relationships & Falls back to UC-002 when the AI is unavailable. No include or extend asserted. Users are told that flagged conversations may be reviewed (NFR-002). \\
-Related NFRs & NFR-002, NFR-003. The system-wide NFRs of Section~\ref{sec:nfr} also apply. \\
-Document / design reference & SRS section 3.1.1; Use case diagram UC-003 (Figure~\ref{fig:usecases}) \\
+Relationships & Falls back to UC-02 when the AI is unavailable. No include or extend asserted. \\
 \bottomrule
 \end{longtable}\end{singlespace}
 \begin{singlespace}\small
 \begin{longtable}{@{}P{0.090\textwidth}P{0.580\textwidth}P{0.200\textwidth}@{}}
-\caption{UC-003: Manage AI Journey Assistant --- flows and requirement mapping}\\
+\caption{UC-03: Manage AI Journey Assistant --- flows and requirement mapping}\\
 \toprule Step & Actor action and result & Mapped FR IDs \\\midrule
 \endfirsthead
 \toprule Step & Actor action and result & Mapped FR IDs \\\midrule
 \endhead
-1 & Registered user asks a journey question in everyday words. The system checks that the AI service is available and that the question is about rail journeys. & FR-015 \\
-2 & The system finds the start and destination in the question and checks them against the station list. & FR-015 \\
-3 & The system computes the route with the route engine. & FR-015 \\
-4 & The system answers in simple words, matching the route found. & FR-015 \\
-5 & Registered user flags the answer as wrong or unhelpful. The system saves a copy of the conversation as flagged (reason: user report). & FR-017 \\
-6 & Train Manager opens the flagged conversations. The system shows the question, answer, reason and status. & FR-018 \\
-7 & Train Manager marks each conversation as reviewed or no action. The system saves the status. & FR-018 \\
-8 & Train Manager deletes a flagged conversation. The system removes it. & FR-018 \\
-1a & The AI service is unavailable or does not reply within 10 seconds at step 1: the system shows a message and offers the manual route planner (UC-002). End. & FR-015; NFR-003 \\
-1b & The question is not about rail journeys at step 1: the system gives a fixed off-topic reply and saves a copy as flagged (reason: off-topic). Return to step 1. & FR-016 \\
-2a & The start or destination is missing or unknown at step 2: the system asks a follow-up question. Return to step 1. & FR-015 \\
-3a & No route is found at step 3: the system tells the user and asks them to rephrase. Return to step 1. & FR-015 \\
-6a & There are no flagged conversations at step 6: the system shows an empty message. End. & FR-018 \\
-8a & The Train Manager cancels the deletion: no change. End. & FR-018 \\
+1 & User asks a journey question in everyday words. & FR-1000 \\
+2 & User sees the start and destination found in the question, checked against the official station list. & FR-1000 \\
+3 & User sees the route found for the question. & FR-1000 \\
+4 & User reads the answer in simple words, matching the route found. & FR-1000 \\
+5 & User flags the answer as wrong or unhelpful. & FR-1900 \\
+6 & Train Manager opens the flagged answers and sees the question, the answer and the route found. & FR-2000 \\
+7 & Train Manager marks each flag as fixed or no action. & FR-2000 \\
+8 & Train Manager adds, updates or removes station names and spelling variants. & FR-2100 \\
+1a & AI service unavailable at step 1: the user sees a message and the manual route planner (UC-02). End. & FR-1000 \\
+1b & The question is not about rail journeys: the user gets the fixed off-topic reply and is asked for a journey question. Return to step 1. & FR-1000 \\
+2a & Start or destination is missing or unknown at step 2: the user is asked a follow-up question. Return to step 1. & FR-1100, FR-2100 \\
+3a & No route found at step 3: the user is told and asked to rephrase. Return to step 1. & FR-1000 \\
 \bottomrule
 \end{longtable}\end{singlespace}
 \clearpage
-\subsubsection*{UC-004: Manage Journey History}
+\subsection{UC-04: Manage Journey History}
+\label{uc:uc04}
 \begin{singlespace}\small
 \begin{longtable}{@{}P{0.240\textwidth}P{0.680\textwidth}@{}}
-\caption{UC-004: Manage Journey History --- specification}\\
+\caption{UC-04: Manage Journey History --- specification}\\
 \toprule Field & Description \\\midrule
 \endfirsthead
 \toprule Field & Description \\\midrule
 \endhead
-Primary actor(s) / priority & Registered user / Must for save and view, Could for rename, delete and folders \\
-Purpose & A registered user wants to keep and organise journeys so that they can find a trip they have used before. \\
+Primary actor / priority & Registered user / Must \\
 Stakeholders and interests & Riders who repeat trips and want to find them again. \\
-Goal and trigger & A user wants to keep and organise journeys. \\
-Preconditions & The user is logged in. To save, a route result exists. \\
+Goal and trigger & User wants to keep and organise journeys. \\
+Preconditions & User is logged in. To save, a route result exists. \\
 Success postcondition & The journey is saved, shown, renamed, moved or deleted as requested. \\
 Failure postcondition & Saved journeys are unchanged. \\
-Relationships & Saves a result from UC-002. No include or extend asserted. \\
-Related NFRs & No use case specific NFR. The system-wide NFRs of Section~\ref{sec:nfr} apply. \\
-Document / design reference & SRS section 3.1.1; Use case diagram UC-004 (Figure~\ref{fig:usecases}) \\
+Relationships & Saves a result from UC-02 or UC-03. No include or extend asserted. \\
 \bottomrule
 \end{longtable}\end{singlespace}
 \begin{singlespace}\small
 \begin{longtable}{@{}P{0.090\textwidth}P{0.580\textwidth}P{0.200\textwidth}@{}}
-\caption{UC-004: Manage Journey History --- flows and requirement mapping}\\
+\caption{UC-04: Manage Journey History --- flows and requirement mapping}\\
 \toprule Step & Actor action and result & Mapped FR IDs \\\midrule
 \endfirsthead
 \toprule Step & Actor action and result & Mapped FR IDs \\\midrule
 \endhead
-1 & Registered user saves a route result as a journey. The system stores it and confirms. & FR-019 \\
-2 & Registered user opens the journey history. The system lists the saved journeys. & FR-019 \\
-3 & Registered user renames a journey. The system shows the updated list. & FR-020 \\
-4 & Registered user creates a folder and moves a journey into it. The system shows the updated list. & FR-020 \\
-5 & Registered user deletes a journey. The system asks for confirmation, removes the journey and shows the updated list. & FR-020 \\
-2a & There are no saved journeys at step 2: the system shows an empty message. End. & FR-019 \\
-3a & The new name is empty at step 3: the system rejects it. Return to step 3. & FR-020 \\
-5a & The user cancels the deletion at step 5: no change. End. & FR-020 \\
+1 & User saves a journey to the account and sees it stored. & FR-1200 \\
+2 & User opens the journey history and sees the saved journeys. & FR-1200 \\
+3 & User renames or deletes a journey, or groups journeys in a folder, and sees the updated list. & FR-1300 \\
+3a & User cancels a delete: no change. End. & FR-1300 \\
 \bottomrule
 \end{longtable}\end{singlespace}
 \clearpage
-\subsubsection*{UC-005: Manage Station Notices and Availability}
+\subsection{UC-05: Manage Station Notices and Availability}
+\label{uc:uc05}
 \begin{singlespace}\small
 \begin{longtable}{@{}P{0.240\textwidth}P{0.680\textwidth}@{}}
-\caption{UC-005: Manage Station Notices and Availability --- specification}\\
+\caption{UC-05: Manage Station Notices and Availability --- specification}\\
 \toprule Field & Description \\\midrule
 \endfirsthead
 \toprule Field & Description \\\midrule
 \endhead
-Primary actor(s) / priority & Train Manager (manage), Registered user (sees notices through UC-002) / Must \\
-Purpose & The Train Manager wants to keep station notices current, and registered users want to see the notices that affect their route. \\
-Stakeholders and interests & Registered users: current station information. Train Manager: easy upkeep. \\
-Goal and trigger & The Train Manager wants to keep station notices current. \\
-Preconditions & The Train Manager is logged in. \\
-Success postcondition & A notice is created, changed or deleted, and registered users see the change on their route. \\
+Primary actor / priority & Train Manager / Must. Guests and registered users see notices through UC-02. \\
+Stakeholders and interests & Riders: current station information. Train Manager: easy upkeep. \\
+Goal and trigger & Train Manager wants to keep station notices and availability current. \\
+Preconditions & Train Manager is logged in. \\
+Success postcondition & A notice is created, changed or deleted and users see the change. \\
 Failure postcondition & Notices are unchanged. \\
-Relationships & Notices are displayed in UC-002 step 9. Guests do not see notices. No include or extend asserted. \\
-Related NFRs & No use case specific NFR. The system-wide NFRs of Section~\ref{sec:nfr} apply (NFR-015 restricts notices to registered users). \\
-Document / design reference & SRS section 3.1.1; Use case diagram UC-005 (Figure~\ref{fig:usecases}) \\
+Relationships & Notices are displayed in UC-02 step 6. No include or extend asserted. \\
 \bottomrule
 \end{longtable}\end{singlespace}
 \begin{singlespace}\small
 \begin{longtable}{@{}P{0.090\textwidth}P{0.580\textwidth}P{0.200\textwidth}@{}}
-\caption{UC-005: Manage Station Notices and Availability --- flows and requirement mapping}\\
+\caption{UC-05: Manage Station Notices and Availability --- flows and requirement mapping}\\
 \toprule Step & Actor action and result & Mapped FR IDs \\\midrule
 \endfirsthead
 \toprule Step & Actor action and result & Mapped FR IDs \\\midrule
 \endhead
-1 & Train Manager opens the notices list. The system shows the notices. & FR-022 \\
-2 & Train Manager enters a notice (station, message, availability status, start and end time). The system validates and saves it. & FR-021 \\
-3 & Train Manager selects a notice and changes it. The system saves the change. & FR-022 \\
-4 & Train Manager selects a notice to delete. The system asks for confirmation and removes it. & FR-022 \\
-5 & Registered users whose route passes the station see the active notice (UC-002 step 9). & FR-012 \\
-2a & A required field is missing at step 2: the system rejects the entry. Return to step 2. & FR-021 \\
-2b & The end time is before the start time at step 2: the system rejects the entry. Return to step 2. & FR-021 \\
-4a & The Train Manager cancels the deletion: no change. End. & FR-022 \\
-5a & A notice has passed its end time at step 5: the system no longer shows it. & FR-012 \\
+1 & Train Manager opens the notices and sees the list. & FR-1400 \\
+2 & Train Manager creates, updates or deletes a notice or an availability status and sees it saved. & FR-1400 \\
+3 & Users whose route is affected see the active notice (UC-02 step 6). & FR-900 \\
+2a & A required field is missing at step 2: the Train Manager sees the entry rejected. Return to step 2. & None yet (open point 10) \\
+2b & Train Manager cancels a delete: no change. End. & FR-1400 \\
 \bottomrule
 \end{longtable}\end{singlespace}
 \clearpage
-\subsubsection*{UC-006: Manage Forum}
+\subsection{UC-06: Manage Forum}
+\label{uc:uc06}
 \begin{singlespace}\small
 \begin{longtable}{@{}P{0.240\textwidth}P{0.680\textwidth}@{}}
-\caption{UC-006: Manage Forum --- specification}\\
+\caption{UC-06: Manage Forum --- specification}\\
 \toprule Field & Description \\\midrule
 \endfirsthead
 \toprule Field & Description \\\midrule
 \endhead
-Primary actor(s) / priority & Registered user (read, post, edit, delete own notes), Train Manager (remove notes) / Should \\
-Purpose & A user wants to share or read a note about a station, and the Train Manager wants to remove inappropriate notes. \\
+Primary actor / priority & Registered user, Train Manager. All users read notes. / Should \\
 Stakeholders and interests & Riders: tips from other riders. Train Manager: a clean forum. \\
 Goal and trigger & A user wants to share or read a note about a station, or the Train Manager wants to remove a note. \\
-Preconditions & The user is logged in. To remove a note, the Train Manager is logged in. \\
+Preconditions & To post, edit or delete, the user is logged in. To remove a note, the Train Manager is logged in. \\
 Success postcondition & Notes are posted, shown, edited, deleted or removed as requested. \\
 Failure postcondition & Notes are unchanged. \\
 Relationships & Notes are user opinions, not official information. No include or extend asserted. \\
-Related NFRs & No use case specific NFR. The system-wide NFRs of Section~\ref{sec:nfr} apply. \\
-Document / design reference & SRS section 3.1.1; Use case diagram UC-006 (Figure~\ref{fig:usecases}) \\
 \bottomrule
 \end{longtable}\end{singlespace}
 \begin{singlespace}\small
 \begin{longtable}{@{}P{0.090\textwidth}P{0.580\textwidth}P{0.200\textwidth}@{}}
-\caption{UC-006: Manage Forum --- flows and requirement mapping}\\
+\caption{UC-06: Manage Forum --- flows and requirement mapping}\\
 \toprule Step & Actor action and result & Mapped FR IDs \\\midrule
 \endfirsthead
 \toprule Step & Actor action and result & Mapped FR IDs \\\midrule
 \endhead
-1 & Registered user opens a station. The system shows its forum notes, newest first. & FR-023 \\
-2 & Registered user writes a note about the station. The system validates and saves it and shows the disclaimer that notes are opinions. & FR-023 \\
-3 & Registered user edits or deletes their own note. The system saves the change or removes the note. & FR-024 \\
-4 & Train Manager removes an inappropriate note. The system hides it from users. & FR-024 \\
-1a & The station has no notes at step 1: the system shows an empty message. End. & FR-023 \\
-2a & The note is empty or too long at step 2: the system rejects it. Return to step 2. & FR-023 \\
-3a & The user tries to edit another user's note at step 3: the system refuses. End. & FR-024 \\
-3b & The user cancels the deletion of their own note: no change. End. & FR-024 \\
+1 & Registered user posts a note about a station and sees it saved. & FR-1500 \\
+2 & Any user opens a station and sees its notes, newest first. & FR-1600 \\
+3 & Registered user edits or deletes their own note. & FR-1700 \\
+4 & Train Manager removes an inappropriate note. & FR-1800 \\
+1a & The note is empty or too long at step 1: the user is told it is rejected. Return to step 1. & FR-1500 \\
+2a & The station has no notes at step 2: the user sees an empty message. End. & FR-1600 \\
+3a & User tries to edit another user's note: the user is told it is refused. End. & FR-1700 \\
 \bottomrule
 \end{longtable}\end{singlespace}
 \clearpage
 \section{Functional Requirements Catalogue}
 \label{sec:catalogue}
-Each FR has one behaviour. The entries follow the fields of the FR form: requirement statement, acceptance criteria, priority, document / design reference and linked use cases. The IDs FR-001 to FR-025 replace the earlier RTM IDs; the old IDs that each one merges are shown in brackets so that the RTM can be updated. All priorities are proposed. Sources are the IDs of the requirement sources table in Section~2.1; SRC-02 is the SPMP scope item shown in Table~\ref{tab:scope}. Acceptance criteria guide later test design and are not test results.
+Each FR has one behaviour. IDs are kept from the RTM. All priorities are proposed. Source SRC-02 is the FR list; SRC-03 is the SPMP scope item shown in Table~\ref{tab:scope}. Acceptance criteria guide later test design and are not test results.
 
-\begin{singlespace}\small
-\begin{longtable}{@{}P{0.090\textwidth}P{0.300\textwidth}P{0.230\textwidth}P{0.110\textwidth}P{0.150\textwidth}@{}}
-\caption{Functional requirements summary}\label{tab:frsummary}\\
-\toprule ID & Title & Merged from & Priority & Use case \\\midrule
-\endfirsthead
-\toprule ID & Title & Merged from & Priority & Use case \\\midrule
-\endhead
-FR-001 & Register an account & ACC-01 & Must & UC-001 \\
-FR-002 & Log in & ACC-02, ACC-03 & Must & UC-001 \\
-FR-003 & Log out & ACC-04 & Should & UC-001 \\
-FR-004 & View and update own profile & ACC-05, ACC-06 & Should & UC-001 \\
-FR-005 & Delete own account & ACC-07 & Could & UC-001 \\
-FR-006 & Choose start and destination stations & RTE-01, RTE-12 & Must & UC-002 \\
-FR-007 & Suggest stations while typing & RTE-02, RTE-03 & Should & UC-002 \\
-FR-008 & Show route options and a recommendation & RTE-04, RTE-05, RTE-06 & Must & UC-002 \\
-FR-009 & Show step-by-step directions & RTE-07, RTE-08 & Must & UC-002 \\
-FR-010 & Show interchange guidance & RTE-09 & Should & UC-002 \\
-FR-011 & Suggest how to finish the journey & RTE-10 & Should & UC-002 \\
-FR-012 & Show station notices on the route & RTE-11, NOT-06 & Should & UC-002, UC-005 \\
-FR-013 & Start a journey and show live position & RTE-13, RTE-14, RTE-15 & Should & UC-002 \\
-FR-014 & End a journey without storing location & RTE-16 & Should & UC-002 \\
-FR-015 & Ask the AI journey assistant & AI-01, AI-02 & Must & UC-003 \\
-FR-016 & Handle off-topic questions & AI-03, AI-04 & Should & UC-003 \\
-FR-017 & Flag an AI answer & AI-05 & Should & UC-003 \\
-FR-018 & Review flagged conversations & AI-06, AI-07 & Should & UC-003 \\
-FR-019 & Save and view journeys & HIS-01, HIS-02 & Must & UC-004, UC-002 \\
-FR-020 & Organise saved journeys & HIS-03, HIS-04, HIS-05 & Could & UC-004 \\
-FR-021 & Create station notices & NOT-01, NOT-05 & Must & UC-005 \\
-FR-022 & Manage station notices & NOT-02, NOT-03, NOT-04 & Should & UC-005 \\
-FR-023 & Post and read station notes & FOR-01, FOR-02 & Should & UC-006 \\
-FR-024 & Edit, delete and moderate notes & FOR-03, FOR-04 & Should & UC-006 \\
-FR-025 & Show scheduled train positions on the map & RTE-17 (new) & Could & UC-002 \\
-\bottomrule
-\end{longtable}\end{singlespace}
+\subsection{User Accounts and Registration}
+\paragraph{FR-100} The system shall allow users to register for an account.
 
-\subsection{Accounts Requirements}
-\paragraph{FR-001: Register an account (merged from ACC-01)}
-\noindent\textbf{Requirement statement:} The system shall allow a guest to register an account with a name, an email and a password.
+\noindent\textit{Mapping: UC-01: 1, 2, 1a. Source: SRC-02, SRC-03 (FT-01). Priority (proposed): Must. Verification: Valid data creates an account. A duplicate email is rejected.}
 
-\noindent\textbf{Acceptance criteria:} Given a name, an unused email and a valid password, the account is created and registration is confirmed. Given an email that is already registered, registration is rejected with a clear message and no second account is created.
+\paragraph{FR-200} The system shall allow registered users and Train Managers to log in using their credentials.
 
-\noindent\textit{Priority (proposed): Must. Document / design reference: SRS section 3.2.1, Accounts requirements. Linked use cases: UC-001. Mapping: UC-001: 1, 1a, 2. Source: SRC-02 (FT-01).}
+\noindent\textit{Mapping: UC-01: 3, 4, 3a. Source: SRC-02, SRC-03 (FT-01). Priority (proposed): Must. Verification: Login as user and as Train Manager shows different role pages. A wrong password is rejected.}
 
-\paragraph{FR-002: Log in (merged from ACC-02, ACC-03)}
-\noindent\textbf{Requirement statement:} The system shall allow a registered user or a Train Manager to log in with their email and password and shall show the page for their role.
+\paragraph{FR-300} The system shall allow registered users to view, update and delete their profile.
 
-\noindent\textbf{Acceptance criteria:} Given valid credentials, a registered user and a Train Manager each see their own role page. Given an unknown email or a wrong password, no session starts and the same generic message is shown for both.
+\noindent\textit{Mapping: UC-01: 5, 6, 6a. Source: SRC-02, SRC-03 (FT-01). Priority (proposed): Should. Verification: Profile can be viewed and edited. After deleting the account, login is no longer possible.}
 
-\noindent\textit{Priority (proposed): Must. Document / design reference: SRS section 3.2.1, Accounts requirements. Linked use cases: UC-001. Mapping: UC-001: 3, 3a, 4. Source: SRC-02 (FT-01).}
+\subsection{Route Searching}
+\paragraph{FR-400} The system shall allow users to choose a start and destination station for route searching.
 
-\paragraph{FR-003: Log out (merged from ACC-04)}
-\noindent\textbf{Requirement statement:} The system shall end the user's session when the user logs out.
+\noindent\textit{Mapping: UC-02: 1, 2, 2a. Source: SRC-02, SRC-03 (FT-02), SRC-04. Priority (proposed): Must. Verification: Two valid stations start a search. An invalid name is rejected.}
 
-\noindent\textbf{Acceptance criteria:} Given a logged-in user who logs out, the login page is shown. A protected page requested with the old session is refused.
+\paragraph{FR-500} The system shall suggest frequently searched stations while a registered user types.
 
-\noindent\textit{Priority (proposed): Should. Document / design reference: SRS section 3.2.1, Accounts requirements. Linked use cases: UC-001. Mapping: UC-001: 7. Source: SRC-02 (FT-01).}
+\noindent\textit{Mapping: UC-02: 1, 1a. Source: SRC-02, SRC-03 (FT-02). Priority (proposed): Could. Verification: A station searched several times appears first. A guest sees no suggestions.}
 
-\paragraph{FR-004: View and update own profile (merged from ACC-05, ACC-06)}
-\noindent\textbf{Requirement statement:} The system shall allow a registered user to view and update their own name and email.
+\paragraph{FR-600} The system shall show step-by-step directions, including line changes, for a searched route.
 
-\noindent\textbf{Acceptance criteria:} Given a changed name that is saved, the new name is shown when the profile is opened again. Given invalid data such as an empty name, the change is rejected with a clear message and the old details remain.
+\noindent\textit{Mapping: UC-02: 3. Source: SRC-01, SRC-02, SRC-03 (FT-03), SRC-04. Priority (proposed): Must. Verification: A route with one line change shows the line, direction and change station.}
 
-\noindent\textit{Priority (proposed): Should. Document / design reference: SRS section 3.2.1, Accounts requirements. Linked use cases: UC-001. Mapping: UC-001: 5, 6, 6a. Source: SRC-02 (FT-01).}
+\paragraph{FR-700} The system shall recommend the MRT/LRT station that gives the fastest and easiest interchange.
 
-\paragraph{FR-005: Delete own account (merged from ACC-07)}
-\noindent\textbf{Requirement statement:} The system shall allow a registered user to delete their own account after confirming.
+\noindent\textit{Mapping: UC-02: 4. Source: SRC-01, SRC-02, SRC-03 (FT-04). Priority (proposed): Must. Verification: With two candidate stations, the one with the lower total score is recommended.}
 
-\noindent\textbf{Acceptance criteria:} Given a confirmed deletion, the account, saved journeys and forum notes are removed and the user can no longer log in. Given a cancel, nothing changes.
+\paragraph{FR-800} The system shall suggest walking or e-hailing for the last stretch of a journey, without naming an app.
 
-\noindent\textit{Priority (proposed): Could. Document / design reference: SRS section 3.2.1, Accounts requirements. Linked use cases: UC-001. Mapping: UC-001: 6, 6b. Source: SRC-02 (FT-01).}
+\noindent\textit{Mapping: UC-02: 5. Source: SRC-01, SRC-02, SRC-03 (FT-05). Priority (proposed): Should. Verification: A short final walk gives a walking suggestion. A long one gives an e-hail suggestion. No app is named.}
 
-\subsection{Route Searching Requirements}
-\paragraph{FR-006: Choose start and destination stations (merged from RTE-01, RTE-12)}
-\noindent\textbf{Requirement statement:} The system shall allow a guest or registered user to choose a start station and a destination station on the home page and shall reject an unknown station or identical start and destination.
+\paragraph{FR-900} The system shall show active station notices to users on affected routes.
 
-\noindent\textbf{Acceptance criteria:} Given two different valid stations, the search starts. Given a name that matches no station, or the same station twice, no search runs and a clear message is shown. The home page also shows short rail information.
+\noindent\textit{Mapping: UC-02: 6; UC-05: 3. Source: SRC-02, SRC-03 (FT-08). Priority (proposed): Must. Verification: A route through a station with a notice shows it. An expired notice is hidden.}
 
-\noindent\textit{Priority (proposed): Must. Document / design reference: SRS section 3.2.2, Route searching requirements. Linked use cases: UC-002. Mapping: UC-002: 1, 3, 3a, 4, 4a, 5, 5a. Source: SRC-02 (FT-02), SRC-03, SRC-05 (home page).}
+\subsection{AI Journey Assistant}
+\paragraph{FR-1000} The system shall allow registered users to ask the AI journey assistant about a journey.
 
-\paragraph{FR-007: Suggest stations while typing (merged from RTE-02, RTE-03)}
-\noindent\textbf{Requirement statement:} The system shall suggest similar station names while the user types, nearest first when the user has allowed location.
+\noindent\textit{Mapping: UC-03: 1 to 4, 1a, 3a. Source: SRC-01, SRC-02, SRC-03 (FT-06). Priority (proposed): Must. Verification: The answer matches the route engine result. When the AI is unavailable, the manual planner is offered.}
 
-\noindent\textbf{Acceptance criteria:} Given a partly typed or misspelled name, similar stations are listed. Given location allowed, nearer stations appear first and the nearest is offered as the start. Given location denied, the closest text matches appear first and the search still works. The location is not stored.
+\paragraph{FR-1100} The system shall ask follow-up questions when a request is unclear.
 
-\noindent\textit{Priority (proposed): Should. Document / design reference: SRS section 3.2.2, Route searching requirements. Linked use cases: UC-002. Mapping: UC-002: 2, 2a. Source: SRC-02 (FT-02), SRC-03.}
+\noindent\textit{Mapping: UC-03: 2a. Source: SRC-02, SRC-03 (FT-06). Priority (proposed): Should. Verification: A question without a destination makes the assistant ask for it.}
 
-\paragraph{FR-008: Show route options and a recommendation (merged from RTE-04, RTE-05, RTE-06)}
-\noindent\textbf{Requirement statement:} The system shall show the route options side by side, each labelled by its strength (for example fastest, fewest interchanges, least walking), and mark as recommended the option with the lowest total score.
+\paragraph{FR-1900} The system shall allow registered users to flag an assistant answer as wrong or unhelpful.
 
-\noindent\textbf{Acceptance criteria:} Given several routes, each shows its label, total time, interchanges and walking distance, and the lowest-score route is marked recommended and shown first. Score = 50\% ride time + 30\% interchange walking + 20\% final walking (proposed weights). Given no route between two stations, a message says so and no route is shown.
+\noindent\textit{Mapping: UC-03: 5. Source: Developer proposal 8 Dec 2026 (FT-06), to be confirmed. Priority (proposed): Should. Verification: A flagged answer appears in the Train Manager's list of flagged answers.}
 
-\noindent\textit{Priority (proposed): Must. Document / design reference: SRS section 3.2.2, Route searching requirements. Linked use cases: UC-002. Mapping: UC-002: 5b, 6. Source: SRC-01, SRC-02 (FT-04).}
+\paragraph{FR-2000} The system shall allow Train Managers to review flagged answers and mark each as fixed or no action.
 
-\paragraph{FR-009: Show step-by-step directions (merged from RTE-07, RTE-08)}
-\noindent\textbf{Requirement statement:} The system shall show step-by-step directions for the route option the user chooses, including the line, direction and change station.
+\noindent\textit{Mapping: UC-03: 6, 7. Source: Developer proposal 8 Dec 2026 (FT-06), to be confirmed. Priority (proposed): Should. Verification: A reviewed flag shows its new status and leaves the open list.}
 
-\noindent\textbf{Acceptance criteria:} Given a route with one line change, the directions show the first line and direction, the change station, the second line and direction, and the destination. They match the option the user chose.
+\paragraph{FR-2100} The system shall allow Train Managers to maintain the station names and spelling variants the assistant checks against.
 
-\noindent\textit{Priority (proposed): Must. Document / design reference: SRS section 3.2.2, Route searching requirements. Linked use cases: UC-002. Mapping: UC-002: 7, 8. Source: SRC-01, SRC-02 (FT-03), SRC-03.}
+\noindent\textit{Mapping: UC-03: 2a, 8. Source: Developer proposal 8 Dec 2026 (FT-06), to be confirmed. Priority (proposed): Should. Verification: A newly added spelling variant is recognised when a user types it in a question.}
 
-\paragraph{FR-010: Show interchange guidance (merged from RTE-09)}
-\noindent\textbf{Requirement statement:} The system shall show interchange pictures with left, straight or right guidance at each interchange on the chosen route.
+\subsection{Journey History}
+\paragraph{FR-1200} The system shall allow registered users to save a journey to their account and view their journey history.
 
-\noindent\textbf{Acceptance criteria:} Given an interchange with pictures, the pictures lead from the arriving platform to the next line. Given an interchange with no pictures, text steps are shown instead.
+\noindent\textit{Mapping: UC-04: 1, 2. Source: SRC-01, SRC-02, SRC-03 (FT-07). Priority (proposed): Must. Verification: A saved journey is still listed after logging out and in again.}
 
-\noindent\textit{Priority (proposed): Should. Document / design reference: SRS section 3.2.2, Route searching requirements. Linked use cases: UC-002. Mapping: UC-002: 8, 8a. Source: SRC-01, SRC-02 (FT-03), SRC-05.}
+\paragraph{FR-1300} The system shall allow registered users to rename and delete saved journeys and group them in folders.
 
-\paragraph{FR-011: Suggest how to finish the journey (merged from RTE-10)}
-\noindent\textbf{Requirement statement:} The system shall suggest walking or e-hailing for the last stretch of the journey, without naming an application.
+\noindent\textit{Mapping: UC-04: 3, 3a. Source: SRC-02, SRC-03 (FT-07). Priority (proposed): Could. Verification: Rename, move to a folder and delete each update the list.}
 
-\noindent\textbf{Acceptance criteria:} Given a final walk shorter than 500 metres (proposed limit), a walking suggestion is shown. Given a longer final walk, an e-hailing suggestion is shown. No application name appears.
+\subsection{Station Notices and Availability}
+\paragraph{FR-1400} The system shall allow Train Managers to create, view, update and delete station notices and availability.
 
-\noindent\textit{Priority (proposed): Should. Document / design reference: SRS section 3.2.2, Route searching requirements. Linked use cases: UC-002. Mapping: UC-002: 8. Source: SRC-01, SRC-02 (FT-05).}
+\noindent\textit{Mapping: UC-05: 1, 2, 2b. Source: SRC-01, SRC-02, SRC-03 (FT-08). Priority (proposed): Must. Verification: Train Manager creates, edits and deletes a notice. Users see each change.}
 
-\paragraph{FR-012: Show station notices on the route (merged from RTE-11, NOT-06)}
-\noindent\textbf{Requirement statement:} The system shall show the active station notices on the chosen route to registered users only.
+\subsection{Forum}
+\paragraph{FR-1500} The system shall allow registered users to post a note about a concern at a specific station.
 
-\noindent\textbf{Acceptance criteria:} Given a registered user whose route passes a station with an active notice, the notice is shown. Given a guest, no notice is shown. Given a notice past its end time, it is shown to no one on routes but still appears in the Train Manager's list.
+\noindent\textit{Mapping: UC-06: 1, 1a. Source: SRC-01, SRC-02, SRC-03 (FT-09). Priority (proposed): Should. Verification: A posted note is saved. A guest cannot post. The note shows a user-opinion disclaimer.}
 
-\noindent\textit{Priority (proposed): Should. Document / design reference: SRS section 3.2.2 and 3.2.5. Linked use cases: UC-002, UC-005. Mapping: UC-002: 9; UC-005: 5, 5a. Source: SRC-01, SRC-02 (FT-08), SRC-05.}
+\paragraph{FR-1600} The system shall allow users to view the notes posted for a station.
 
-\paragraph{FR-013: Start a journey and show live position (merged from RTE-13, RTE-14, RTE-15)}
-\noindent\textbf{Requirement statement:} The system shall allow a registered user to start a journey from a chosen route and shall show the user's live position and current station on a map.
+\noindent\textit{Mapping: UC-06: 2, 2a. Source: SRC-02, SRC-03 (FT-09). Priority (proposed): Must. Verification: The station's notes are listed, newest first. Notes of other stations are not shown. A guest can read.}
 
-\noindent\textbf{Acceptance criteria:} Given a registered user who starts a journey with location allowed, the map shows their position and nearest station and updates as they move. Given a guest, a log in or register prompt is shown and no journey starts. Given a position that cannot be determined, the user picks the current station from a list.
+\paragraph{FR-1700} The system shall allow registered users to edit and delete their own notes.
 
-\noindent\textit{Priority (proposed): Should. Document / design reference: SRS section 3.2.2, Route searching requirements. Linked use cases: UC-002. Mapping: UC-002: 10, 10a, 11, 11a. Source: SRC-01, SRC-05.}
+\noindent\textit{Mapping: UC-06: 3, 3a. Source: SRC-02, SRC-03 (FT-09). Priority (proposed): Should. Verification: Own notes can be edited and deleted. Editing another user's note is refused.}
 
-\paragraph{FR-014: End a journey without storing location (merged from RTE-16)}
-\noindent\textbf{Requirement statement:} The system shall end the journey when the user arrives or stops it and shall not store the user's location.
+\paragraph{FR-1800} The system shall allow Train Managers to remove inappropriate notes.
 
-\noindent\textbf{Acceptance criteria:} Given arrival at the destination, a message confirms it and the journey ends. Given the user stops, position updates stop. In both cases no location is stored.
-
-\noindent\textit{Priority (proposed): Should. Document / design reference: SRS section 3.2.2, Route searching requirements. Linked use cases: UC-002. Mapping: UC-002: 11, 11b. Source: SRC-05.}
-
-\paragraph{FR-025: Show scheduled train positions on the map (merged from RTE-17 (new))}
-\noindent\textbf{Requirement statement:} The system shall show the scheduled positions of trains on the chosen route's line on the journey map, calculated from the GTFS timetable, and shall label each position as scheduled.
-
-\noindent\textbf{Acceptance criteria:} Given a journey in progress, train markers appear on the map for the current time of day and refresh about every [N] seconds. Every marker is labelled ``scheduled'', and no delay or arrival time is shown. Given the timetable data is unavailable, a message is shown, the user's own position is still shown and the journey continues.
-
-\noindent\textit{Priority (proposed): Could. Document / design reference: SRS section 3.2.2, Route searching requirements. Linked use cases: UC-002. Mapping: UC-002: 12, 12a. Source: SRC-01, SRC-05, SRC-06 (A-10, A-11).}
-
-\subsection{AI Assistant Requirements}
-\paragraph{FR-015: Ask the AI journey assistant (merged from AI-01, AI-02)}
-\noindent\textbf{Requirement statement:} The system shall allow a registered user to ask the AI assistant about a journey in everyday words and shall answer using the route engine result.
-
-\noindent\textbf{Acceptance criteria:} Given a question with a valid start and destination, the route in the answer is identical to the route engine result for the same stations. Given a question with no destination, the assistant asks for it and states no route.
-
-\noindent\textit{Priority (proposed): Must. Document / design reference: SRS section 3.2.3, AI assistant requirements. Linked use cases: UC-003. Mapping: UC-003: 1 to 4, 1a, 2a, 3a. Source: SRC-01, SRC-02 (FT-06).}
-
-\paragraph{FR-016: Handle off-topic questions (merged from AI-03, AI-04)}
-\noindent\textbf{Requirement statement:} The system shall give a fixed reply to a question that is not about rail journeys and shall save a copy of that conversation as flagged.
-
-\noindent\textbf{Acceptance criteria:} Given an off-topic question, the fixed reply is given and a copy is saved with reason ``off-topic'' and status ``open''. It appears in the Train Manager's list.
-
-\noindent\textit{Priority (proposed): Should. Document / design reference: SRS section 3.2.3, AI assistant requirements. Linked use cases: UC-003. Mapping: UC-003: 1b. Source: SRC-02 (FT-06), SRC-05.}
-
-\paragraph{FR-017: Flag an AI answer (merged from AI-05)}
-\noindent\textbf{Requirement statement:} The system shall allow a registered user to flag an assistant answer as wrong or unhelpful and shall save a copy of the conversation.
-
-\noindent\textbf{Acceptance criteria:} Given a flagged answer, a copy is saved with reason ``user report'' and status ``open'' and appears in the Train Manager's list. Conversations that are not flagged are not stored.
-
-\noindent\textit{Priority (proposed): Should. Document / design reference: SRS section 3.2.3, AI assistant requirements. Linked use cases: UC-003. Mapping: UC-003: 5. Source: SRC-02 (FT-06), SRC-05.}
-
-\paragraph{FR-018: Review flagged conversations (merged from AI-06, AI-07)}
-\noindent\textbf{Requirement statement:} The system shall allow the Train Manager to view flagged conversations, mark each as reviewed or no action, and delete it after confirming.
-
-\noindent\textbf{Acceptance criteria:} The Train Manager sees the question, answer, reason and status of each. After marking one, its new status is shown. Given a confirmed deletion, it leaves the list; given a cancel, it remains.
-
-\noindent\textit{Priority (proposed): Should. Document / design reference: SRS section 3.2.3, AI assistant requirements. Linked use cases: UC-003. Mapping: UC-003: 6, 6a, 7, 8, 8a. Source: SRC-02 (FT-06), SRC-05.}
-
-\subsection{Journey History Requirements}
-\paragraph{FR-019: Save and view journeys (merged from HIS-01, HIS-02)}
-\noindent\textbf{Requirement statement:} The system shall allow a registered user to save a route result as a journey and to view their saved journeys.
-
-\noindent\textbf{Acceptance criteria:} Given a route result, Save adds it to the user's history and confirms it. After logging out and in, the user's own journeys are listed and no one else's. Given none saved, an empty message is shown.
-
-\noindent\textit{Priority (proposed): Must. Document / design reference: SRS section 3.2.4, Journey history requirements. Linked use cases: UC-004, UC-002. Mapping: UC-004: 1, 2, 2a. Source: SRC-01, SRC-02 (FT-07).}
-
-\paragraph{FR-020: Organise saved journeys (merged from HIS-03, HIS-04, HIS-05)}
-\noindent\textbf{Requirement statement:} The system shall allow a registered user to rename a saved journey, delete it after confirming, and move it into a folder.
-
-\noindent\textbf{Acceptance criteria:} Given a new name, the list shows it; an empty name is rejected. Given a confirmed deletion, the journey leaves the list. Given a folder, the moved journey shows under it, and a journey is in at most one folder.
-
-\noindent\textit{Priority (proposed): Could. Document / design reference: SRS section 3.2.4, Journey history requirements. Linked use cases: UC-004. Mapping: UC-004: 3, 3a, 4, 5, 5a. Source: SRC-02 (FT-07).}
-
-\subsection{Station Notice Requirements}
-\paragraph{FR-021: Create station notices (merged from NOT-01, NOT-05)}
-\noindent\textbf{Requirement statement:} The system shall allow the Train Manager to create a station notice with a station, a message, an availability status and a start and end time.
-
-\noindent\textbf{Acceptance criteria:} Given all required fields, the notice is saved and appears in the list. Given a missing station or message, or an end time before the start time, it is not saved and a clear message names the problem.
-
-\noindent\textit{Priority (proposed): Must. Document / design reference: SRS section 3.2.5, Station notice requirements. Linked use cases: UC-005. Mapping: UC-005: 2, 2a, 2b. Source: SRC-01, SRC-02 (FT-08).}
-
-\paragraph{FR-022: Manage station notices (merged from NOT-02, NOT-03, NOT-04)}
-\noindent\textbf{Requirement statement:} The system shall allow the Train Manager to view, update and delete station notices.
-
-\noindent\textbf{Acceptance criteria:} The Train Manager sees each notice with station, message, status and times. A changed message is shown to registered users on the affected route. Given a confirmed deletion, the notice leaves the list and routes; given a cancel, it remains.
-
-\noindent\textit{Priority (proposed): Should. Document / design reference: SRS section 3.2.5, Station notice requirements. Linked use cases: UC-005. Mapping: UC-005: 1, 3, 4, 4a. Source: SRC-01, SRC-02 (FT-08).}
-
-\subsection{Forum Requirements}
-\paragraph{FR-023: Post and read station notes (merged from FOR-01, FOR-02)}
-\noindent\textbf{Requirement statement:} The system shall allow a registered user to post a note of up to 500 characters about a station and shall show a station's notes, newest first, to registered users and the Train Manager with a disclaimer that notes are opinions.
-
-\noindent\textbf{Acceptance criteria:} Given a note within 500 characters (proposed limit), it is saved and shown with the disclaimer. An empty or too long note is rejected with a clear message. A guest cannot read or post notes. A station with no notes shows an empty message.
-
-\noindent\textit{Priority (proposed): Should. Document / design reference: SRS section 3.2.6, Forum requirements. Linked use cases: UC-006. Mapping: UC-006: 1, 1a, 2, 2a. Source: SRC-01, SRC-02 (FT-09).}
-
-\paragraph{FR-024: Edit, delete and moderate notes (merged from FOR-03, FOR-04)}
-\noindent\textbf{Requirement statement:} The system shall allow a registered user to edit and delete their own notes and the Train Manager to remove any inappropriate note.
-
-\noindent\textbf{Acceptance criteria:} Given the user's own note, it can be edited, and deleted after confirming. Given another user's note, editing and deleting are refused. A note the Train Manager removes no longer appears to users.
-
-\noindent\textit{Priority (proposed): Should. Document / design reference: SRS section 3.2.6, Forum requirements. Linked use cases: UC-006. Mapping: UC-006: 3, 3a, 3b, 4. Source: SRC-01, SRC-02 (FT-09).}
+\noindent\textit{Mapping: UC-06: 4. Source: SRC-02, SRC-03 (FT-09). Priority (proposed): Should. Verification: A removed note no longer shows for users.}
 
 \section{Non-functional Requirements}
 \label{sec:nfr}
-Grouped by quality attribute. The category of each requirement is one of the quality categories of the NFR form (Performance, Security, Usability, Reliability and recovery, Compatibility, Accessibility, Maintainability, Other relevant quality); privacy items are filed under Security. Targets marked proposed come from the developer and must be agreed with the supervisor. Requirements that apply to the whole system say so. Sources are the IDs of the assumptions, dependencies and constraints table (Section~1.5) and the requirement sources table (Section~2.1).
+Grouped by quality attribute. Targets marked proposed come from the developer and must be agreed with the supervisor. Requirements that apply to the whole system say so.
 
 \begin{description}
-\item[NFR-001 (Security)] The system uses the user's location only while it is open and never stores it. \textit{Applies to: UC-002. Source: A-08. Priority (proposed): Must. How to check: Use location during a journey, then search the database and server logs for coordinates.}
-\item[NFR-002 (Security)] Before using the AI assistant, users are told that flagged conversations may be reviewed by the Train Manager. Conversations that are not flagged are not stored. \textit{Applies to: UC-003. Source: A-09. Priority (proposed): Must. How to check: Open the assistant and confirm the notice is shown. Ask one question without flagging it and confirm nothing is saved.}
-\item[NFR-003 (Reliability and recovery)] If the AI service does not reply within 10 seconds, the system shows a message and offers the manual route planner. \textit{Applies to: UC-003. Source: D-02. Priority (proposed): Must. How to check: Delay or block the AI API and confirm the message and planner link appear at 10 seconds.}
-\item[NFR-004 (Reliability and recovery)] If the map or the route data is unavailable, the system tells the user and still shows text directions where possible. \textit{Applies to: UC-002. Source: D-01, D-03. Priority (proposed): Should. How to check: Block the map requests and confirm the text directions and the message are shown.}
-\item[NFR-005 (Reliability and recovery)] If the timetable data cannot be used to calculate train positions, the journey continues with only the user's own position shown. \textit{Applies to: UC-002. Source: A-11. Priority (proposed): Could. How to check: Make the timetable data unavailable and confirm the message appears and the journey still works.}
-\item[NFR-006 (Performance)] Route options are shown within 3 seconds (proposed) for most searches on a normal mobile connection. \textit{Applies to: UC-002. Source: Proposed. Priority (proposed): Should. How to check: Time 20 searches between different station pairs with the browser developer tools.}
-\item[NFR-007 (Performance)] Station suggestions appear within 1 second (proposed) of the user typing. \textit{Applies to: UC-002. Source: Proposed. Priority (proposed): Could. How to check: Type five partial names and time how long the list takes to appear.}
-\item[NFR-008 (Performance)] Scheduled train markers refresh about every [N] seconds (for example 30) without the page reloading. This is the refresh interval used in FR-025. \textit{Applies to: UC-002. Source: FR-025. Priority (proposed): Could. How to check: Watch the markers during a journey and time the refresh.}
-\item[NFR-009 (Usability)] All pages can be used on a 360-pixel-wide phone screen without horizontal scrolling. \textit{Applies to: System-wide. Source: C-01. Priority (proposed): Should. How to check: Open the home, route, journey, forum and Train Manager pages at 360 pixels wide.}
-\item[NFR-010 (Usability)] The interface is available in English and Malay. \textit{Applies to: System-wide. Source: SRC-01, SRC-02. Priority (proposed): Could. How to check: Switch the language and confirm all labels, messages and the fixed AI replies change.}
-\item[NFR-011 (Usability)] A first-time rider can follow the directions for a route with one line change without help. \textit{Applies to: UC-002. Source: SRC-01 (29 of 50 get confused at an interchange). Priority (proposed): Could. How to check: Ask 5 people who do not know the lines to follow the directions. At least 4 should reach the destination station (proposed target).}
-\item[NFR-012 (Compatibility)] The system works in current Google Chrome and Microsoft Edge. \textit{Applies to: System-wide. Source: C-01. Priority (proposed): Should. How to check: Run the main flows of UC-001 to UC-006 in both browsers.}
-\item[NFR-013 (Security)] The deployed site uses HTTPS only, because browsers allow geolocation only on secure pages. \textit{Applies to: System-wide. Source: C-02. Priority (proposed): Must. How to check: Open the deployed site, confirm it uses HTTPS and the location prompt appears.}
-\item[NFR-014 (Security)] Passwords are stored hashed and never in plain text. \textit{Applies to: System-wide. Source: Proposed. Priority (proposed): Must. How to check: Inspect the user table and confirm no readable passwords.}
-\item[NFR-015 (Security)] Train Manager pages and actions are refused to guests and registered users, and station notices and forum notes are shown only to registered users. \textit{Applies to: System-wide. Source: A-03. Priority (proposed): Should. How to check: Request Train Manager pages as a guest and as a registered user and confirm both are refused. Check that a guest sees no notices and no forum notes.}
-\item[NFR-016 (Other relevant quality)] Pages that show data from data.gov.my credit it as the source, as its licence requires. \textit{Applies to: System-wide. Source: C-04. Priority (proposed): Could. How to check: Check each page with GTFS-based data for the credit line. Read the licence terms and note them.}
-\item[NFR-017 (Maintainability)] The source of train positions is kept in one component, so a live feed can replace the timetable simulation later. \textit{Applies to: UC-002. Source: A-10. Priority (proposed): Could. How to check: Review the code and swap in a test source without changing the map code.}
+\item[NFR-001 (Performance)] At least 95\% of route searches shall display results within 3 seconds with 20 concurrent users. \textit{Applies to: UC-02. Source: Proposed. Priority (proposed): Should. Verification: Timed load test in an agreed environment.}
+\item[NFR-002 (Security)] Passwords shall be stored hashed and salted. No password shall be stored in plain text. \textit{Applies to: UC-01. Source: Proposed. Priority (proposed): Must. Verification: Inspect stored account records and code.}
+\item[NFR-003 (Security)] Registered-only functions (FR-300, FR-500, FR-1000 to FR-1700, FR-1900) and Train Manager-only functions (FR-1400, FR-1800, FR-2000, FR-2100) shall be refused to users without the required role. \textit{Applies to: System-wide. Source: SRC-03 (FT-01). Priority (proposed): Must. Verification: Try each function as guest, registered user and Train Manager. Unauthorised attempts are refused.}
+\item[NFR-004 (Usability)] At least 8 of 10 first-time riders shall complete a route search and find the line change without assistance within 3 minutes. \textit{Applies to: UC-02. Source: SRC-01 (20 of 45 respondents are first-time riders or tourists), proposed target. Priority (proposed): Should. Verification: Usability test with 10 representative users.}
+\item[NFR-005 (Localisation)] The interface shall be available in English and Malay. \textit{Applies to: System-wide. Source: SRC-03 (1.5.2). Priority (proposed): Should. Verification: Switch language and check every page.}
+\item[NFR-006 (Compatibility)] The system shall display and work in current Google Chrome and Microsoft Edge, on phone and computer screen sizes. \textit{Applies to: System-wide. Source: SRC-03 (3.2, 1.1). Priority (proposed): Must. Verification: Run the main flows on both browsers at one phone-size and one desktop-size window.}
+\item[NFR-007 (Reliability)] If the AI service fails or does not reply within 10 seconds, the system shall show a message and offer the manual route planner. \textit{Applies to: UC-03. Source: SRC-03 (1.3). Priority (proposed): Must. Verification: Simulate an AI failure and a delayed reply.}
+\item[NFR-008 (Correctness)] Every route stated by the AI assistant shall be identical to the route engine result for the same stations. \textit{Applies to: UC-03. Source: SRC-03 (1.3). Priority (proposed): Must. Verification: Compare 20 test questions with route engine output. All 20 must match.}
 \end{description}
