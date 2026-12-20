@@ -1,6 +1,7 @@
 \chapter{Requirements Elicitation and Validation}
 \label{ch:elicitation}
-This chapter records where the requirements came from and what was done to check them. It reports only evidence that exists. The comparison with Google Maps, Moovit and MyRapid PULSE is in SPMP Chapter 2.
+
+This chapter explains how the project requirements were obtained, analysed and checked. It reports only what was actually done and learned. The comparison with Google Maps, Moovit and MyRapid PULSE is in the SPMP.
 
 \section{Requirement Sources}
 \begin{singlespace}\small
@@ -10,64 +11,39 @@ This chapter records where the requirements came from and what was done to check
 \endfirsthead
 \toprule ID & Source & Date or version \\\midrule
 \endhead
-SRC-01 & Google Form questionnaire, 45 anonymous responses from rail users & 25 Nov 2026 \\
-SRC-02 & Functional requirements list & Draft v4, 2 Nov 2026 \\
-SRC-03 & SPMP scope (1.5), coverage (1.5.2) and specification (3.2) & Interim 1, 12 Nov 2026 \\
-SRC-04 & Prasarana rapid-rail-kl GTFS Static feed, data.gov.my & Accessed 11 Nov 2026 (SPMP) \\
+SRC-01 & Google Form questionnaire, 50 anonymous responses from rail users & 25 to 27 Nov 2026 \\
+SRC-02 & SPMP scope, coverage and specification & Interim 1, 12 Nov 2026 \\
+SRC-03 & Prasarana rapid-rail-kl GTFS Static feed, data.gov.my (Government of Malaysia, 2026a) & Accessed 11 Nov 2026 \\
+SRC-04 & Supervisor feedback on who the system is for & [add date] \\
+SRC-05 & Developer brainstorming and decisions for this version (Section~\ref{sec:creativity}). Not yet confirmed by the supervisor. & Dec 2026 \\
+SRC-06 & data.gov.my GTFS Realtime API documentation (Government of Malaysia, 2026b) & Checked [add the date you checked] \\
 \bottomrule
 \end{longtable}\end{singlespace}
+
 \subsection{Stakeholders}
-Rail users in four self-described groups (see 2.2) and the Train Manager role.
+\begin{itemize}
+\item \textbf{Rail users} need to plan and follow a journey, know where to change lines and find station information. Their input came from the questionnaire (SRC-01), which had 50 anonymous respondents.
+\item \textbf{Supervisor} needs a specification that matches the approved scope and is clear about who the system is for. Input came as feedback on the intended users (SRC-04). A review of this draft is pending.
+\item \textbf{Train Manager} needs simple tools to keep notices current and to moderate the forum and the AI assistant. This is an internal role, so no separate input was obtained. Its needs are developer decisions (SRC-05).
+\end{itemize}
 
 \subsection{Documents}
-SRC-02 to SRC-04.
+The SPMP (SRC-02) is an internal document, version Interim 1, 12 November 2026. The GTFS Static feed (SRC-03) is a published data source (Government of Malaysia, 2026a), accessed on 11 November 2026. The GTFS Realtime API documentation (SRC-06) (Government of Malaysia, 2026b) is also a published source. No other forms, policies or standards have been used as sources so far. [confirm]
 
 \subsection{Existing Systems}
-Compared in SPMP Chapter 2. In the questionnaire, respondents said they plan trips with Google Maps (14 of 45), by following signs (13), by asking a friend or family member (7), and with MyRapid PULSE, Moovit, Waze, Grab or ChatGPT.
+The SPMP compares Google Maps, Moovit and MyRapid PULSE, based on their descriptions and on public user reviews. It found that all three give a route, but none explains the interchange in simple steps, and none offers shared station notes together with conversational help.
+
+The questionnaire supports this. Respondents said they plan trips with Google Maps (16 of 50), by following signs (14), by asking a friend or family member (8), with Moovit (2) and with MyRapid PULSE (2). A few wrote in other answers, such as Grab, Waze, ChatGPT or an online map PDF. Meanwhile 29 of 50 said they get confused when changing lines at an interchange, which is the part that the existing applications explain least.
 
 \section{Elicitation Techniques}
-\subsection{Supporting Technique: Questionnaire (SRC-01)}
-Shared on 25 November 2026, 45 responses. Purpose: find where riders get confused, what they use now, which features they would use and how they feel about an AI guide. Self-described skill: first time or almost never 10, tourist 10, regular 18, rail pro 7. The summary is in Appendix~\ref{app:evidence}.
+Three techniques were used: document analysis, brainstorming and a questionnaire. No interviews, workshops or observation sessions were carried out for this version, so none are reported. If any are carried out later, they will be added as new source IDs.
 
-\subsection{Document Analysis (SRC-02 to SRC-04)}
-The FR list gave the first 18 requirements. FR-1900 to FR-2100 were added by the developer on 8 December 2026 and are not in the FR list. The SPMP gave the nine scope items, the coverage and the technology constraints. The GTFS data gave the station-name and interchange constraints (A-01, A-02).
+\subsection{Document Analysis}
+\textbf{Purpose:} to take the agreed scope and the data constraints into the requirements. \textbf{Source:} the SPMP (SRC-02), the GTFS Static feed (SRC-03) and the GTFS Realtime documentation (SRC-06). \textbf{Procedure:} the SPMP scope items FT-01 to FT-09, the coverage and the technology constraints were read and carried into Chapter 1. The GTFS Realtime documentation was read to check whether train positions are available for LRT and MRT. \textbf{Findings:} the SPMP gave nine scope items, which became six use cases. The GTFS feed is the source of station and line data. Whether it holds interchange (transfer) data, whether it has station coordinates, and how station names differ between lines are still to be checked (assumptions A-01 and A-02). The GTFS Realtime documentation describes a vehicle position feed, updated every 30 seconds. It lists feeds for Prasarana buses and for KTMB, and says that rapid-rail-kl does not yet have a stable realtime feed (assumption A-10). Train positions are therefore simulated from the timetable.
 
-\subsection{Conversational Technique: Interviews}
-The SPMP Gantt chart plans interviews with representative users (preparation 17 Nov, interviews 18 and 19 Nov, analysis 22 Nov 2026). No interview evidence is included in this draft. Add it as a new SRC ID when it is available.
-
-\section{Findings and Requirement Derivation}
-\begin{singlespace}\small
-\begin{longtable}{@{}P{0.100\textwidth}P{0.500\textwidth}P{0.270\textwidth}@{}}
-\caption{Elicitation findings and resulting requirements}\label{tab:findings}\\
-\toprule Source & Finding or evidence & Resulting IDs \\\midrule
-\endfirsthead
-\toprule Source & Finding or evidence & Resulting IDs \\\midrule
-\endhead
-SRC-03 & Nine in-scope items FT-01 to FT-09 (SPMP 1.5.1). & UC-01 to UC-06; FR-100 to FR-2100 \\
-SRC-03 & Languages are English and Malay (SPMP 1.5.2). 1 of 45 respondents also asked for Malay. & NFR-005 \\
-SRC-03 & Mobile-friendly web application for current Chrome and Edge (SPMP 3.2). & NFR-006 \\
-SRC-03 & The assistant never chooses the route. If it is unavailable, the manual planner is used (SPMP 1.3). & FR-1000; NFR-007; NFR-008 \\
-SRC-04 & No transfers file. Station names differ per line. & FR-400, FR-600 (A-01, A-02) \\
-SRC-01 & 26 of 45 said changing lines at an interchange is where they get confused. & UC-02; FR-600, FR-700 \\
-SRC-01 & 29 of 45 would use simple step-by-step directions with line changes explained. & FR-600 \\
-SRC-01 & 19 of 45 would use a best arrival station with the easiest interchange. 9 of 45 would use a walk or e-hail suggestion. & FR-700, FR-800 \\
-SRC-01 & Attitude to an AI guide: 14 yes, 18 only if they can also search routes themselves, 9 not sure, 4 no. & UC-03; FR-1000, FR-1100; NFR-007 \\
-Developer proposal (8 Dec 2026) & The Train Manager keeps the AI assistant on track by reviewing answers that users flag and by maintaining the station names it accepts. Not yet in the SPMP; the supervisor is to confirm. & UC-03; FR-1900 to FR-2100 \\
-SRC-01 & 10 of 45 want a journey history. & UC-04; FR-1200, FR-1300 \\
-SRC-01 & 6 of 45 want station notices and a user tips forum. & UC-05, UC-06; FR-900, FR-1400, FR-1500 to FR-1800 \\
-SRC-01 & 27 of 45 asked for real-time train delays. 11 of 45 asked for pictures or videos of interchanges. & Not covered. Open point 3. \\
-\bottomrule
-\end{longtable}\end{singlespace}
-\section{Validation and Prioritisation}
-Priority scheme: Must, Should, Could. All priorities and non-functional targets in this draft are \textbf{proposed} by the developer. Nothing has been approved by the supervisor or by stakeholders yet.
-
-\begin{singlespace}\small
-\begin{longtable}{@{}P{0.131\textwidth}P{0.225\textwidth}P{0.092\textwidth}P{0.422\textwidth}@{}}
-\caption{Validation record}\label{tab:validation}\\
-\toprule Date & Reviewer role & Version & Decisions and open issues \\\midrule
-\endfirsthead
-\toprule Date & Reviewer role & Version & Decisions and open issues \\\midrule
-\endhead
-26 Nov 2026 & Supervisor (planned) & 0.2 & Pending review. Open points are in Chapter 5. \\
-\bottomrule
-\end{longtable}\end{singlespace}
+\subsection{Creativity Techniques}\label{sec:creativity}
+\textbf{Purpose:} to decide which features the system should have beyond the SPMP scope. \textbf{Source:} the developer (SRC-05). \textbf{Date:} December 2026. \textbf{Procedure:} the developer explored the user journey from opening the system to arriving at the destination and listed the ideas that came up. Each idea was accepted, deferred or rejected.
+\begin{itemize}
+\item \textbf{Accepted:} a rail information home page; interchange pictures with left, straight or right guidance; live position for registered users; scheduled train positions on the journey map, simulated from the GTFS timetable; route comparison with a recommended route; review of flagged AI conversations by the Train Manager.
+\item \textbf{Deferred:} live train positions, train delays, arrival time predictions and service alerts, because no realtime feed exists for LRT and MRT; ticket prices and fares; restricting a user's access to the AI assistant.
+\end{itemize}
