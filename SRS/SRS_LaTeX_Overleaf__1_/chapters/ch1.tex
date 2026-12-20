@@ -82,15 +82,18 @@ The system uses it for station suggestions and for live position tracker, and do
 \endfirsthead
 \toprule SPMP scope item & Use case & Requirements \\\midrule
 \endhead
-FT-01 User accounts and registration (guest, registered user, Train Manager) & UC-01 & FR-100, FR-200, FR-300 \\
-FT-02 Route search with frequent station suggestions & UC-02 & FR-400, FR-500 \\
-FT-03 Step-by-step directions showing line changes & UC-02 & FR-600 \\
-FT-04 Recommended arrival station with the easiest interchange & UC-02 & FR-700 \\
-FT-05 Walking or e-hailing suggestion for the last stretch & UC-02 & FR-800 \\
-FT-06 AI journey assistant with follow-up questions and manual planner fallback & UC-03 & FR-1000, FR-1100, FR-1900 to FR-2100, NFR-007 \\
-FT-07 Journey history (save, view, rename, delete, folders) & UC-04 & FR-1200, FR-1300 \\
-FT-08 Station notices managed by the Train Manager & UC-05 (shown in UC-02) & FR-1400, FR-900 \\
-FT-09 Station forum (registered users post, all users read, Train Manager removes) & UC-06 & FR-1500 to FR-1800 \\
+FT-01 User accounts and registration (guest, registered user, Train Manager) & SPMP & UC-001 & FR-001 to FR-005 \\
+FT-02 Route search with station suggestions, ranked by distance when the user allows location & SPMP & UC-002 & FR-006, FR-007 \\
+FT-03 Step-by-step directions with line changes and interchange guidance (pictures) & SPMP, extended & UC-002 & FR-009, FR-010 \\
+FT-04 Route comparison and recommended route & SPMP, extended & UC-002 & FR-008 \\
+FT-05 Walking or e-hailing suggestion for the last stretch & SPMP & UC-002 & FR-011 \\
+Rail information home page & New & UC-002 & FR-006 \\
+Live position during a journey (registered users) & New & UC-002 & FR-013, FR-014 \\
+Scheduled train positions on the journey map (registered users) & New & UC-002 & FR-025 \\
+FT-06 AI journey assistant with follow-up questions, manual planner as fallback, and review of flagged conversations & SPMP, extended & UC-003 & FR-015 to FR-018 \\
+FT-07 Journey history (save, view, rename, delete, folders) & SPMP & UC-004 & FR-019, FR-020 \\
+FT-08 Station notices managed by the Train Manager, shown to registered users on their route & SPMP, changed & UC-005 (shown in UC-002) & FR-021, FR-022, FR-012 \\
+FT-09 Station forum (registered users read and post, Train Manager removes) & SPMP, changed & UC-006 & FR-023, FR-024 \\
 \bottomrule
 \end{longtable}\end{singlespace}
 \textbf{Out of scope:} 
