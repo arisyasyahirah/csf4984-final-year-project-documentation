@@ -35,7 +35,6 @@ UC-006 & Manage forum & Registered user, Train Manager \\
 \bottomrule
 \end{longtable}\end{singlespace}
 
-\clearpage
 \subsection{UC-001: Manage User Accounts and Registration}\label{sec:uc001}
 \begin{singlespace}\small
 \begin{longtable}{@{}P{0.240\textwidth}P{0.680\textwidth}@{}}
@@ -44,7 +43,7 @@ UC-006 & Manage forum & Registered user, Train Manager \\
 \endfirsthead
 \toprule Field & Description \\\midrule
 \endhead
-Primary actor(s) / priority & Guest (register), Registered user (log in, profile), Train Manager (log in) / Must \\
+Primary actor(s) / priority & Guest (register), Registered user (log in, profile), Train Manager (log in) / High \\
 Purpose & A user wants to register, log in, log out and manage their own account so that they can use the features that need an account. \\
 Stakeholders and interests & Rail users: a simple account. Train Manager: access to Train Manager pages. \\
 Goal and trigger & A user wants to register, log in, log out or manage their own profile. \\
@@ -77,7 +76,7 @@ Document / design reference & SRS section~\ref{sec:uc001}; Use case diagram UC-0
 \bottomrule
 \end{longtable}
 \end{singlespace}
-\clearpage
+
 \subsection{UC-002: Manage Route Searching}\label{sec:uc002}
 \begin{singlespace}\small
 \begin{longtable}{@{}P{0.240\textwidth}P{0.680\textwidth}@{}}
@@ -86,7 +85,7 @@ Document / design reference & SRS section~\ref{sec:uc001}; Use case diagram UC-0
 \endfirsthead
 \toprule Field & Description \\\midrule
 \endhead
-Primary actor(s) / priority & Guest, Registered user / Must for route search, route options and directions; Should for station suggestions, interchange guidance, last-stretch advice, notices and the live journey; Could for scheduled train positions \\
+Primary actor(s) / priority & Guest, Registered user / High for route search, route options and directions; Medium for station suggestions, interchange guidance, last-stretch advice, notices and the live journey; Low for scheduled train positions \\
 Purpose & A rider wants to plan a journey between two stations and follow it, so that they know where to board, where to change lines and when to get off. \\
 Stakeholders and interests & Rail users: clear directions and an easy interchange. \\
 Goal and trigger & A user wants directions between two stations. \\
@@ -132,7 +131,7 @@ Any & Any step: the route data or map is unavailable: the system tells the user,
 \end{longtable}
 A Guest sees steps 1 to 8.
 \end{singlespace}
-\clearpage
+
 \subsection{UC-003: Manage AI Journey Assistant}\label{sec:uc003}
 \begin{singlespace}\small
 \begin{longtable}{@{}P{0.240\textwidth}P{0.680\textwidth}@{}}
@@ -141,7 +140,7 @@ A Guest sees steps 1 to 8.
 \endfirsthead
 \toprule Field & Description \\\midrule
 \endhead
-Primary actor(s) / priority & Registered user (ask, flag) and Train Manager (review flagged conversations) / Must for asking, Should for flagging and review \\
+Primary actor(s) / priority & Registered user (ask, flag) and Train Manager (review flagged conversations) / High for asking, Medium for flagging and review \\
 Purpose & A registered user wants help with a journey in everyday words, and the Train Manager wants to keep the assistant on topic. \\
 Stakeholders and interests & Riders who do not know what to enter. Developer: the assistant must never invent a route. Train Manager: the assistant stays on topic. \\
 Goal and trigger & A user wants help with a journey in everyday words. \\
@@ -177,7 +176,7 @@ Document / design reference & SRS section~\ref{sec:uc003}; Use case diagram UC-0
 \bottomrule
 \end{longtable}
 \end{singlespace}
-\clearpage
+
 \subsection{UC-004: Manage Journey History}\label{sec:uc004}
 \begin{singlespace}\small
 \begin{longtable}{@{}P{0.240\textwidth}P{0.680\textwidth}@{}}
@@ -186,7 +185,7 @@ Document / design reference & SRS section~\ref{sec:uc003}; Use case diagram UC-0
 \endfirsthead
 \toprule Field & Description \\\midrule
 \endhead
-Primary actor(s) / priority & Registered user / Must for save and view, Could for rename, delete and folders \\
+Primary actor(s) / priority & Registered user / High for save and view, Low for rename, delete and folders \\
 Purpose & A registered user wants to keep and organise journeys so that they can find a trip they have used before. \\
 Stakeholders and interests & Riders who repeat trips and want to find them again. \\
 Goal and trigger & A user wants to keep and organise journeys. \\
@@ -216,7 +215,7 @@ Document / design reference & SRS section~\ref{sec:uc004}; Use case diagram UC-0
 \bottomrule
 \end{longtable}
 \end{singlespace}
-\clearpage
+
 \subsection{UC-005: Manage Station Notices and Availability}\label{sec:uc005}
 \begin{singlespace}\small
 \begin{longtable}{@{}P{0.240\textwidth}P{0.680\textwidth}@{}}
@@ -225,7 +224,7 @@ Document / design reference & SRS section~\ref{sec:uc004}; Use case diagram UC-0
 \endfirsthead
 \toprule Field & Description \\\midrule
 \endhead
-Primary actor(s) / priority & Train Manager (manage), Registered user (sees notices through UC-002) / Must \\
+Primary actor(s) / priority & Train Manager (manage), Registered user (sees notices through UC-002) / High \\
 Purpose & The Train Manager wants to keep station notices current, and registered users want to see the notices that affect their route. \\
 Stakeholders and interests & Registered users: current station information. Train Manager: easy upkeep. \\
 Goal and trigger & The Train Manager wants to keep station notices current. \\
@@ -256,7 +255,7 @@ Document / design reference & SRS section~\ref{sec:uc005}; Use case diagram UC-0
 \bottomrule
 \end{longtable}
 \end{singlespace}
-\clearpage
+
 \subsection{UC-006: Manage Forum}\label{sec:uc006}
 \begin{singlespace}\small
 \begin{longtable}{@{}P{0.240\textwidth}P{0.680\textwidth}@{}}
@@ -265,7 +264,7 @@ Document / design reference & SRS section~\ref{sec:uc005}; Use case diagram UC-0
 \endfirsthead
 \toprule Field & Description \\\midrule
 \endhead
-Primary actor(s) / priority & Registered user (read, post, edit, delete own notes), Train Manager (remove notes) / Should \\
+Primary actor(s) / priority & Registered user (read, post, edit, delete own notes), Train Manager (remove notes) / Medium \\
 Purpose & A user wants to share or read a note about a station, and the Train Manager wants to remove inappropriate notes. \\
 Stakeholders and interests & Riders: tips from other riders. Train Manager: a clean forum. \\
 Goal and trigger & A user wants to share or read a note about a station, or the Train Manager wants to remove a note. \\
@@ -295,10 +294,10 @@ Document / design reference & SRS section~\ref{sec:uc006}; Use case diagram UC-0
 \bottomrule
 \end{longtable}
 \end{singlespace}
-\clearpage
+
 \section{Functional Requirements Catalogue}
 \label{sec:catalogue}
-Each requirement states what the system shall do, the use case steps it supports, its source, its priority and its acceptance criteria. Some requirements group closely related behaviours of one function; their acceptance criteria test each behaviour. Requirements are grouped by module. Sources are the IDs of the requirement sources table in Section~2.1; SRC-02 is the SPMP scope item shown in Table~\ref{tab:scope}. Priorities use the Must, Should and Could scheme of Section~2.4. Acceptance criteria guide later test design and are not test results.
+Each requirement states what the system shall do, the use case steps it supports, its source, its priority and its acceptance criteria. Some requirements group closely related behaviours of one function; their acceptance criteria test each behaviour. Requirements are grouped by module. Sources are the IDs of the requirement sources table in Section~2.1; SRC-02 is the SPMP scope item shown in Table~\ref{tab:scope}. Priorities use the High, Medium and Low scheme of Section~2.4. Acceptance criteria guide later test design and are not test results.
 
 \begin{singlespace}\small
 \begin{longtable}{@{}P{0.100\textwidth}P{0.440\textwidth}P{0.120\textwidth}P{0.220\textwidth}@{}}
@@ -307,31 +306,31 @@ Each requirement states what the system shall do, the use case steps it supports
 \endfirsthead
 \toprule ID & Title & Priority & Use case \\\midrule
 \endhead
-FR-001 & Register an account & Must & UC-001 \\
-FR-002 & Log in & Must & UC-001 \\
-FR-003 & Log out & Should & UC-001 \\
-FR-004 & View and update own profile & Should & UC-001 \\
-FR-005 & Delete own account & Could & UC-001 \\
-FR-006 & Choose start and destination stations & Must & UC-002 \\
-FR-007 & Suggest stations while typing & Should & UC-002 \\
-FR-008 & Show route options and a recommendation & Must & UC-002 \\
-FR-009 & Show step-by-step directions & Must & UC-002 \\
-FR-010 & Show interchange guidance & Should & UC-002 \\
-FR-011 & Suggest how to finish the journey & Should & UC-002 \\
-FR-012 & Show station notices on the route & Should & UC-002, UC-005 \\
-FR-013 & Start a journey and show live position & Should & UC-002 \\
-FR-014 & End a journey without storing location & Should & UC-002 \\
-FR-015 & Ask the AI journey assistant & Must & UC-003 \\
-FR-016 & Handle off-topic questions & Should & UC-003 \\
-FR-017 & Flag an AI answer & Should & UC-003 \\
-FR-018 & Review flagged conversations & Should & UC-003 \\
-FR-019 & Save and view journeys & Must & UC-004, UC-002 \\
-FR-020 & Organise saved journeys & Could & UC-004 \\
-FR-021 & Create station notices & Must & UC-005 \\
-FR-022 & Manage station notices & Should & UC-005 \\
-FR-023 & Post and read station notes & Should & UC-006 \\
-FR-024 & Edit, delete and moderate notes & Should & UC-006 \\
-FR-025 & Show scheduled train positions on the map & Could & UC-002 \\
+FR-001 & Register an account & High & UC-001 \\
+FR-002 & Log in & High & UC-001 \\
+FR-003 & Log out & Medium & UC-001 \\
+FR-004 & View and update own profile & Medium & UC-001 \\
+FR-005 & Delete own account & Low & UC-001 \\
+FR-006 & Choose start and destination stations & High & UC-002 \\
+FR-007 & Suggest stations while typing & Medium & UC-002 \\
+FR-008 & Show route options and a recommendation & High & UC-002 \\
+FR-009 & Show step-by-step directions & High & UC-002 \\
+FR-010 & Show interchange guidance & Medium & UC-002 \\
+FR-011 & Suggest how to finish the journey & Medium & UC-002 \\
+FR-012 & Show station notices on the route & Medium & UC-002, UC-005 \\
+FR-013 & Start a journey and show live position & Medium & UC-002 \\
+FR-014 & End a journey without storing location & Medium & UC-002 \\
+FR-015 & Ask the AI journey assistant & High & UC-003 \\
+FR-016 & Handle off-topic questions & Medium & UC-003 \\
+FR-017 & Flag an AI answer & Medium & UC-003 \\
+FR-018 & Review flagged conversations & Medium & UC-003 \\
+FR-019 & Save and view journeys & High & UC-004, UC-002 \\
+FR-020 & Organise saved journeys & Low & UC-004 \\
+FR-021 & Create station notices & High & UC-005 \\
+FR-022 & Manage station notices & Medium & UC-005 \\
+FR-023 & Post and read station notes & Medium & UC-006 \\
+FR-024 & Edit, delete and moderate notes & Medium & UC-006 \\
+FR-025 & Show scheduled train positions on the map & Low & UC-002 \\
 \bottomrule
 \end{longtable}\end{singlespace}
 
@@ -341,35 +340,35 @@ FR-025 & Show scheduled train positions on the map & Could & UC-002 \\
 
 \noindent\textbf{Acceptance criteria:} Given a name, an unused email and a valid password, the account is created and registration is confirmed. Given an email that is already registered, registration is rejected with a clear message and no second account is created.
 
-\noindent\textit{Mapping: UC-001: 1, 1a, 2. Source: SRC-02 (FT-01). Priority: Must.}
+\noindent\textit{Mapping: UC-001: 1, 1a, 2. Source: SRC-02 (FT-01). Priority: High.}
 
 \paragraph{FR-002: Log in}
 \noindent\textbf{Requirement statement:} The system shall allow a registered user or a Train Manager to log in with their email and password and shall show the page for their role.
 
 \noindent\textbf{Acceptance criteria:} Given valid credentials, a registered user and a Train Manager each see their own role page. Given an unknown email or a wrong password, no session starts and the same generic message is shown for both.
 
-\noindent\textit{Mapping: UC-001: 3, 3a, 4. Source: SRC-02 (FT-01). Priority: Must.}
+\noindent\textit{Mapping: UC-001: 3, 3a, 4. Source: SRC-02 (FT-01). Priority: High.}
 
 \paragraph{FR-003: Log out}
 \noindent\textbf{Requirement statement:} The system shall end the user's session when the user logs out.
 
 \noindent\textbf{Acceptance criteria:} Given a logged-in user who logs out, the login page is shown. A protected page requested with the old session is refused.
 
-\noindent\textit{Mapping: UC-001: 7. Source: SRC-02 (FT-01). Priority: Should.}
+\noindent\textit{Mapping: UC-001: 7. Source: SRC-02 (FT-01). Priority: Medium.}
 
 \paragraph{FR-004: View and update own profile}
 \noindent\textbf{Requirement statement:} The system shall allow a registered user to view and update their own name and email.
 
 \noindent\textbf{Acceptance criteria:} Given a changed name that is saved, the new name is shown when the profile is opened again. Given invalid data such as an empty name, the change is rejected with a clear message and the old details remain.
 
-\noindent\textit{Mapping: UC-001: 5, 6, 6a. Source: SRC-02 (FT-01). Priority: Should.}
+\noindent\textit{Mapping: UC-001: 5, 6, 6a. Source: SRC-02 (FT-01). Priority: Medium.}
 
 \paragraph{FR-005: Delete own account}
 \noindent\textbf{Requirement statement:} The system shall allow a registered user to delete their own account after confirming.
 
 \noindent\textbf{Acceptance criteria:} Given a confirmed deletion, the account, saved journeys and forum notes are removed and the user can no longer log in. Given a cancel, nothing changes.
 
-\noindent\textit{Mapping: UC-001: 6, 6b. Source: SRC-02 (FT-01). Priority: Could.}
+\noindent\textit{Mapping: UC-001: 6, 6b. Source: SRC-02 (FT-01). Priority: Low.}
 
 \subsection{Route Searching Requirements}
 \paragraph{FR-006: Choose start and destination stations}
@@ -377,70 +376,70 @@ FR-025 & Show scheduled train positions on the map & Could & UC-002 \\
 
 \noindent\textbf{Acceptance criteria:} Given two different valid stations, the search starts. Given a name that matches no station, or the same station twice, no search runs and a clear message is shown. The home page also shows short rail information.
 
-\noindent\textit{Mapping: UC-002: 1, 3, 3a, 4, 4a, 5, 5a. Source: SRC-02 (FT-02), SRC-03, SRC-05 (home page). Priority: Must.}
+\noindent\textit{Mapping: UC-002: 1, 3, 3a, 4, 4a, 5, 5a. Source: SRC-02 (FT-02), SRC-03, SRC-05 (home page). Priority: High.}
 
 \paragraph{FR-007: Suggest stations while typing}
 \noindent\textbf{Requirement statement:} The system shall suggest similar station names while the user types, nearest first when the user has allowed location.
 
 \noindent\textbf{Acceptance criteria:} Given a partly typed or misspelled name, similar stations are listed. Given location allowed, nearer stations appear first and the nearest is offered as the start. Given location denied, the closest text matches appear first and the search still works. The location is not stored.
 
-\noindent\textit{Mapping: UC-002: 2, 2a. Source: SRC-02 (FT-02), SRC-03. Priority: Should.}
+\noindent\textit{Mapping: UC-002: 2, 2a. Source: SRC-02 (FT-02), SRC-03. Priority: Medium.}
 
 \paragraph{FR-008: Show route options and a recommendation}
 \noindent\textbf{Requirement statement:} The system shall show the route options side by side, each labelled by its strength (for example fastest, fewest interchanges, least walking), and mark as recommended the option with the lowest total score.
 
 \noindent\textbf{Acceptance criteria:} Given several routes, each shows its label, total time, interchanges and walking distance, and the lowest-score route is marked recommended and shown first. The score is 50\% ride time + 30\% interchange walking + 20\% final walking, with each factor scaled from 0 to 100 across the options before weighting. Given no route between two stations, a message says so and no route is shown.
 
-\noindent\textit{Mapping: UC-002: 5b, 6. Source: SRC-01, SRC-02 (FT-04). Priority: Must.}
+\noindent\textit{Mapping: UC-002: 5b, 6. Source: SRC-01, SRC-02 (FT-04). Priority: High.}
 
 \paragraph{FR-009: Show step-by-step directions}
 \noindent\textbf{Requirement statement:} The system shall show step-by-step directions for the route option the user chooses, including the line, direction and change station.
 
 \noindent\textbf{Acceptance criteria:} Given a route with one line change, the directions show the first line and direction, the change station, the second line and direction, and the destination. They match the option the user chose.
 
-\noindent\textit{Mapping: UC-002: 7, 8. Source: SRC-01, SRC-02 (FT-03), SRC-03. Priority: Must.}
+\noindent\textit{Mapping: UC-002: 7, 8. Source: SRC-01, SRC-02 (FT-03), SRC-03. Priority: High.}
 
 \paragraph{FR-010: Show interchange guidance}
 \noindent\textbf{Requirement statement:} The system shall show interchange pictures with left, straight or right guidance at each interchange on the chosen route.
 
 \noindent\textbf{Acceptance criteria:} Given an interchange with pictures, the pictures lead from the arriving platform to the next line. Given an interchange with no pictures, text steps are shown instead.
 
-\noindent\textit{Mapping: UC-002: 8, 8a. Source: SRC-01, SRC-02 (FT-03), SRC-05. Priority: Should.}
+\noindent\textit{Mapping: UC-002: 8, 8a. Source: SRC-01, SRC-02 (FT-03), SRC-05. Priority: Medium.}
 
 \paragraph{FR-011: Suggest how to finish the journey}
 \noindent\textbf{Requirement statement:} The system shall suggest walking or e-hailing for the last stretch of the journey, without naming an application.
 
 \noindent\textbf{Acceptance criteria:} Given a final walk shorter than 500 metres, a walking suggestion is shown. Given a longer final walk, an e-hailing suggestion is shown. No application name appears.
 
-\noindent\textit{Mapping: UC-002: 8. Source: SRC-01, SRC-02 (FT-05). Priority: Should.}
+\noindent\textit{Mapping: UC-002: 8. Source: SRC-01, SRC-02 (FT-05). Priority: Medium.}
 
 \paragraph{FR-012: Show station notices on the route}
 \noindent\textbf{Requirement statement:} The system shall show the active station notices on the chosen route to registered users only.
 
 \noindent\textbf{Acceptance criteria:} Given a registered user whose route passes a station with an active notice, the notice is shown. Given a guest, no notice is shown. Given a notice past its end time, it is shown to no one on routes but still appears in the Train Manager's list.
 
-\noindent\textit{Mapping: UC-002: 9; UC-005: 5, 5a. Source: SRC-01, SRC-02 (FT-08), SRC-05. Priority: Should.}
+\noindent\textit{Mapping: UC-002: 9; UC-005: 5, 5a. Source: SRC-01, SRC-02 (FT-08), SRC-05. Priority: Medium.}
 
 \paragraph{FR-013: Start a journey and show live position}
 \noindent\textbf{Requirement statement:} The system shall allow a registered user to start a journey from a chosen route and shall show the user's live position and current station on a map.
 
 \noindent\textbf{Acceptance criteria:} Given a registered user who starts a journey with location allowed, the map shows their position and nearest station and updates as they move. Given a guest, a log in or register prompt is shown and no journey starts. Given a position that cannot be determined, the user picks the current station from a list.
 
-\noindent\textit{Mapping: UC-002: 10, 10a, 11, 11a. Source: SRC-01, SRC-05. Priority: Should.}
+\noindent\textit{Mapping: UC-002: 10, 10a, 11, 11a. Source: SRC-01, SRC-05. Priority: Medium.}
 
 \paragraph{FR-014: End a journey without storing location}
 \noindent\textbf{Requirement statement:} The system shall end the journey when the user arrives or stops it and shall not store the user's location.
 
 \noindent\textbf{Acceptance criteria:} Given arrival at the destination, a message confirms it and the journey ends. Given the user stops, position updates stop. In both cases no location is stored.
 
-\noindent\textit{Mapping: UC-002: 11, 11b. Source: SRC-05. Priority: Should.}
+\noindent\textit{Mapping: UC-002: 11, 11b. Source: SRC-05. Priority: Medium.}
 
 \paragraph{FR-025: Show scheduled train positions on the map}
 \noindent\textbf{Requirement statement:} The system shall show the scheduled positions of trains on the chosen route's line on the journey map, calculated from the GTFS timetable, and shall label each position as scheduled.
 
 \noindent\textbf{Acceptance criteria:} Given a journey in progress, train markers appear on the map for the current time of day and refresh every 30 seconds. Every marker is labelled ``scheduled'', and no delay or arrival time is shown. Given the timetable data is unavailable, a message is shown, the user's own position is still shown and the journey continues.
 
-\noindent\textit{Mapping: UC-002: 12, 12a. Source: SRC-01, SRC-05, SRC-06 (A-10, A-11). Priority: Could.}
+\noindent\textit{Mapping: UC-002: 12, 12a. Source: SRC-01, SRC-05, SRC-06 (A-10, A-11). Priority: Low.}
 
 \subsection{AI Assistant Requirements}
 \paragraph{FR-015: Ask the AI journey assistant}
@@ -448,28 +447,28 @@ FR-025 & Show scheduled train positions on the map & Could & UC-002 \\
 
 \noindent\textbf{Acceptance criteria:} Given a question with a valid start and destination, the route in the answer is identical to the route engine result for the same stations. Given a question with no destination, the assistant asks for it and states no route.
 
-\noindent\textit{Mapping: UC-003: 1 to 4, 1a, 2a, 3a. Source: SRC-01, SRC-02 (FT-06). Priority: Must.}
+\noindent\textit{Mapping: UC-003: 1 to 4, 1a, 2a, 3a. Source: SRC-01, SRC-02 (FT-06). Priority: High.}
 
 \paragraph{FR-016: Handle off-topic questions}
 \noindent\textbf{Requirement statement:} The system shall give a fixed reply to a question that is not about rail journeys and shall save a copy of that conversation as flagged.
 
 \noindent\textbf{Acceptance criteria:} Given an off-topic question, the fixed reply is given and a copy is saved with reason ``off-topic'' and status ``open''. It appears in the Train Manager's list.
 
-\noindent\textit{Mapping: UC-003: 1b. Source: SRC-02 (FT-06), SRC-05. Priority: Should.}
+\noindent\textit{Mapping: UC-003: 1b. Source: SRC-02 (FT-06), SRC-05. Priority: Medium.}
 
 \paragraph{FR-017: Flag an AI answer}
 \noindent\textbf{Requirement statement:} The system shall allow a registered user to flag an assistant answer as wrong or unhelpful and shall save a copy of the conversation.
 
 \noindent\textbf{Acceptance criteria:} Given a flagged answer, a copy is saved with reason ``user report'' and status ``open'' and appears in the Train Manager's list. Conversations that are not flagged are not stored.
 
-\noindent\textit{Mapping: UC-003: 5. Source: SRC-02 (FT-06), SRC-05. Priority: Should.}
+\noindent\textit{Mapping: UC-003: 5. Source: SRC-02 (FT-06), SRC-05. Priority: Medium.}
 
 \paragraph{FR-018: Review flagged conversations}
 \noindent\textbf{Requirement statement:} The system shall allow the Train Manager to view flagged conversations, mark each as reviewed or no action, and delete it after confirming.
 
 \noindent\textbf{Acceptance criteria:} The Train Manager sees the question, answer, reason and status of each. After marking one, its new status is shown. Given a confirmed deletion, it leaves the list; given a cancel, it remains.
 
-\noindent\textit{Mapping: UC-003: 6, 6a, 7, 8, 8a. Source: SRC-02 (FT-06), SRC-05. Priority: Should.}
+\noindent\textit{Mapping: UC-003: 6, 6a, 7, 8, 8a. Source: SRC-02 (FT-06), SRC-05. Priority: Medium.}
 
 \subsection{Journey History Requirements}
 \paragraph{FR-019: Save and view journeys}
@@ -477,14 +476,14 @@ FR-025 & Show scheduled train positions on the map & Could & UC-002 \\
 
 \noindent\textbf{Acceptance criteria:} Given a route result, Save adds it to the user's history and confirms it. After logging out and in, the user's own journeys are listed and no one else's. Given none saved, an empty message is shown.
 
-\noindent\textit{Mapping: UC-004: 1, 2, 2a. Source: SRC-01, SRC-02 (FT-07). Priority: Must.}
+\noindent\textit{Mapping: UC-004: 1, 2, 2a. Source: SRC-01, SRC-02 (FT-07). Priority: High.}
 
 \paragraph{FR-020: Organise saved journeys}
 \noindent\textbf{Requirement statement:} The system shall allow a registered user to rename a saved journey, delete it after confirming, and move it into a folder.
 
 \noindent\textbf{Acceptance criteria:} Given a new name, the list shows it; an empty name is rejected. Given a confirmed deletion, the journey leaves the list. Given a folder, the moved journey shows under it, and a journey is in at most one folder.
 
-\noindent\textit{Mapping: UC-004: 3, 3a, 4, 5, 5a. Source: SRC-02 (FT-07). Priority: Could.}
+\noindent\textit{Mapping: UC-004: 3, 3a, 4, 5, 5a. Source: SRC-02 (FT-07). Priority: Low.}
 
 \subsection{Station Notice Requirements}
 \paragraph{FR-021: Create station notices}
@@ -492,14 +491,14 @@ FR-025 & Show scheduled train positions on the map & Could & UC-002 \\
 
 \noindent\textbf{Acceptance criteria:} Given all required fields, the notice is saved and appears in the list. Given a missing station or message, or an end time before the start time, it is not saved and a clear message names the problem.
 
-\noindent\textit{Mapping: UC-005: 2, 2a, 2b. Source: SRC-01, SRC-02 (FT-08). Priority: Must.}
+\noindent\textit{Mapping: UC-005: 2, 2a, 2b. Source: SRC-01, SRC-02 (FT-08). Priority: High.}
 
 \paragraph{FR-022: Manage station notices}
 \noindent\textbf{Requirement statement:} The system shall allow the Train Manager to view, update and delete station notices.
 
 \noindent\textbf{Acceptance criteria:} The Train Manager sees each notice with station, message, status and times. A changed message is shown to registered users on the affected route. Given a confirmed deletion, the notice leaves the list and routes; given a cancel, it remains.
 
-\noindent\textit{Mapping: UC-005: 1, 3, 4, 4a. Source: SRC-01, SRC-02 (FT-08). Priority: Should.}
+\noindent\textit{Mapping: UC-005: 1, 3, 4, 4a. Source: SRC-01, SRC-02 (FT-08). Priority: Medium.}
 
 \subsection{Forum Requirements}
 \paragraph{FR-023: Post and read station notes}
@@ -507,54 +506,54 @@ FR-025 & Show scheduled train positions on the map & Could & UC-002 \\
 
 \noindent\textbf{Acceptance criteria:} Given a note within 500 characters, it is saved and shown with the disclaimer. An empty or too long note is rejected with a clear message. A guest cannot read or post notes. A station with no notes shows an empty message.
 
-\noindent\textit{Mapping: UC-006: 1, 1a, 2, 2a. Source: SRC-01, SRC-02 (FT-09). Priority: Should.}
+\noindent\textit{Mapping: UC-006: 1, 1a, 2, 2a. Source: SRC-01, SRC-02 (FT-09). Priority: Medium.}
 
 \paragraph{FR-024: Edit, delete and moderate notes}
 \noindent\textbf{Requirement statement:} The system shall allow a registered user to edit and delete their own notes and the Train Manager to remove any inappropriate note.
 
 \noindent\textbf{Acceptance criteria:} Given the user's own note, it can be edited, and deleted after confirming. Given another user's note, editing and deleting are refused. A note the Train Manager removes no longer appears to users.
 
-\noindent\textit{Mapping: UC-006: 3, 3a, 3b, 4. Source: SRC-01, SRC-02 (FT-09). Priority: Should.}
+\noindent\textit{Mapping: UC-006: 3, 3a, 3b, 4. Source: SRC-01, SRC-02 (FT-09). Priority: Medium.}
 
 \section{Non-functional Requirements}
 \label{sec:nfr}
-Non-functional requirements are grouped by quality attribute. Each states a metric or check, its operating conditions and a verification method. Privacy items are filed under Security. Requirements that apply to the whole system say so. Sources are the IDs of the assumptions, dependencies and constraints table (Section~1.5) and the requirement sources table (Section~2.1). Priorities use the Must, Should and Could scheme of Section~2.4.
+Non-functional requirements are grouped by quality attribute. Each states a metric or check, its operating conditions and a verification method. Privacy items are filed under Security. Requirements that apply to the whole system say so. Sources are the IDs of the assumptions, dependencies and constraints table (Section~1.5) and the requirement sources table (Section~2.1). Priorities use the High, Medium and Low scheme of Section~2.4.
 
 \subsection{Performance}
 \begin{description}
-\item[NFR-006 (Performance)] At least 19 of 20 test route searches shall show route options within 3 seconds on a Fast 4G network profile. \textit{Applies to: UC-002. Source: SRC-05. Priority: Should. Verification: Time 20 searches between different station pairs with the browser developer tools set to Fast 4G.}
-\item[NFR-007 (Performance)] Station suggestions shall appear within 1 second after the user types, for each of five test inputs. \textit{Applies to: UC-002. Source: SRC-05. Priority: Could. Verification: Type five partial station names and time how long the list takes to appear.}
-\item[NFR-008 (Performance)] Scheduled train markers shall refresh every 30 seconds without the page reloading. This is the refresh interval used in FR-025. \textit{Applies to: UC-002. Source: FR-025. Priority: Could. Verification: Watch the markers during a journey and time five refreshes. Each should be 30 seconds apart, give or take 5 seconds.}
+\item[NFR-006 (Performance)] At least 19 of 20 test route searches shall show route options within 3 seconds on a Fast 4G network profile. \textit{Applies to: UC-002. Source: SRC-05. Priority: Medium. Verification: Time 20 searches between different station pairs with the browser developer tools set to Fast 4G.}
+\item[NFR-007 (Performance)] Station suggestions shall appear within 1 second after the user types, for each of five test inputs. \textit{Applies to: UC-002. Source: SRC-05. Priority: Low. Verification: Type five partial station names and time how long the list takes to appear.}
+\item[NFR-008 (Performance)] Scheduled train markers shall refresh every 30 seconds without the page reloading. This is the refresh interval used in FR-025. \textit{Applies to: UC-002. Source: FR-025. Priority: Low. Verification: Watch the markers during a journey and time five refreshes. Each should be 30 seconds apart, give or take 5 seconds.}
 \end{description}
 \subsection{Security (including privacy)}
 \begin{description}
-\item[NFR-001 (Security)] The system shall use the user's location only while the system is open and shall never store it. \textit{Applies to: UC-002. Source: A-08. Priority: Must. Verification: Use location during a journey, then search the database and the server logs for coordinates and find none.}
-\item[NFR-002 (Security)] The system shall tell users, before they use the AI assistant, that flagged conversations may be reviewed by the Train Manager, and shall not store conversations that are not flagged. \textit{Applies to: UC-003. Source: A-09. Priority: Must. Verification: Open the assistant and confirm the notice is shown. Ask one question without flagging it and confirm nothing is saved.}
-\item[NFR-013 (Security)] The deployed site shall use HTTPS only, because browsers allow geolocation only on secure pages. \textit{Applies to: System-wide. Source: C-02. Priority: Must. Verification: Open the deployed site, confirm that it uses HTTPS and that the location prompt appears.}
-\item[NFR-014 (Security)] The system shall store passwords hashed and never in plain text. \textit{Applies to: System-wide. Source: SRC-05. Priority: Must. Verification: Inspect the user table and confirm that no password is readable.}
-\item[NFR-015 (Security)] The system shall refuse Train Manager pages and actions to guests and registered users, and shall show station notices and forum notes only to registered users. \textit{Applies to: System-wide. Source: A-03. Priority: Should. Verification: Request Train Manager pages as a guest and as a registered user and confirm that both are refused. Confirm that a guest sees no notices and no forum notes.}
+\item[NFR-001 (Security)] The system shall use the user's location only while the system is open and shall never store it. \textit{Applies to: UC-002. Source: A-08. Priority: High. Verification: Use location during a journey, then search the database and the server logs for coordinates and find none.}
+\item[NFR-002 (Security)] The system shall tell users, before they use the AI assistant, that flagged conversations may be reviewed by the Train Manager, and shall not store conversations that are not flagged. \textit{Applies to: UC-003. Source: A-09. Priority: High. Verification: Open the assistant and confirm the notice is shown. Ask one question without flagging it and confirm nothing is saved.}
+\item[NFR-013 (Security)] The deployed site shall use HTTPS only, because browsers allow geolocation only on secure pages. \textit{Applies to: System-wide. Source: C-02. Priority: High. Verification: Open the deployed site, confirm that it uses HTTPS and that the location prompt appears.}
+\item[NFR-014 (Security)] The system shall store passwords hashed and never in plain text. \textit{Applies to: System-wide. Source: SRC-05. Priority: High. Verification: Inspect the user table and confirm that no password is readable.}
+\item[NFR-015 (Security)] The system shall refuse Train Manager pages and actions to guests and registered users, and shall show station notices and forum notes only to registered users. \textit{Applies to: System-wide. Source: A-03. Priority: Medium. Verification: Request Train Manager pages as a guest and as a registered user and confirm that both are refused. Confirm that a guest sees no notices and no forum notes.}
 \end{description}
 \subsection{Usability}
 \begin{description}
-\item[NFR-009 (Usability)] All pages shall be usable on a 360-pixel-wide phone screen without horizontal scrolling. \textit{Applies to: System-wide. Source: C-01. Priority: Should. Verification: Open the home, route, journey, forum and Train Manager pages at 360 pixels wide.}
-\item[NFR-010 (Usability)] The interface shall be available in English and Malay. \textit{Applies to: System-wide. Source: SRC-01, SRC-02. Priority: Could. Verification: Switch the language and confirm that all labels, messages and the fixed AI replies change.}
-\item[NFR-011 (Usability)] At least 4 of 5 test participants who do not know the lines shall follow the directions for a route with one line change and reach the destination station without help. \textit{Applies to: UC-002. Source: SRC-01 (29 of 50 get confused at an interchange). Priority: Could. Verification: Ask 5 people who do not know the lines to follow the directions and record how many reach the destination station.}
+\item[NFR-009 (Usability)] All pages shall be usable on a 360-pixel-wide phone screen without horizontal scrolling. \textit{Applies to: System-wide. Source: C-01. Priority: Medium. Verification: Open the home, route, journey, forum and Train Manager pages at 360 pixels wide.}
+\item[NFR-010 (Usability)] The interface shall be available in English and Malay. \textit{Applies to: System-wide. Source: SRC-01, SRC-02. Priority: Low. Verification: Switch the language and confirm that all labels, messages and the fixed AI replies change.}
+\item[NFR-011 (Usability)] At least 4 of 5 test participants who do not know the lines shall follow the directions for a route with one line change and reach the destination station without help. \textit{Applies to: UC-002. Source: SRC-01 (29 of 50 get confused at an interchange). Priority: Low. Verification: Ask 5 people who do not know the lines to follow the directions and record how many reach the destination station.}
 \end{description}
 \subsection{Reliability and Recovery}
 \begin{description}
-\item[NFR-003 (Reliability and recovery)] If the AI service does not reply within 10 seconds, the system shall show a message and offer the manual route planner. \textit{Applies to: UC-003. Source: D-02. Priority: Must. Verification: Delay or block the AI service and confirm that the message and the planner link appear at 10 seconds.}
-\item[NFR-004 (Reliability and recovery)] If the map does not load, the system shall show a message and still show the text directions for the chosen route. If the route data cannot be loaded, the system shall show a message and no route. \textit{Applies to: UC-002. Source: D-01, D-03. Priority: Should. Verification: Block the map requests and confirm the message and the text directions are shown. Block the route data and confirm the message is shown and no route appears.}
-\item[NFR-005 (Reliability and recovery)] If the timetable data cannot be used to calculate train positions, the system shall continue the journey with only the user's own position shown. \textit{Applies to: UC-002. Source: A-11. Priority: Could. Verification: Make the timetable data unavailable and confirm the message appears and the journey still works.}
+\item[NFR-003 (Reliability and recovery)] If the AI service does not reply within 10 seconds, the system shall show a message and offer the manual route planner. \textit{Applies to: UC-003. Source: D-02. Priority: High. Verification: Delay or block the AI service and confirm that the message and the planner link appear at 10 seconds.}
+\item[NFR-004 (Reliability and recovery)] If the map does not load, the system shall show a message and still show the text directions for the chosen route. If the route data cannot be loaded, the system shall show a message and no route. \textit{Applies to: UC-002. Source: D-01, D-03. Priority: Medium. Verification: Block the map requests and confirm the message and the text directions are shown. Block the route data and confirm the message is shown and no route appears.}
+\item[NFR-005 (Reliability and recovery)] If the timetable data cannot be used to calculate train positions, the system shall continue the journey with only the user's own position shown. \textit{Applies to: UC-002. Source: A-11. Priority: Low. Verification: Make the timetable data unavailable and confirm the message appears and the journey still works.}
 \end{description}
 \subsection{Compatibility}
 \begin{description}
-\item[NFR-012 (Compatibility)] The system shall work in current Google Chrome and Microsoft Edge. \textit{Applies to: System-wide. Source: C-01. Priority: Should. Verification: Run the main flows of UC-001 to UC-006 in both browsers.}
+\item[NFR-012 (Compatibility)] The system shall work in current Google Chrome and Microsoft Edge. \textit{Applies to: System-wide. Source: C-01. Priority: Medium. Verification: Run the main flows of UC-001 to UC-006 in both browsers.}
 \end{description}
 \subsection{Maintainability}
 \begin{description}
-\item[NFR-017 (Maintainability)] The system shall keep the source of train positions in one component, so that a live feed can replace the timetable simulation later. \textit{Applies to: UC-002. Source: A-10. Priority: Could. Verification: Review the code and swap in a test source without changing the map code.}
+\item[NFR-017 (Maintainability)] The system shall keep the source of train positions in one component, so that a live feed can replace the timetable simulation later. \textit{Applies to: UC-002. Source: A-10. Priority: Low. Verification: Review the code and swap in a test source without changing the map code.}
 \end{description}
 \subsection{Other Relevant Quality}
 \begin{description}
-\item[NFR-016 (Other relevant quality)] Pages that show data from data.gov.my shall credit it as the source and name its licence (CC BY 4.0). \textit{Applies to: System-wide. Source: C-04. Priority: Could. Verification: Check each page that shows GTFS-based data for the credit line and the licence name.}
+\item[NFR-016 (Other relevant quality)] Pages that show data from data.gov.my shall credit it as the source and name its licence (CC BY 4.0). \textit{Applies to: System-wide. Source: C-04. Priority: Low. Verification: Check each page that shows GTFS-based data for the credit line and the licence name.}
 \end{description}
