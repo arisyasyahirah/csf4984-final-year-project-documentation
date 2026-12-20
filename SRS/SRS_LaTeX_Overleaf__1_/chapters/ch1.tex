@@ -114,15 +114,15 @@ FT-09 Station forum (registered users read and post, Train Manager removes) & UC
 \section{User Classes and Characteristics}
 The system is open to all rail users. No user class is defined by how experienced the person is with the rail network. The classes differ only in what they can do. An actor interacts with the system, while a stakeholder may only have an interest in its outcomes.
 \begin{singlespace}\small
-\begin{longtable}{@{}P{0.105\textwidth}P{0.383\textwidth}P{0.383\textwidth}@{}}
-\caption{User classes and access}\label{tab:users}\\
-\toprule User class & Description & Access \\\midrule
+\begin{longtable}{@{}P{0.155\textwidth}P{0.16\textwidth}P{0.30\textwidth}P{0.355\textwidth}}
+\caption{User classes and access}\label{tab:userclasses}\\
+\toprule User class & Responsibilities & Skills and environment & Access \\ \midrule
 \endfirsthead
-\toprule User class & Description & Access \\\midrule
+\toprule User class & Responsibilities & Skills and environment & Access \\ \midrule
 \endhead
-Guest & Visitor without an account. Mostly tourists and other first-time riders. Works on a phone browser. No knowledge of the rail network is needed. Location permission is optional. & Read the rail information home page. Search stations with suggestions and optional location detection. Compare routes and see the recommended one. View directions with interchange pictures and last-stretch advice. Register. \\
-Registered user & A guest who has registered and logged in. Same skills and environment as a guest. & Search routes, view notices and forum notes, and also: profile, station suggestions, AI assistant, journey history, posting and editing own forum notes. \\
-Train Manager & Internal user who manages notices and moderates the forum. Not a customer (SPMP 4.3.7). Knows the rail network and can find public station information. Computer browser. & Create, update and delete station notices and availability. Remove inappropriate forum notes. Review flagged assistant answers and maintain the station names the assistant accepts. \\
+Guest & Plans journeys. May register. & A visitor who has not logged in, such as a tourist, a commuter or a regular rider. No knowledge of the rail network is needed. Phone or computer browser. Location permission is optional. & Read the rail information home page. Search stations with suggestions and optional location detection. Compare routes and see the recommended one. View directions with interchange pictures and last-stretch advice. Register. \\
+Registered user & Plans and follows journeys. Keeps forum notes appropriate. & A visitor who has registered and logged in. Same skills and environment as a guest. & Everything a guest can do, plus: view station notices on the route; start a journey, follow their live position and see scheduled train positions on the map; use the AI assistant and flag its answers; save and organise journeys; read, post and manage their own forum notes; manage their profile. \\
+Train Manager & Keeps station notices current. Moderates the forum and the AI assistant. & An internal user, not a customer. The account is created by the developer. Knows the rail network and can find public station information. Computer browser. & Create, view, update and delete station notices. Remove inappropriate forum notes. Review flagged AI conversations, mark each as reviewed or no action, and delete it. \\
 \bottomrule
 \end{longtable}\end{singlespace}
 
