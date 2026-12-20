@@ -75,19 +75,47 @@ and Train Manager maintenance of station names for the assistant, to avoid extra
 \endfirsthead
 \toprule Source & Finding or evidence & Resulting IDs \\\midrule
 \endhead
-SRC-03 & Nine in-scope items FT-01 to FT-09 (SPMP 1.5.1). & UC-01 to UC-06; FR-100 to FR-2100 \\
-SRC-03 & Languages are English and Malay (SPMP 1.5.2). 1 of 45 respondents also asked for Malay. & NFR-005 \\
-SRC-03 & Mobile-friendly web application for current Chrome and Edge (SPMP 3.2). & NFR-006 \\
-SRC-03 & The assistant never chooses the route. If it is unavailable, the manual planner is used (SPMP 1.3). & FR-1000; NFR-007; NFR-008 \\
-SRC-04 & No transfers file. Station names differ per line. & FR-400, FR-600 (A-01, A-02) \\
-SRC-01 & 26 of 45 said changing lines at an interchange is where they get confused. & UC-02; FR-600, FR-700 \\
-SRC-01 & 29 of 45 would use simple step-by-step directions with line changes explained. & FR-600 \\
-SRC-01 & 19 of 45 would use a best arrival station with the easiest interchange. 9 of 45 would use a walk or e-hail suggestion. & FR-700, FR-800 \\
-SRC-01 & Attitude to an AI guide: 14 yes, 18 only if they can also search routes themselves, 9 not sure, 4 no. & UC-03; FR-1000, FR-1100; NFR-007 \\
-Developer proposal (8 Dec 2026) & The Train Manager keeps the AI assistant on track by reviewing answers that users flag and by maintaining the station names it accepts. Not yet in the SPMP; the supervisor is to confirm. & UC-03; FR-1900 to FR-2100 \\
-SRC-01 & 10 of 45 want a journey history. & UC-04; FR-1200, FR-1300 \\
-SRC-01 & 6 of 45 want station notices and a user tips forum. & UC-05, UC-06; FR-900, FR-1400, FR-1500 to FR-1800 \\
-SRC-01 & 27 of 45 asked for real-time train delays. 11 of 45 asked for pictures or videos of interchanges. & Not covered. Open point 3. \\
+SRC-01 & 29 of 50 get confused when changing lines at an interchange. &
+UC-002; FR-008, FR-009, FR-010; NFR-011 \\
+
+SRC-01 & 18 of 50 get confused about where they are and which line and direction to take. 10 of 50 get confused about which station to get off at. &
+UC-002 (live position, scheduled train positions); FR-013, FR-025 \\
+
+SRC-01 & 6 of 50 get confused on the last stretch from the station to the destination. 10 of 50 would use a walk or e-hail suggestion. &
+UC-002; FR-011 \\
+
+SRC-01 & 31 of 50 would use step-by-step directions with line changes explained with pictures. 11 of 50 wrote in pictures or videos of interchanges as something missing. &
+UC-002 (directions, interchange guidance); FR-009, FR-010 \\
+
+SRC-01 & 23 of 50 would use a best arrival station with the easiest interchange. &
+UC-002 (route comparison and recommendation); FR-008 \\
+
+SRC-01 & 15 of 50 would use a journey history. &
+UC-004; FR-019, FR-020 \\
+
+SRC-01 & 15 of 50 would use an AI assistant. Attitude to asking an AI: yes 15, only if they can also search routes themselves 21, not sure 10, no 4. &
+UC-003; the manual planner stays available; FR-015 to FR-018; NFR-002, NFR-003 \\
+
+SRC-01 & 9 of 50 would use station notices and a forum for user tips. &
+UC-005, UC-006; FR-012, FR-021 to FR-024 \\
+
+SRC-01, SRC-04 & Respondents range from first-time to expert riders (first time 10, tourist 11, regular 21, rail pro 8), and the supervisor asked whether newcomers are the only users. The system is therefore for all rail users. &
+Section 1.3; all use cases \\
+
+SRC-01 & 32 of 50 asked for real-time train delays and updates. 1 of 50 asked for a Malay language option. &
+Scheduled train positions: FR-025 (partly). Live positions, delays and arrival times: not covered, future work. Language: NFR-010 \\
+
+SRC-02 & Nine scope items FT-01 to FT-09. &
+UC-001 to UC-006 \\
+
+SRC-03 & The GTFS feed holds the station and line data. Station coordinates are needed to suggest stations by distance and to draw the map. &
+UC-002; FR-007, FR-013; A-01, A-02 (to be checked) \\
+
+SRC-06 & The GTFS Realtime API gives vehicle positions only, updated every 30 seconds. It has feeds for Prasarana buses and for KTMB, and none yet for rapid-rail-kl. Train positions are therefore simulated. &
+UC-002; FR-025; A-10; NFR-008, NFR-017 \\
+
+SRC-05 & Developer decisions: rail information home page; interchange pictures as fixed content; live position, station notices and forum for registered users only; scheduled train positions on the journey map (simulated from the timetable); route comparison with a recommended route; the Train Manager reviews flagged AI conversations. &
+UC-002, UC-003, UC-005, UC-006; FR-006, FR-008, FR-010, FR-012, FR-013, FR-016 to FR-018, FR-023, FR-025; pending supervisor confirmation \\
 \bottomrule
 \end{longtable}\end{singlespace}
 \section{Validation and Prioritisation}
