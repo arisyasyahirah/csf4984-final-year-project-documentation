@@ -48,15 +48,20 @@ ChatGPT or an online map PDF. Meanwhile 29 of 50 said they get confused when cha
 lines at an interchange, which is the part that the existing applications explain least.
 
 \section{Elicitation Techniques}
-\subsection{Supporting Technique: Questionnaire (SRC-01)}
-Shared on 25 November 2026, 45 responses. Purpose: find where riders get confused, what they use now, which features they would use and how they feel about an AI guide. Self-described skill: first time or almost never 10, tourist 10, regular 18, rail pro 7. The summary is in Appendix~\ref{app:evidence}.
+Three techniques were used: document analysis, brainstorming and a questionnaire. No interviews, workshops or observation sessions were carried out for this version, so none are reported. If any are carried out later, they will be added as new source IDs.
 
-\subsection{Document Analysis (SRC-02 to SRC-04)}
-The FR list gave the first 18 requirements. FR-1900 to FR-2100 were added by the developer on 8 December 2026 and are not in the FR list. The SPMP gave the nine scope items, the coverage and the technology constraints. The GTFS data gave the station-name and interchange constraints (A-01, A-02).
+\subsection{Document Analysis}
+\textbf{Purpose:} to take the agreed scope and the data constraints into the requirements. \textbf{Source:} the SPMP (SRC-02), the GTFS Static feed (SRC-03) and the GTFS Realtime documentation (SRC-06). \textbf{Procedure:} the SPMP scope items FT-01 to FT-09, the coverage and the technology constraints were read and carried into Chapter 1. The GTFS Realtime documentation was read to check whether train positions are available for LRT and MRT. \textbf{Findings:} the SPMP gave nine scope items, which became six use cases. The GTFS feed is the source of station and line data. Whether it holds interchange (transfer) data, whether it has station coordinates, and how station names differ between lines are still to be checked (assumptions A-01 and A-02). The GTFS Realtime documentation describes a vehicle position feed, updated every 30 seconds. It lists feeds for Prasarana buses and for KTMB, and says that rapid-rail-kl does not yet have a stable realtime feed (assumption A-10). Train positions are therefore simulated from the timetable.
 
-\subsection{Conversational Technique: Interviews}
-The SPMP Gantt chart plans interviews with representative users (preparation 17 Nov, interviews 18 and 19 Nov, analysis 22 Nov 2026). No interview evidence is included in this draft. Add it as a new SRC ID when it is available.
+\subsection{Creativity Techniques}\label{sec:creativity}
+\textbf{Purpose:} to decide which features the system should have beyond the SPMP scope. \textbf{Source:} the developer (SRC-05). \textbf{Date:} December 2026. \textbf{Procedure:} the developer explored the user journey from opening the system to arriving at the destination and listed the ideas that came up. Each idea was accepted, deferred or rejected.
+\begin{itemize}
+\item \textbf{Accepted:} a rail information home page; interchange pictures with left, straight or right guidance; live position for registered users; scheduled train positions on the journey map, simulated from the GTFS timetable; route comparison with a recommended route; review of flagged AI conversations by the Train Manager.
+\item \textbf{Deferred:} live train positions, train delays, arrival time predictions and service alerts, because no realtime feed exists for LRT and MRT; ticket prices and fares; restricting a user's access to the AI assistant.
+\end{itemize}
 
+\subsection{Supporting Techniques}
+\textbf{Purpose:} to find where riders get confused, what they use now, which features they would use and how they feel about an AI guide. \textbf{Source:} Google Form questionnaire (SRC-01), shared on 25 to 27 November 2026 with 50 anonymous responses from rail users. \textbf{Findings:} respondents said they plan trips with Google Maps (16 of 50), by following signs (14), by asking a friend or family member (8), with Moovit (2) and with MyRapid PULSE (2); a few wrote in Grab, Waze, ChatGPT or an online map PDF. Meanwhile 29 of 50 said they get confused when changing lines at an interchange, which is the part that existing applications explain least. Further findings and resulting requirement IDs are in Section~\ref{sec:findings} and Appendix~\ref{app:evidence}.
 \section{Findings and Requirement Derivation}
 \begin{singlespace}\small
 \begin{longtable}{@{}P{0.100\textwidth}P{0.500\textwidth}P{0.270\textwidth}@{}}
