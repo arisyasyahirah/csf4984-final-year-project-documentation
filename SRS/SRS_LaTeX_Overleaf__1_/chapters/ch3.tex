@@ -14,22 +14,6 @@ Figure~\ref{fig:usecases} is the project use case diagram. The actors are Guest,
 \label{fig:usecases}
 \end{figure}
 
-\begin{singlespace}\small
-\begin{longtable}{@{}P{0.337\textwidth}P{0.219\textwidth}P{0.130\textwidth}P{0.184\textwidth}@{}}
-\caption{Actors and the use cases they take part in}\label{tab:actors}\\
-\toprule Use case & Guest & Registered user & Train Manager \\\midrule
-\endfirsthead
-\toprule Use case & Guest & Registered user & Train Manager \\\midrule
-\endhead
-UC-01 Manage user accounts and registration & Yes (register) & Yes & Yes (log in) \\
-UC-02 Manage route searching & Yes & Yes & Yes (check notices) \\
-UC-03 Manage AI journey assistant & No & Yes (ask, flag) & Yes (review, maintain) \\
-UC-04 Manage journey history & No & Yes & No \\
-UC-05 Manage station notices and availability & No (guests see notices in UC-02) & Yes (view) & Yes (manage) \\
-UC-06 Manage forum & No (see open point 1) & Yes & Yes (remove notes) \\
-\bottomrule
-\end{longtable}\end{singlespace}
-\subsection{Use Case Register and Writing Guide}
 IDs are stable and do not depend on section or table numbers: UC-01 and so on for use cases, FR-100 and so on for functional requirements (kept from the RTM), and NFR-001 and so on for quality requirements, in one running sequence without categories. Approved IDs are not renumbered or reused. Each use case below has a specification table and a flow table. The mapping column holds requirement IDs only; return points are written in the description.
 
 \begin{singlespace}\small
