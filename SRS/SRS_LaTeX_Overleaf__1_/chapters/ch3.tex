@@ -5,7 +5,8 @@ Chapter~\ref{ch:features} describes the user goals first (use cases), then the d
 \section{Use Cases}
 \label{sec:usecases}
 \subsection{Actors and Use Case Diagram}
-Figure~\ref{fig:usecases} is the project use case diagram. It shows the system boundary, the actors (Guest, Registered user and Train Manager) and the use cases UC-001 to UC-006. Table 3.2 lists the use cases each actor takes part in.
+Figure~\ref{fig:usecases} is the project use case diagram. The actors are Guest, Registered user and Train Manager. The three actors are separate roles, so no generalization is used: each actor is linked to its own use cases, as in the table below. Guest is linked only to UC-01 and UC-02. The Train Manager is also linked to UC-02, to check that a new notice shows on a route search (see open point 1 in Chapter~\ref{ch:summary} for the forum). No include or extend relationship is asserted.
+
 \begin{figure}[htbp]
 \centering
 \input{chapters/usecasefig}
@@ -13,6 +14,23 @@ Figure~\ref{fig:usecases} is the project use case diagram. It shows the system b
 \label{fig:usecases}
 \end{figure}
 
+
+\begin{singlespace}\small
+\begin{longtable}{@{}P{0.180\textwidth}P{0.700\textwidth}@{}}
+\caption{Use case register}\\
+\toprule Use case & Name and actor \\\midrule
+\endfirsthead
+\toprule Use case & Name and actor \\\midrule
+\endhead
+UC-01 & Manage user accounts and registration - Guest, Registered user, Train Manager. \\
+UC-02 & Manage route searching - Guest, Registered user, Train Manager. \\
+UC-03 & Manage AI journey assistant - Registered user. \\
+UC-04 & Manage journey history - Registered user. \\
+UC-05 & Manage station notices and availability - Train Manager. \\
+UC-06 & Manage forum - Registered user, Train Manager; all users read. \\
+\bottomrule
+\end{longtable}\end{singlespace}
+\clearpage
 \subsection{UC-01: Manage User Accounts and Registration}
 \label{uc:uc01}
 \begin{singlespace}\small
