@@ -48,18 +48,19 @@ to develop a mobile friendly web application prototype that provides step by ste
 \textbf{External system and their relationship with the system}
 \begin{itemize}[leftmargin=*]
 
- \item \textbf{GTFS Static feed (data.gov.my)} (Goverment Malaysia, 2026), 
+ \item \textbf{GTFS Static feed (data.gov.my)} (Government of Malaysia, 2026), 
  supplies stations, lines and timetables. The system reads it and never changes it.
   Its timetable is also used to calculate the scheduled train positions on the journey map.
 
- \item \textbf{Large language model API}, recieves a user's question from the AI Assistant and returns wording. 
+ \item \textbf{Large language model API}, receives a user's question from the AI Assistant and returns wording. 
  In the SPMP states every route the assistant states comes from the route engine.
 
  \item \textbf{Browser geolocation}, the system asks for the user's location and the browser returns it when the user allows it. 
 The system uses it for station suggestions and for live position tracker, and does not store it in any database.
-
+ 
  \item \textbf{Map provider}, the system uses a map provider to show
- the route on a map and live position are shown.
+ the route on a map and live positions are shown.
+\end{itemize}
 
  \textbf{Included capabilities}
 
