@@ -128,33 +128,25 @@ There is one system sequence diagram for each use case. Each shows the messages 
 \section{CRUD Matrix}
 C create, R read, U update, D delete. A dash means no interaction.
 
-\begin{singlespace}\small\setlength{\tabcolsep}{4pt}
-\begin{longtable}{@{}P{0.250\textwidth}P{0.090\textwidth}P{0.090\textwidth}P{0.090\textwidth}P{0.090\textwidth}P{0.090\textwidth}P{0.090\textwidth}@{}}
-\caption{CRUD matrix: domain classes against use cases}\label{tab:crud}\\
-\toprule Class & UC-001 & UC-002 & UC-003 & UC-004 & UC-005 & UC-006 \\\midrule
+\begin{singlespace}\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}P{0.160\textwidth}P{0.076\textwidth}P{0.076\textwidth}P{0.076\textwidth}P{0.076\textwidth}P{0.076\textwidth}P{0.076\textwidth}P{0.076\textwidth}P{0.076\textwidth}P{0.076\textwidth}@{}}
+\caption{CRUD matrix: use cases against domain classes}\label{tab:crud}\\
+\toprule Use case & User & Station & Line & Station Notice & Search History & Journey Folder & Saved Journey & Forum Note & Assistant Query \\\midrule
 \endfirsthead
-\toprule Class & UC-001 & UC-002 & UC-003 & UC-004 & UC-005 & UC-006 \\\midrule
+\toprule Use case & User & Station & Line & Station Notice & Search History & Journey Folder & Saved Journey & Forum Note & Assistant Query \\\midrule
 \endhead
-Account & C,R,U,D & --- & --- & --- & --- & --- \\
-Station & --- & R & R & --- & R & R \\
-Line & --- & R & R & --- & --- & --- \\
-Route & --- & C,R & C,R & R & --- & --- \\
-InterchangeLine & --- & C,R & C,R & R & --- & --- \\
-TrainSchedule & --- & R & --- & --- & --- & --- \\
-JourneySession & --- & C,R,U & --- & --- & --- & --- \\
-StationNotice & --- & R & --- & --- & C,R,U,D & --- \\
-FlaggedConversation & --- & --- & C,R,U,D & --- & --- & --- \\
-JourneyFolder & --- & --- & --- & C,R & --- & --- \\
-SavedJourney & D & --- & --- & C,R,U,D & --- & --- \\
-ForumNote & D & --- & --- & --- & --- & C,R,U,D \\
+UC-01 Manage user accounts and registration & C,R,U,D & --- & --- & --- & --- & --- & --- & --- & --- \\
+UC-02 Manage route searching & --- & R & R & R & C,R & --- & --- & --- & --- \\
+UC-03 Manage AI journey assistant & --- & R,U & R & --- & --- & --- & --- & --- & C,R,U \\
+UC-04 Manage journey history & --- & R & --- & --- & --- & C,R & C,R,U,D & --- & --- \\
+UC-05 Manage station notices and availability & R & R & --- & C,R,U,D & --- & --- & --- & --- & --- \\
+UC-06 Manage forum & R & R & --- & --- & --- & --- & --- & C,R,U,D & --- \\
 \bottomrule
 \end{longtable}\end{singlespace}
+Every D has a requirement: User (FR-300), SavedJourney (FR-1300), StationNotice (FR-1400), ForumNote (FR-1700). Train Manager removal of a note is an update of the isRemoved attribute (FR-1800). FR-1300 does not say folders can be renamed or deleted, so none is shown (open point 7). What happens to a deleted user's other records is open point 4.
 
-\noindent UC-001: Manage user accounts and registration; UC-002: Manage route searching; UC-003: Manage AI journey assistant; UC-004: Manage journey history; UC-005: Manage station notices and availability; UC-006: Manage forum.
-
-Every delete is supported by a requirement: Account (FR-005), SavedJourney (FR-005, FR-020), ForumNote (FR-005, FR-024), StationNotice (FR-022) and FlaggedConversation (FR-018). Removal of a note by the Train Manager is an update of the isRemoved attribute (FR-024). Station, Line and TrainSchedule data are loaded from the GTFS feed outside the use cases. Route and InterchangeLine are derived at run time. FR-020 does not require folders to be renamed or deleted.
 \section{Requirement Coverage and RTM Link}
-Every use case has at least one FR and every FR maps to one use case step: UC-01 FR-100 to FR-300, UC-02 FR-400 to FR-900, UC-03 FR-1000, FR-1100 and FR-1900 to FR-2100, UC-04 FR-1200 and FR-1300, UC-₀5 FR-14₀₀ (and FR-9₀₀), UC-₀6 FR-15₀₀ to FR-18₀₀. Two exceptions have no FR yet: UC-₀₂ step 2b and UC-₀₅ step 2a (open point 1₀). The full RTM is the separate file RTM\_Smart\_LRT\_Guide\_v6.xlsx. It reuses the IDs above and links them to design, implementation and test evidence as the project develops. Its SRS reference column now points to the sections and figures of this document. No requirement is marked designed, implemented or passed. The AI-use declaration (SPMP Gantt, January 2０２７) will be recorded alongside the implementation evidence.
+Every use case has at least one FR and every FR maps to one use case step: UC-01 FR-100 to FR-300, UC-02 FR-400 to FR-900, UC-03 FR-1000, FR-1100 and FR-1900 to FR-2100, UC-04 FR-1200 and FR-1300, UC-05 FR-1400 (and FR-900), UC-06 FR-1500 to FR-1800. Two exceptions have no FR yet: UC-02 step 2b and UC-05 step 2a (open point 10). The full RTM is the separate file RTM\_Smart\_LRT\_Guide\_v6.xlsx. It reuses the IDs above and links them to design, implementation and test evidence as the project develops. Its SRS reference column now points to the sections and figures of this document. No requirement is marked designed, implemented or passed. The AI-use declaration (SPMP Gantt, January 2027) will be recorded alongside the implementation evidence.
 
 \section{Consistency and Validation Review}
 \begin{singlespace}\small
