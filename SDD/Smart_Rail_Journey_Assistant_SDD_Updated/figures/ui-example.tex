@@ -1,0 +1,17 @@
+\begin{tikzpicture}[font=\small,>=Latex]
+  \draw[fill=white,rounded corners=3pt,thick,SDDDark] (-4.1,-2.35) rectangle (4.1,2.35);
+  \fill[SDDDark,rounded corners=3pt] (-4.1,1.8) rectangle (4.1,2.35);
+  \node[white,font=\bfseries\small] at (0,2.06) {Visit Booking -- Family Member};
+  \node[anchor=west] at (-3.7,1.25) {Resident};
+  \draw[SDDGray] (-1.2,1.0) rectangle (3.5,1.48);
+  \node[anchor=west,text=SDDGray] at (-.95,1.23) {Select resident};
+  \node[anchor=west] at (-3.7,.38) {Visit date};
+  \draw[SDDGray] (-1.2,.12) rectangle (3.5,.62);
+  \node[anchor=west,text=SDDGray] at (-.95,.36) {YYYY-MM-DD};
+  \node[anchor=west] at (-3.7,-.50) {Visit time};
+  \draw[SDDGray] (-1.2,-.75) rectangle (3.5,-.25);
+  \node[anchor=west,text=SDDGray] at (-.95,-.50) {HH:MM};
+  \fill[SDDTeal,rounded corners=2pt] (.28,-1.64) rectangle (3.5,-1.03);
+  \node[white,font=\bfseries\small] at (1.89,-1.33) {Submit Request};
+  \node[font=\scriptsize,text=SDDGray] at (0,-2.02) {Validation message / booking status appears here};
+\end{tikzpicture}

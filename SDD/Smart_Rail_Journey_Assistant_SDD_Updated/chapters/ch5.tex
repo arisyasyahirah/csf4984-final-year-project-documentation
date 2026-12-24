@@ -1,0 +1,18 @@
+\chapter{Conclusion}\label{ch:conclusion}
+
+\section{Design Summary}\label{sec:design-summary}
+This SDD proposes a responsive web-based Smart Rail Journey Assistant using a layered client--server architecture with MVC-style organization. The main application components cover authentication, route planning, timetable-based scheduled train markers, journey sessions, saved journeys, AI assistance, station notices and forum moderation. A relational database is proposed for account, railway reference and user-generated information. The interface is organized around the Guest, Registered User and Train Manager roles.
+
+The route-planning design separates the complete route from its individual rail-line portions. Step-by-step instructions are generated from the calculated route rather than manually entered as fixed records. Scheduled train positions are calculated from timetable information and must be distinguished from actual live train tracking. Saved journeys represent complete journeys; folders are optional organizational containers.
+
+\section{Implementation Readiness and Outstanding Design Considerations}\label{sec:implementation-readiness}
+The architecture and main data concepts provide a basis for implementation. The following details must be confirmed before the design is treated as final:
+\begin{itemize}
+  \item Confirm the final backend framework, database version and deployment environment.
+  \item Confirm the exact GTFS Static feed and its update/import process, including how trips, stop times and interchange connections are represented.
+  \item Confirm the map provider and whether browser geolocation is included in the approved requirements.
+  \item Confirm the AI provider, API limits, privacy handling and fallback behaviour.
+  \item Confirm the scheduled-marker refresh interval and ensure the interface labels positions as scheduled rather than GPS-live.
+  \item Replace all provisional SRS traceability entries with the exact identifiers from the approved SRS.
+  \item Insert and review the final UI/UX mock-ups and verify that the ERD matches the implemented database schema.
+\end{itemize}

@@ -1,0 +1,15 @@
+\begin{tikzpicture}[>=Latex, node distance=6mm,
+  layer/.style={draw=SDDTeal,rounded corners=3pt,fill=SDDLight,
+    font=\small,align=center,minimum width=9.7cm,minimum height=.83cm},
+  ext/.style={draw=SDDGray,rounded corners=2pt,fill=white,align=center,font=\small,
+    minimum width=3.6cm,minimum height=.7cm}]
+  \node[layer] (ui) {\textbf{Presentation} -- Web / Mobile UI, role-specific screens};
+  \node[layer,below=of ui] (app) {\textbf{Application} -- Controllers, Services, Domain Model};
+  \node[layer,below=of app] (data) {\textbf{Data Access} -- Repository / DAO};
+  \node[ext,below=of data] (db) {Database / Data Store};
+  \node[ext,right=12mm of app,minimum width=2.7cm] (external) {External API\\(optional)};
+  \draw[<->,thick,SDDTeal] (ui) -- (app);
+  \draw[<->,thick,SDDTeal] (app) -- (data);
+  \draw[<->,thick,SDDTeal] (data) -- (db);
+  \draw[->,thick,dashed,SDDGray] (app.east) -- (external.west);
+\end{tikzpicture}

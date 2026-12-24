@@ -1,0 +1,46 @@
+digraph ERD {
+ graph [rankdir=LR, splines=ortho, nodesep=0.55, ranksep=0.85, pad=0.25, bgcolor="white", fontname="Arial", label="SMART RAIL JOURNEY ASSISTANT — CROW'S FOOT ERD\nPK = Primary Key | FK = Foreign Key | ? = Nullable", labelloc=t, fontsize=20];
+ node [shape=plain, fontname="Arial"];
+ edge [dir=both, arrowtail=none, arrowhead=crow, color="#263746", penwidth=1.25, fontname="Arial", fontsize=9];
+ Account [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#DCEAF3"><B>ACCOUNT</B></TD></TR><TR><TD ALIGN="LEFT">PK user_id<br/>username<br/>email (UNIQUE)<br/>password_hash<br/>created_at</TD></TR></TABLE> >];
+ RegisteredUser [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#DCEAF3"><B>REGISTERED_USER</B></TD></TR><TR><TD ALIGN="LEFT">PK/FK user_id</TD></TR></TABLE> >];
+ TrainManager [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#DCEAF3"><B>TRAIN_MANAGER</B></TD></TR><TR><TD ALIGN="LEFT">PK/FK user_id</TD></TR></TABLE> >];
+ Station [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#DCEAF3"><B>STATION</B></TD></TR><TR><TD ALIGN="LEFT">PK station_id<br/>station_name<br/>latitude<br/>longitude</TD></TR></TABLE> >];
+ Line [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#DCEAF3"><B>LINE</B></TD></TR><TR><TD ALIGN="LEFT">PK line_id<br/>line_name<br/>line_type</TD></TR></TABLE> >];
+ StationLine [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#E7F2E7"><B>STATION_LINE</B></TD></TR><TR><TD ALIGN="LEFT">PK/FK station_id<br/>PK/FK line_id</TD></TR></TABLE> >];
+ Route [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#DCEAF3"><B>ROUTE</B></TD></TR><TR><TD ALIGN="LEFT">PK route_id<br/>FK origin_station_id<br/>FK destination_station_id<br/>total_duration<br/>total_distance<br/>interchange_count<br/>is_recommended</TD></TR></TABLE> >];
+ InterchangeLine [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#DCEAF3"><B>INTERCHANGE_LINE</B></TD></TR><TR><TD ALIGN="LEFT">PK segment_id<br/>FK route_id<br/>FK line_id<br/>FK boarding_station_id<br/>FK alighting_station_id<br/>sequence_number<br/>estimated_duration</TD></TR></TABLE> >];
+ JourneySession [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#DCEAF3"><B>JOURNEY_SESSION</B></TD></TR><TR><TD ALIGN="LEFT">PK session_id<br/>FK user_id<br/>FK route_id<br/>started_at<br/>ended_at (NULL)<br/>status</TD></TR></TABLE> >];
+ SavedJourney [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#DCEAF3"><B>SAVED_JOURNEY</B></TD></TR><TR><TD ALIGN="LEFT">PK journey_id<br/>FK user_id<br/>FK folder_id (NULL)<br/>journey_name<br/>route_summary<br/>route_data (JSON)<br/>saved_at</TD></TR></TABLE> >];
+ JourneyFolder [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#DCEAF3"><B>JOURNEY_FOLDER</B></TD></TR><TR><TD ALIGN="LEFT">PK folder_id<br/>FK user_id<br/>folder_name<br/>created_at</TD></TR></TABLE> >];
+ StationNotice [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#DCEAF3"><B>STATION_NOTICE</B></TD></TR><TR><TD ALIGN="LEFT">PK notice_id<br/>FK station_id<br/>FK manager_id<br/>title<br/>message<br/>availability_status<br/>start_at<br/>end_at</TD></TR></TABLE> >];
+ ForumNote [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#DCEAF3"><B>FORUM_NOTE</B></TD></TR><TR><TD ALIGN="LEFT">PK note_id<br/>FK station_id<br/>FK author_id<br/>FK moderator_id (NULL)<br/>content<br/>created_at<br/>updated_at<br/>is_removed</TD></TR></TABLE> >];
+ FlaggedConversation [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#DCEAF3"><B>FLAGGED_CONVERSATION</B></TD></TR><TR><TD ALIGN="LEFT">PK conversation_id<br/>FK user_id<br/>FK reviewer_id (NULL)<br/>question<br/>answer<br/>asked_at<br/>flag_status<br/>flag_reason<br/>flagged_at<br/>reviewed_at (NULL)</TD></TR></TABLE> >];
+ {rank=same; Account; RegisteredUser; TrainManager}
+ {rank=same; Station; Line; StationLine}
+ {rank=same; Route; InterchangeLine}
+ {rank=same; JourneySession; SavedJourney; JourneyFolder}
+ {rank=same; StationNotice; ForumNote; FlaggedConversation}
+ Account -> RegisteredUser [arrowtail=tee, arrowhead=odot, label="1 to 0..1"];
+ Account -> TrainManager [arrowtail=tee, arrowhead=odot, label="1 to 0..1"];
+ Station -> StationLine [arrowtail=tee, arrowhead=crow, label="1 to many"];
+ Line -> StationLine [arrowtail=tee, arrowhead=crow, label="1 to many"];
+ Route -> InterchangeLine [arrowtail=tee, arrowhead=crow, label="1 to many"];
+ Line -> InterchangeLine [arrowtail=tee, arrowhead=crow, label="1 to many"];
+ Station -> Route [arrowtail=tee, arrowhead=crow, label="origin station"];
+ Station -> Route [arrowtail=tee, arrowhead=crow, label="destination station"];
+ Station -> InterchangeLine [arrowtail=tee, arrowhead=crow, label="boarding station"];
+ Station -> InterchangeLine [arrowtail=tee, arrowhead=crow, label="alighting station"];
+ RegisteredUser -> JourneySession [arrowtail=tee, arrowhead=crow, label="1 to many"];
+ Route -> JourneySession [arrowtail=tee, arrowhead=crow, label="1 to many"];
+ RegisteredUser -> SavedJourney [arrowtail=tee, arrowhead=crow, label="1 to many"];
+ JourneyFolder -> SavedJourney [arrowtail=odot, arrowhead=crow, label="folder optional"];
+ RegisteredUser -> JourneyFolder [arrowtail=tee, arrowhead=crow, label="1 to many"];
+ Station -> StationNotice [arrowtail=tee, arrowhead=crow, label="1 to many"];
+ TrainManager -> StationNotice [arrowtail=tee, arrowhead=crow, label="creates"];
+ Station -> ForumNote [arrowtail=tee, arrowhead=crow, label="1 to many"];
+ RegisteredUser -> ForumNote [arrowtail=tee, arrowhead=crow, label="author"];
+ TrainManager -> ForumNote [arrowtail=odot, arrowhead=crow, label="moderates (optional)"];
+ RegisteredUser -> FlaggedConversation [arrowtail=tee, arrowhead=crow, label="flags"];
+ TrainManager -> FlaggedConversation [arrowtail=odot, arrowhead=crow, label="reviews (optional)"];
+}
