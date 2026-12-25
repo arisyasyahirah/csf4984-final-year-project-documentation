@@ -1,26 +1,66 @@
 \documentclass[12pt,a4paper,oneside]{book}
+
+% Original FSKM SDD layout retained: A4, 12 pt, 2.5 cm margins, 1.5 spacing.
 \usepackage[top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.5cm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
-\usepackage{graphicx,xcolor,array,booktabs,tabularx,longtable,setspace,titlesec,tikz,natbib,hyperref,caption,float,fancyhdr,colortbl}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,calc,fit}
-\newcommand{\ProjectTitle}{Smart Rail Journey Assistant for LRT and MRT System}
-\newcommand{\StudentName}{Arisya Syahirah Binti Azizi}
-\newcommand{\MatricNumber}{S76119}
-\newcommand{\SupervisorName}{Prof. Dato’ Dr. Aziz Deraman}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{fancyhdr}
+
+% ------------ Change these details for your project ------------
+\newcommand{\ProjectTitle}{Your Project Title}
+\newcommand{\StudentName}{Your Full Name}
+\newcommand{\MatricNumber}{Your Matric Number}
+\newcommand{\SupervisorName}{Your Supervisor's Name}
 \newcommand{\AcademicSession}{2026/2027}
+% ---------------------------------------------------------------
+
 \definecolor{SDDTeal}{HTML}{167E83}
 \definecolor{SDDDark}{HTML}{19334D}
 \definecolor{SDDGray}{HTML}{586777}
 \definecolor{SDDLight}{HTML}{EAF5F5}
-\hypersetup{colorlinks=true,linkcolor=SDDDark,citecolor=SDDTeal,urlcolor=SDDTeal,pdftitle={Software Design Description - \ProjectTitle},pdfauthor={\StudentName}}
-\titleformat{\chapter}[display]{\normalfont\bfseries\filcenter}{\MakeUppercase{\chaptertitlename~\thechapter}}{24pt}{\MakeUppercase}
+\hypersetup{colorlinks=true,linkcolor=SDDDark,citecolor=SDDTeal,urlcolor=SDDTeal,
+  pdftitle={Software Design Description - \ProjectTitle},
+  pdfauthor={\StudentName}}
+
+% Keep the original centred chapter style.
+\titleformat{\chapter}[display]{\normalfont\bfseries\filcenter}
+  {\MakeUppercase{\chaptertitlename~\thechapter}}{24pt}{\MakeUppercase}
 \titlespacing{\chapter}{0pt}{2.2cm}{32pt}
 \titleformat*{\section}{\normalfont\normalsize\bfseries}
 \titleformat*{\subsection}{\normalfont\normalsize\bfseries}
 \renewcommand{\contentsname}{Table of Contents}
 \renewcommand{\bibname}{References}
-\setlength{\parindent}{1.15cm}\setlength{\parskip}{0pt}\setlength{\emergencystretch}{2em}\setlength{\headheight}{14pt}
-\captionsetup{font=small,labelfont=bf}\pagestyle{plain}
-\newcommand{\writingguide}[1]{}\newcommand{\placeholder}[1]{\textcolor{SDDGray}{\textit{[To be confirmed: #1]}}}\newcommand{\samplelabel}{}\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\parindent}{1.15cm}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\headheight}{14pt}
+\captionsetup{font=small,labelfont=bf}
+\pagestyle{plain}
+
+% Instruction boxes are intentionally visible in the template PDF.
+% Remove or replace them as you prepare your final SDD.
+\newcommand{\writingguide}[1]{%
+  \par\smallskip\noindent\begingroup\setlength{\fboxsep}{8pt}%
+  \colorbox{SDDLight}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+  \small\textcolor{SDDDark}{\textbf{WRITING GUIDE — REMOVE BEFORE SUBMISSION}}\\[3pt]#1}}%
+  \endgroup\par\medskip}
+\newcommand{\placeholder}[1]{\textcolor{SDDGray}{\textit{[Replace with #1]}}}
+\newcommand{\samplelabel}{\textbf{Illustrative example (replace for your project).}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\tableheader}{\rowcolor{SDDLight}}
+\usepackage{colortbl}
