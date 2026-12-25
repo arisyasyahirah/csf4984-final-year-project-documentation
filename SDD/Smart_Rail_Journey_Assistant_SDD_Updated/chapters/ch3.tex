@@ -1,156 +1,547 @@
+
 \chapter{Database Design}\label{ch:database}
 
 \section{Data Storage Overview}\label{sec:data-overview}
-A relational database is proposed for persistent information because the system contains related entities such as accounts, stations, lines, journeys, notices and forum notes. MySQL is a proposed implementation choice and should be confirmed against the final technology stack. Railway reference data may be imported from the official GTFS Static feed and stored in normalized station, line, trip and stop-time tables or equivalent structures. The application should distinguish imported reference data from user-generated data.
 
-The proposed persistent entities are Account, Station, Line, Route, InterchangeLine, JourneySession, SavedJourney, JourneyFolder, FlaggedConversation, StationNotice and ForumNote. A route's step-by-step instructions and last-stretch map suggestion can be generated when requested; they do not need separate persistent tables unless implementation later requires them to be stored.
+The Smart Rail Journey Assistant uses MySQL as its relational database management system to store and manage persistent application data. A relational database is suitable for this system because its information consists of structured entities with clear relationships, such as user accounts, railway stations, train lines, journeys and station notices.
 
-\section{Database Normalization}\label{sec:normalization}
-The following illustrates how journey and railway information can be separated to reduce duplication. The final relation names and keys must be kept consistent with the implemented database.
+The database is designed to support the main functionalities identified in the Software Requirements Specification (SRS). These include user account management, railway journey searching, journey tracking, saved journey management, station notice management, forum discussions and flagged AI conversations.
+
+The major entities stored in the database are:
+
+\begin{itemize}
+    \item \textbf{Account:} Stores common account information for registered users and train managers.
+    \item \textbf{RegisteredUser:} Stores information associated with registered users.
+    \item \textbf{TrainManager:} Stores information associated with train managers.
+    \item \textbf{Station:} Stores railway station information, including station names and geographical coordinates.
+    \item \textbf{Line:} Stores railway line information.
+    \item \textbf{StationLine:} Connects railway stations with the train lines serving them.
+    \item \textbf{Route:} Stores calculated journey route information, including origin, destination and estimated journey details.
+    \item \textbf{InterchangeLine:} Stores the individual train-line portions that form a complete route.
+    \item \textbf{JourneySession:} Stores information about a registered user's journey session.
+    \item \textbf{SavedJourney:} Stores complete journeys saved by registered users.
+    \item \textbf{JourneyFolder:} Stores folders created by registered users to organise saved journeys.
+    \item \textbf{StationNotice:} Stores notices published by train managers for railway stations.
+    \item \textbf{ForumNote:} Stores notes posted by registered users for specific stations.
+    \item \textbf{FlaggedConversation:} Stores AI assistant conversations reported by registered users for review.
+\end{itemize}
+
+Railway station and train line information can be obtained from GTFS Static Data. The system processes this information and stores the required railway records in the database. Calculated routes and their associated journey information are stored when required by the application's functions.
+
+The system also integrates external services such as Google Maps API and Gemini API. These services provide map and location functionalities and AI-generated responses respectively. External API processing does not require the system to store the complete internal data of those services in its MySQL database.
+
+\section{Database Normalization (Where Applicable)}
+\label{sec:normalization}
+
+Database normalization is applied to organise the relational database and reduce data redundancy. It helps prevent insertion, update and deletion anomalies by separating information into related tables.
+
+The database design follows three normalization stages: First Normal Form (1NF), Second Normal Form (2NF) and Third Normal Form (3NF). The following example demonstrates how railway journey information is decomposed into separate relations.
 
 \subsection{Unnormalized Form (UNF)}
-An initial journey record might contain the user's details, journey name, folder name, origin and destination, and a repeating list of stations and train lines in one record. Repeating station/line values make searching and updating difficult and can cause duplicated account or folder information.
+
+Initially, journey information may be represented in a single relation containing user details, route details, station information and multiple train-line portions.
+
+For example, a journey may contain more than one train-line portion when the user needs to change trains at an interchange station. Storing all these portions in one record creates a repeating group.
+
+\noindent\textbf{UNF Relation:}
+
+\begin{verbatim}
+Journey(
+    route_id,
+    user_id,
+    origin_station_id,
+    origin_station_name,
+    destination_station_id,
+    destination_station_name,
+    total_duration,
+    {
+        sequence_number,
+        line_id,
+        line_name,
+        boarding_station_id,
+        boarding_station_name,
+        leaving_station_id,
+        leaving_station_name
+    }
+)
+\end{verbatim}
+
+The repeating group represents the multiple train-line portions within one journey. For example, a journey requiring two different train lines would contain two sets of segment information.
+
+This structure is not suitable for a relational database because the repeating group does not follow the requirement for atomic values.
 
 \subsection{First Normal Form (1NF)}
-Each field is represented by a single value and repeating groups are removed. A journey's individual rail-line portions are represented as separate rows in a route-segment relation when needed for route calculation. User details and folder details should not be stored as repeating values inside a journey record.
+
+To achieve First Normal Form, repeating groups are removed and every attribute contains a single atomic value. Each train-line portion is represented as a separate row.
+
+The resulting relation is:
+
+\noindent\textbf{1NF Relation:}
+
+\begin{verbatim}
+JourneyRoute_1NF(
+    route_id,
+    sequence_number,
+    user_id,
+    origin_station_id,
+    origin_station_name,
+    destination_station_id,
+    destination_station_name,
+    total_duration,
+    line_id,
+    line_name,
+    boarding_station_id,
+    boarding_station_name,
+    leaving_station_id,
+    leaving_station_name
+)
+\end{verbatim}
+
+\textbf{Primary Key:} (route\_id, sequence\_number)
+
+Each row represents one train-line portion of a route. The combination of \texttt{route\_id} and \texttt{sequence\_number} uniquely identifies each portion.
+
+Although the relation now satisfies 1NF, some attributes depend only on part of the composite primary key. Therefore, further decomposition is required.
 
 \subsection{Second Normal Form (2NF)}
-The design uses single-column identifiers for the main entities, such as \texttt{user\_id}, \texttt{station\_id} and \texttt{journey\_id}. Non-key attributes depend on the identifier for their own entity. For any relation with a composite key, attributes must depend on the complete key rather than only part of it.
+
+To achieve Second Normal Form, the relation must first satisfy 1NF and then remove partial dependencies.
+
+In the 1NF relation, route-level information such as the origin, destination and total duration depends only on \texttt{route\_id}. It does not depend on the complete composite key.
+
+Similarly, the train-line portion information depends on the combination of \texttt{route\_id} and \texttt{sequence\_number}.
+
+Therefore, the relation is decomposed into two tables:
+
+\noindent\textbf{Route Table}
+
+\begin{verbatim}
+Route(
+    route_id PK,
+    user_id,
+    origin_station_id,
+    origin_station_name,
+    destination_station_id,
+    destination_station_name,
+    total_duration
+)
+\end{verbatim}
+
+\noindent\textbf{InterchangeLine Table}
+
+\begin{verbatim}
+InterchangeLine(
+    route_id PK, FK,
+    sequence_number PK,
+    line_id,
+    line_name,
+    boarding_station_id,
+    boarding_station_name,
+    leaving_station_id,
+    leaving_station_name
+)
+\end{verbatim}
+
+The decomposition removes the partial dependency because route-level attributes are stored separately from the individual train-line portions.
+
+However, some transitive dependencies still exist. For example, \texttt{line\_name} depends on \texttt{line\_id}, while station names depend on their respective station identifiers.
 
 \subsection{Third Normal Form (3NF)}
-Descriptive attributes are stored with the entity they describe. For example, a station name and coordinates belong to Station, while a line name and line type belong to Line. SavedJourney stores its own name and summary, while JourneyFolder stores its folder name. The folder identifier is an optional foreign key in SavedJourney, allowing a journey to exist without being placed in a folder. This avoids duplicating folder names across saved journey records.
 
-\section{Entity Relationship Diagram / Data Model}\label{sec:erd}
-The ERD below represents the proposed persistent data structure. It is a database model and may use foreign keys and join tables that are not shown as separate application classes in the UML class diagram. Route instructions and last-stretch suggestions are generated outputs and are not represented as persistent entities in this version.
+To achieve Third Normal Form, the relations must satisfy 2NF and remove transitive dependencies.
 
-\begin{figure}[htbp]\centering
-\includegraphics[width=\textwidth]{smart_rail_erd.png}
-\caption{Proposed entity relationship diagram for the Smart Rail Journey Assistant.}\label{fig:erd}
+In the previous relations, station names and line names are stored together with their identifiers. These names depend on the identifiers rather than directly on the primary key of the route or train-line portion.
+
+Therefore, station and train-line information are separated into their own tables.
+
+The resulting 3NF relations are:
+
+\noindent\textbf{Route Table}
+
+\begin{verbatim}
+Route(
+    route_id PK,
+    origin_station_id FK,
+    destination_station_id FK,
+    total_duration,
+    total_distance,
+    interchange_count,
+    is_recommended
+)
+\end{verbatim}
+
+\noindent\textbf{InterchangeLine Table}
+
+\begin{verbatim}
+InterchangeLine(
+    segment_id PK,
+    route_id FK,
+    line_id FK,
+    sequence_number,
+    boarding_station_id FK,
+    leaving_station_id FK,
+    estimated_duration
+)
+\end{verbatim}
+
+\noindent\textbf{Station Table}
+
+\begin{verbatim}
+Station(
+    station_id PK,
+    station_name,
+    latitude,
+    longitude
+)
+\end{verbatim}
+
+\noindent\textbf{Line Table}
+
+\begin{verbatim}
+Line(
+    line_id PK,
+    line_name,
+    line_type
+)
+\end{verbatim}
+
+\noindent\textbf{StationLine Table}
+
+\begin{verbatim}
+StationLine(
+    station_id PK, FK,
+    line_id PK, FK
+)
+\end{verbatim}
+
+The remaining application entities are also organised into separate tables according to their relationships and data requirements.
+
+This decomposition ensures that station names are maintained in the Station table and train-line names are maintained in the Line table. Changes to station or train-line information can therefore be made without updating multiple journey records.
+
+The proposed database design follows 3NF by separating independent entities and ensuring that non-key attributes depend on the key, the whole key and nothing but the key.
+
+\section{Entity Relationship Diagram / Data Model}
+\label{sec:erd}
+
+The Entity Relationship Diagram (ERD) illustrates the structure of the Smart Rail Journey Assistant database. It identifies the main entities, their attributes, primary keys, foreign keys and relationships.
+
+The ERD uses Crow's Foot notation to represent relationship cardinalities and optionality between entities.
+
+The main relationships in the database are described below:
+
+\begin{itemize}
+    \item An Account can be associated with one RegisteredUser or one TrainManager account type.
+    \item A RegisteredUser can create multiple JourneySession records and save multiple journeys.
+    \item A RegisteredUser can create multiple JourneyFolder records. Each saved journey may belong to zero or one folder.
+    \item A Route consists of one or more InterchangeLine records. Each InterchangeLine belongs to one Route.
+    \item Each InterchangeLine uses one Line and references a boarding station and a leaving station.
+    \item A Station can be served by multiple Lines, and a Line can serve multiple Stations. This many-to-many relationship is resolved through the StationLine table.
+    \item A Station can have multiple StationNotice and ForumNote records.
+    \item A TrainManager can create multiple StationNotice records and moderate multiple ForumNote records.
+    \item A RegisteredUser can flag multiple AI conversations. Each flagged conversation may be reviewed by zero or one TrainManager.
+\end{itemize}
+
+Figure~\ref{fig:smart-rail-erd} illustrates the proposed database structure.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]
+    {figures/smart-rail-erd.png}
+    \caption{Entity Relationship Diagram of the Smart Rail Journey Assistant}
+    \label{fig:smart-rail-erd}
 \end{figure}
 
 \section{Data Dictionary}\label{sec:dictionary}
-The following data dictionary uses one table per database relation. This keeps field names, SQL data types and key constraints readable. PK denotes a primary key, FK denotes a foreign key, and UNIQUE denotes a uniqueness constraint. A question mark in the constraint column indicates that the field may contain NULL.
 
-\small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.12}
-\newcommand{\dicthead}[1]{\begin{longtable}{@{}p{0.24\textwidth}p{0.17\textwidth}p{0.12\textwidth}p{0.35\textwidth}@{}}\caption{#1}\\\toprule\textbf{Field} & \textbf{Type} & \textbf{Key} & \textbf{Description}\\\midrule\endfirsthead\toprule\textbf{Field} & \textbf{Type} & \textbf{Key} & \textbf{Description}\\\midrule\endhead}
-\newcommand{\dictend}{\bottomrule\end{longtable}}
+The data dictionary describes the fields used in each database table. It specifies the data types, key roles, constraints and descriptions to ensure consistency in the proposed database implementation.
 
-\dicthead{Account table}
-user\_id & VARCHAR(36) & PK & Unique account identifier.\\
-username & VARCHAR(80) & -- & Account display name.\\
-email & VARCHAR(150) & UNIQUE & Login email address.\\
-password\_hash & VARCHAR(255) & -- & Hashed password; plain-text passwords are not stored.\\
-created\_at & DATETIME & -- & Account creation date and time.\\
-\dictend
+The following tables present the proposed data dictionary for the Smart Rail Journey Assistant.
 
-\dicthead{Registered user table}
-user\_id & VARCHAR(36) & PK, FK & References Account.user\_id.\\
-\dictend
+% ------------------------------------------------
+% ACCOUNT
+% ------------------------------------------------
 
-\dicthead{Train manager table}
-user\_id & VARCHAR(36) & PK, FK & References Account.user\_id.\\
-\dictend
+\begin{table}[H]\centering\footnotesize
+\caption{Account Data Dictionary}
+\label{tab:account-dictionary}
+\begin{tabularx}{\textwidth}{@{}p{0.19\textwidth}p{0.15\textwidth}p{0.07\textwidth}p{0.23\textwidth}Y@{}}
+\toprule
+\textbf{Field} & \textbf{Type} & \textbf{Key} & \textbf{Constraint} & \textbf{Description}\\
+\midrule
+user\_id & VARCHAR(36) & PK & NOT NULL, UNIQUE & Account identifier\\
+username & VARCHAR(50) & -- & NOT NULL, UNIQUE & Account username\\
+email & VARCHAR(100) & -- & NOT NULL, UNIQUE & Account email address\\
+password\_hash & VARCHAR(255) & -- & NOT NULL & Hashed account password\\
+created\_at & DATETIME & -- & NOT NULL & Account creation date and time\\
+\bottomrule
+\end{tabularx}
+\end{table}
 
-\dicthead{Station table}
-station\_id & VARCHAR(36) & PK & Unique station identifier, mapped to the railway source data.\\
-station\_name & VARCHAR(150) & -- & Official station name.\\
-latitude & DECIMAL(10,7) & -- & Station latitude.\\
-longitude & DECIMAL(10,7) & -- & Station longitude.\\
-\dictend
+% ------------------------------------------------
+% REGISTERED USER
+% ------------------------------------------------
 
-\dicthead{Line table}
-line\_id & VARCHAR(36) & PK & Unique rail line identifier.\\
-line\_name & VARCHAR(100) & -- & Rail line display name.\\
-line\_type & VARCHAR(50) & -- & Rail service type.\\
-\dictend
+\begin{table}[H]\centering\footnotesize
+\caption{RegisteredUser Data Dictionary}
+\label{tab:registered-user-dictionary}
+\begin{tabularx}{\textwidth}{@{}p{0.19\textwidth}p{0.15\textwidth}p{0.07\textwidth}p{0.23\textwidth}Y@{}}
+\toprule
+\textbf{Field} & \textbf{Type} & \textbf{Key} & \textbf{Constraint} & \textbf{Description}\\
+\midrule
+user\_id & VARCHAR(36) & PK, FK & NOT NULL & References Account(user\_id)\\
+\bottomrule
+\end{tabularx}
+\end{table}
 
-\dicthead{Station line junction table}
-station\_id & VARCHAR(36) & PK, FK & References Station.station\_id.\\
-line\_id & VARCHAR(36) & PK, FK & References Line.line\_id.\\
-\dictend
+% ------------------------------------------------
+% TRAIN MANAGER
+% ------------------------------------------------
 
-\dicthead{Route table}
-route\_id & VARCHAR(36) & PK & Unique calculated route identifier.\\
-origin\_station\_id & VARCHAR(36) & FK & References the route's origin Station.\\
-destination\_station\_id & VARCHAR(36) & FK & References the route's destination Station.\\
-total\_duration & INT & -- & Estimated total journey duration in minutes.\\
-total\_distance & DECIMAL(8,2) & -- & Estimated total journey distance.\\
-interchange\_count & INT & -- & Number of line changes.\\
-is\_recommended & BOOLEAN & -- & Indicates the recommended route option.\\
-\dictend
+\begin{table}[H]\centering\footnotesize
+\caption{TrainManager Data Dictionary}
+\label{tab:train-manager-dictionary}
+\begin{tabularx}{\textwidth}{@{}p{0.19\textwidth}p{0.15\textwidth}p{0.07\textwidth}p{0.23\textwidth}Y@{}}
+\toprule
+\textbf{Field} & \textbf{Type} & \textbf{Key} & \textbf{Constraint} & \textbf{Description}\\
+\midrule
+manager\_id & VARCHAR(36) & PK, FK & NOT NULL & References Account(user\_id)\\
+\bottomrule
+\end{tabularx}
+\end{table}
 
-\dicthead{Interchange line table}
-segment\_id & VARCHAR(36) & PK & Unique line segment identifier.\\
-route\_id & VARCHAR(36) & FK & References Route.route\_id.\\
-line\_id & VARCHAR(36) & FK & References Line.line\_id.\\
-boarding\_station\_id & VARCHAR(36) & FK & References the station where the passenger boards.\\
-alighting\_station\_id & VARCHAR(36) & FK & References the station where the passenger gets off.\\
-sequence\_number & INT & -- & Order of this segment in the complete route.\\
-estimated\_duration & INT & -- & Estimated duration in minutes.\\
-\dictend
+% ------------------------------------------------
+% STATION
+% ------------------------------------------------
 
-\dicthead{Journey session table}
-session\_id & VARCHAR(36) & PK & Unique active or completed journey session.\\
-user\_id & VARCHAR(36) & FK & References RegisteredUser.user\_id.\\
-route\_id & VARCHAR(36) & FK & References Route.route\_id.\\
-started\_at & DATETIME & -- & Journey start timestamp.\\
-ended\_at & DATETIME & NULL & Journey end timestamp; NULL while active.\\
-status & VARCHAR(30) & -- & Current session status.\\
-\dictend
+\begin{table}[H]\centering\footnotesize
+\caption{Station Data Dictionary}
+\label{tab:station-dictionary}
+\begin{tabularx}{\textwidth}{@{}p{0.19\textwidth}p{0.15\textwidth}p{0.07\textwidth}p{0.23\textwidth}Y@{}}
+\toprule
+\textbf{Field} & \textbf{Type} & \textbf{Key} & \textbf{Constraint} & \textbf{Description}\\
+\midrule
+station\_id & VARCHAR(50) & PK & NOT NULL, UNIQUE & Station identifier from railway data\\
+station\_name & VARCHAR(150) & -- & NOT NULL & Official station name\\
+latitude & DECIMAL(10,7) & -- & NOT NULL & Station latitude\\
+longitude & DECIMAL(10,7) & -- & NOT NULL & Station longitude\\
+\bottomrule
+\end{tabularx}
+\end{table}
 
-\dicthead{Journey folder table}
-folder\_id & VARCHAR(36) & PK & Unique folder identifier.\\
-user\_id & VARCHAR(36) & FK & References RegisteredUser.user\_id.\\
-folder\_name & VARCHAR(100) & -- & User-defined folder name.\\
-created\_at & DATETIME & -- & Folder creation timestamp.\\
-\dictend
+% ------------------------------------------------
+% LINE
+% ------------------------------------------------
 
-\dicthead{Saved journey table}
-journey\_id & VARCHAR(36) & PK & Unique saved journey identifier.\\
-user\_id & VARCHAR(36) & FK & References RegisteredUser.user\_id.\\
-folder\_id & VARCHAR(36) & FK, NULL & Optional folder reference; NULL means the journey is unfiled.\\
-journey\_name & VARCHAR(120) & -- & User-defined name for the complete journey.\\
-route\_summary & TEXT & -- & Readable summary of the complete journey.\\
-route\_data & JSON & -- & Complete saved route details, including ordered stations, lines and changes.\\
-saved\_at & DATETIME & -- & Date and time the journey was saved.\\
-\dictend
+\begin{table}[H]\centering\footnotesize
+\caption{Line Data Dictionary}
+\label{tab:line-dictionary}
+\begin{tabularx}{\textwidth}{@{}p{0.19\textwidth}p{0.15\textwidth}p{0.07\textwidth}p{0.23\textwidth}Y@{}}
+\toprule
+\textbf{Field} & \textbf{Type} & \textbf{Key} & \textbf{Constraint} & \textbf{Description}\\
+\midrule
+line\_id & VARCHAR(50) & PK & NOT NULL, UNIQUE & Train line identifier\\
+line\_name & VARCHAR(100) & -- & NOT NULL & Train line name\\
+line\_type & VARCHAR(50) & -- & NULL & Type of railway line\\
+\bottomrule
+\end{tabularx}
+\end{table}
 
-\dicthead{Station notice table}
-notice\_id & VARCHAR(36) & PK & Unique notice identifier.\\
-station\_id & VARCHAR(36) & FK & References Station.station\_id.\\
-manager\_id & VARCHAR(36) & FK & References TrainManager.user\_id.\\
-title & VARCHAR(150) & -- & Notice heading.\\
-message & TEXT & -- & Notice content.\\
-availability\_status & VARCHAR(40) & -- & Status of the station or service.\\
-start\_at & DATETIME & -- & Notice start time.\\
-end\_at & DATETIME & -- & Notice end time.\\
-\dictend
+% ------------------------------------------------
+% STATION LINE
+% ------------------------------------------------
 
-\dicthead{Forum note table}
-note\_id & VARCHAR(36) & PK & Unique forum note identifier.\\
-station\_id & VARCHAR(36) & FK & References Station.station\_id.\\
-author\_id & VARCHAR(36) & FK & References RegisteredUser.user\_id.\\
-moderator\_id & VARCHAR(36) & FK, NULL & Optional Train Manager who moderated the note.\\
-content & VARCHAR(500) & -- & User note; maximum 500 characters.\\
-created\_at & DATETIME & -- & Note creation timestamp.\\
-updated\_at & DATETIME & -- & Last update timestamp.\\
-is\_removed & BOOLEAN & -- & Indicates whether the note has been removed.\\
-\dictend
+\begin{table}[H]\centering\footnotesize
+\caption{StationLine Data Dictionary}
+\label{tab:station-line-dictionary}
+\begin{tabularx}{\textwidth}{@{}p{0.19\textwidth}p{0.15\textwidth}p{0.07\textwidth}p{0.23\textwidth}Y@{}}
+\toprule
+\textbf{Field} & \textbf{Type} & \textbf{Key} & \textbf{Constraint} & \textbf{Description}\\
+\midrule
+station\_id & VARCHAR(50) & PK, FK & NOT NULL & References Station(station\_id)\\
+line\_id & VARCHAR(50) & PK, FK & NOT NULL & References Line(line\_id)\\
+\bottomrule
+\end{tabularx}
+\end{table}
 
-\dicthead{Flagged conversation table}
-conversation\_id & VARCHAR(36) & PK & Unique identifier for a flagged conversation.\\
-user\_id & VARCHAR(36) & FK & References RegisteredUser.user\_id.\\
-reviewer\_id & VARCHAR(36) & FK, NULL & Optional Train Manager reviewer.\\
-question & TEXT & -- & User's flagged question.\\
-answer & TEXT & -- & Assistant response associated with the flag.\\
-asked\_at & DATETIME & -- & Time the question was asked.\\
-flag\_status & VARCHAR(30) & -- & Moderation status.\\
-flag\_reason & VARCHAR(100) & -- & Reason for flagging.\\
-flagged\_at & DATETIME & -- & Time the conversation was flagged.\\
-reviewed\_at & DATETIME & NULL & Review timestamp; NULL until reviewed.\\
-\dictend
-\normalsize
+% ------------------------------------------------
+% ROUTE
+% ------------------------------------------------
 
-The proposed schema stores a complete saved journey as one SavedJourney record. It does not create a JourneyLeg table. Route instructions and last-stretch suggestions are generated by application logic and are not stored as separate database tables. The StationLine junction table resolves the many-to-many relationship between stations and rail lines. GTFS trip and stop-time data may be imported into additional timetable tables if the implementation requires timetable-based train-position calculations.
+\begin{table}[H]\centering\footnotesize
+\caption{Route Data Dictionary}
+\label{tab:route-dictionary}
+\begin{tabularx}{\textwidth}{@{}p{0.19\textwidth}p{0.15\textwidth}p{0.07\textwidth}p{0.23\textwidth}Y@{}}
+\toprule
+\textbf{Field} & \textbf{Type} & \textbf{Key} & \textbf{Constraint} & \textbf{Description}\\
+\midrule
+route\_id & VARCHAR(36) & PK & NOT NULL, UNIQUE & Route identifier\\
+origin\_station\_id & VARCHAR(50) & FK & NOT NULL & References Station(station\_id)\\
+destination\_station\_id & VARCHAR(50) & FK & NOT NULL & References Station(station\_id)\\
+total\_duration & INT & -- & NOT NULL & Estimated total journey duration in minutes\\
+total\_distance & DECIMAL(8,2) & -- & NULL & Estimated journey distance\\
+interchange\_count & INT & -- & NOT NULL, DEFAULT 0 & Number of train-line changes\\
+is\_recommended & BOOLEAN & -- & NOT NULL, DEFAULT FALSE & Indicates whether the route is recommended\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ------------------------------------------------
+% INTERCHANGE LINE
+% ------------------------------------------------
+
+\begin{table}[H]\centering\footnotesize
+\caption{InterchangeLine Data Dictionary}
+\label{tab:interchange-line-dictionary}
+\begin{tabularx}{\textwidth}{@{}p{0.19\textwidth}p{0.15\textwidth}p{0.07\textwidth}p{0.23\textwidth}Y@{}}
+\toprule
+\textbf{Field} & \textbf{Type} & \textbf{Key} & \textbf{Constraint} & \textbf{Description}\\
+\midrule
+segment\_id & VARCHAR(36) & PK & NOT NULL, UNIQUE & Train-line portion identifier\\
+route\_id & VARCHAR(36) & FK & NOT NULL & References Route(route\_id)\\
+line\_id & VARCHAR(50) & FK & NOT NULL & References Line(line\_id)\\
+sequence\_number & INT & -- & NOT NULL & Order of the portion within the route\\
+boarding\_station\_id & VARCHAR(50) & FK & NOT NULL & Station where the user boards the train\\
+leaving\_station\_id & VARCHAR(50) & FK & NOT NULL & Station where the user leaves the train\\
+estimated\_duration & INT & -- & NOT NULL & Estimated duration in minutes\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ------------------------------------------------
+% JOURNEY SESSION
+% ------------------------------------------------
+
+\begin{table}[H]\centering\footnotesize
+\caption{JourneySession Data Dictionary}
+\label{tab:journey-session-dictionary}
+\begin{tabularx}{\textwidth}{@{}p{0.19\textwidth}p{0.15\textwidth}p{0.07\textwidth}p{0.23\textwidth}Y@{}}
+\toprule
+\textbf{Field} & \textbf{Type} & \textbf{Key} & \textbf{Constraint} & \textbf{Description}\\
+\midrule
+session\_id & VARCHAR(36) & PK & NOT NULL, UNIQUE & Journey session identifier\\
+user\_id & VARCHAR(36) & FK & NOT NULL & References RegisteredUser(user\_id)\\
+route\_id & VARCHAR(36) & FK & NOT NULL & References Route(route\_id)\\
+started\_at & DATETIME & -- & NOT NULL & Journey start date and time\\
+ended\_at & DATETIME & -- & NULL & Journey end date and time\\
+status & VARCHAR(20) & -- & NOT NULL & Current journey status\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ------------------------------------------------
+% JOURNEY FOLDER
+% ------------------------------------------------
+
+\begin{table}[H]\centering\footnotesize
+\caption{JourneyFolder Data Dictionary}
+\label{tab:journey-folder-dictionary}
+\begin{tabularx}{\textwidth}{@{}p{0.19\textwidth}p{0.15\textwidth}p{0.07\textwidth}p{0.23\textwidth}Y@{}}
+\toprule
+\textbf{Field} & \textbf{Type} & \textbf{Key} & \textbf{Constraint} & \textbf{Description}\\
+\midrule
+folder\_id & VARCHAR(36) & PK & NOT NULL, UNIQUE & Folder identifier\\
+user\_id & VARCHAR(36) & FK & NOT NULL & References RegisteredUser(user\_id)\\
+folder\_name & VARCHAR(100) & -- & NOT NULL & User-defined folder name\\
+created\_at & DATETIME & -- & NOT NULL & Folder creation date and time\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ------------------------------------------------
+% SAVED JOURNEY
+% ------------------------------------------------
+
+\begin{table}[H]\centering\footnotesize
+\caption{SavedJourney Data Dictionary}
+\label{tab:saved-journey-dictionary}
+\begin{tabularx}{\textwidth}{@{}p{0.19\textwidth}p{0.15\textwidth}p{0.07\textwidth}p{0.23\textwidth}Y@{}}
+\toprule
+\textbf{Field} & \textbf{Type} & \textbf{Key} & \textbf{Constraint} & \textbf{Description}\\
+\midrule
+journey\_id & VARCHAR(36) & PK & NOT NULL, UNIQUE & Saved journey identifier\\
+user\_id & VARCHAR(36) & FK & NOT NULL & References RegisteredUser(user\_id)\\
+route\_id & VARCHAR(36) & FK & NOT NULL & References Route(route\_id)\\
+folder\_id & VARCHAR(36) & FK & NULL & References JourneyFolder(folder\_id)\\
+journey\_name & VARCHAR(100) & -- & NOT NULL & User-defined journey name\\
+route\_summary & TEXT & -- & NOT NULL & Summary of the complete journey\\
+saved\_at & DATETIME & -- & NOT NULL & Date and time the journey was saved\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ------------------------------------------------
+% STATION NOTICE
+% ------------------------------------------------
+
+\begin{table}[H]\centering\footnotesize
+\caption{StationNotice Data Dictionary}
+\label{tab:station-notice-dictionary}
+\begin{tabularx}{\textwidth}{@{}p{0.19\textwidth}p{0.15\textwidth}p{0.07\textwidth}p{0.23\textwidth}Y@{}}
+\toprule
+\textbf{Field} & \textbf{Type} & \textbf{Key} & \textbf{Constraint} & \textbf{Description}\\
+\midrule
+notice\_id & VARCHAR(36) & PK & NOT NULL, UNIQUE & Notice identifier\\
+station\_id & VARCHAR(50) & FK & NOT NULL & References Station(station\_id)\\
+manager\_id & VARCHAR(36) & FK & NOT NULL & References TrainManager(manager\_id)\\
+title & VARCHAR(150) & -- & NOT NULL & Notice title\\
+message & TEXT & -- & NOT NULL & Notice content\\
+availability\_status & VARCHAR(30) & -- & NOT NULL & Notice availability status\\
+start\_at & DATETIME & -- & NOT NULL & Notice start date and time\\
+end\_at & DATETIME & -- & NULL & Notice end date and time\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ------------------------------------------------
+% FORUM NOTE
+% ------------------------------------------------
+
+\begin{table}[H]\centering\footnotesize
+\caption{ForumNote Data Dictionary}
+\label{tab:forum-note-dictionary}
+\begin{tabularx}{\textwidth}{@{}p{0.19\textwidth}p{0.15\textwidth}p{0.07\textwidth}p{0.23\textwidth}Y@{}}
+\toprule
+\textbf{Field} & \textbf{Type} & \textbf{Key} & \textbf{Constraint} & \textbf{Description}\\
+\midrule
+note\_id & VARCHAR(36) & PK & NOT NULL, UNIQUE & Forum note identifier\\
+station\_id & VARCHAR(50) & FK & NOT NULL & References Station(station\_id)\\
+user\_id & VARCHAR(36) & FK & NOT NULL & References RegisteredUser(user\_id)\\
+moderator\_id & VARCHAR(36) & FK & NULL & References TrainManager(manager\_id)\\
+content & TEXT & -- & NOT NULL & Forum note content\\
+created\_at & DATETIME & -- & NOT NULL & Note creation date and time\\
+updated\_at & DATETIME & -- & NULL & Last update date and time\\
+is\_removed & BOOLEAN & -- & NOT NULL, DEFAULT FALSE & Indicates whether the note was removed\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ------------------------------------------------
+% FLAGGED CONVERSATION
+% ------------------------------------------------
+
+\begin{table}[H]\centering\footnotesize
+\caption{FlaggedConversation Data Dictionary}
+\label{tab:flagged-conversation-dictionary}
+\begin{tabularx}{\textwidth}{@{}p{0.19\textwidth}p{0.15\textwidth}p{0.07\textwidth}p{0.23\textwidth}Y@{}}
+\toprule
+\textbf{Field} & \textbf{Type} & \textbf{Key} & \textbf{Constraint} & \textbf{Description}\\
+\midrule
+conversation\_id & VARCHAR(36) & PK & NOT NULL, UNIQUE & Flagged conversation identifier\\
+user\_id & VARCHAR(36) & FK & NOT NULL & References RegisteredUser(user\_id)\\
+reviewer\_id & VARCHAR(36) & FK & NULL & References TrainManager(manager\_id)\\
+question & TEXT & -- & NOT NULL & User's submitted question\\
+answer & TEXT & -- & NOT NULL & AI assistant response\\
+asked\_at & DATETIME & -- & NOT NULL & Date and time the question was submitted\\
+flag\_status & VARCHAR(30) & -- & NOT NULL & Current review status\\
+flag\_reason & VARCHAR(255) & -- & NULL & Reason for flagging the response\\
+flagged\_at & DATETIME & -- & NULL & Date and time the conversation was flagged\\
+reviewed\_at & DATETIME & -- & NULL & Date and time the conversation was reviewed\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section*{Chapter Summary}
+
+This chapter presented the database design of the Smart Rail Journey Assistant. MySQL was selected as the relational database management system to store the information required by the system's main functionalities.
+
+The database design was organised through normalization up to Third Normal Form (3NF) to reduce data redundancy and maintain data consistency. The ERD illustrates the relationships between the proposed entities, while the data dictionary defines the fields, data types, keys and constraints for each database table.
