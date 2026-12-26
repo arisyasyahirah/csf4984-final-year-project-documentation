@@ -1,0 +1,479 @@
+% !TEX root = ../main.tex
+
+\begin{landscape}
+\section{Database Normalization}\label{sec:normalization}
+All sample records, identifiers, coordinates, durations and distances below are illustrative.
+
+\subsection{Unnormalized Form (UNF)}
+Route segments, station lines and saved journeys appear as repeating groups (merged cells mark the values that belong to one record). The other records have no repeating group but still hold repeated descriptive data.
+
+\begin{table}[H]\centering
+\caption{Route Records in UNF}\label{tab:norm1}
+\tiny\hyphenpenalty=10000\exhyphenpenalty=10000\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{\hspace{3pt}}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0391\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0507\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0507\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0738\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0738\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0507\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0507\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0738\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0681\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0565\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0334\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0405\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0334\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0565\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0565\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0623\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0623\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0623\linewidth-0.000\linewidth*0-6pt\relax}@{\hspace{3pt}}}\toprule
+\textbf{route\_\newline{}id} & \textbf{origin\_\newline{}station\_\newline{}id} & \textbf{origin\_\newline{}station\_\newline{}name} & \textbf{destination\_\newline{}station\_\newline{}id} & \textbf{destination\_\newline{}station\_\newline{}name} & \textbf{total\_\newline{}duration} & \textbf{total\_\newline{}distance} & \textbf{interchange\_\newline{}count} & \textbf{is\_\newline{}recommended} & \textbf{sequence\_\newline{}number} & \textbf{line\_\newline{}id} & \textbf{line\_\newline{}name} & \textbf{line\_\newline{}type} & \textbf{boarding\_\newline{}station\_\newline{}id} & \textbf{boarding\_\newline{}station\_\newline{}name} & \textbf{alighting\_\newline{}station\_\newline{}id} & \textbf{alighting\_\newline{}station\_\newline{}name} & \textbf{estimated\_\newline{}duration} \\\midrule
+R001 & ST01 & KL Sentral & ST03 & Bukit Bintang & 14 & 5.2 & 1 & TRUE & 1 & L01 & Kelana Jaya & LRT & ST01 & KL Sentral & ST02 & Pasar Seni & 4 \\
+ &  &  &  &  &  &  &  &  & 2 & L02 & Kajang & MRT & ST02 & Pasar Seni & ST03 & Bukit Bintang & 5 \\
+R002 & ST01 & KL Sentral & ST04 & KLCC & 11 & 6.0 & 0 & TRUE & 1 & L01 & Kelana Jaya & LRT & ST01 & KL Sentral & ST04 & KLCC & 11 \\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering
+\caption{Station and Line Records in UNF}\label{tab:norm2}
+\scriptsize\hyphenpenalty=10000\exhyphenpenalty=10000\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{\hspace{4pt}}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1598\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1598\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1598\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1780\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1051\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1275\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1051\linewidth-0.000\linewidth*0-8pt\relax}@{\hspace{4pt}}}\toprule
+\textbf{station\_\allowbreak{}id} & \textbf{station\_\allowbreak{}name} & \textbf{latitude} & \textbf{longitude} & \textbf{line\_\allowbreak{}id} & \textbf{line\_\allowbreak{}name} & \textbf{line\_\allowbreak{}type} \\\midrule
+ST01 & KL Sentral & 3.1343 & 101.6863 & L01 & Kelana Jaya & LRT \\
+ST02 & Pasar Seni & 3.1424 & 101.6953 & L01 & Kelana Jaya & LRT \\
+ &  &  &  & L02 & Kajang & MRT \\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering
+\caption{Saved Journey Records in UNF}\label{tab:norm3}
+\tiny\hyphenpenalty=10000\exhyphenpenalty=10000\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{\hspace{3pt}}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0537\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0816\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0844\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1038\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0816\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0723\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0723\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0816\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0816\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0816\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0748\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0630\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0630\linewidth-0.000\linewidth*0-6pt\relax}@{\hspace{3pt}}}\toprule
+\textbf{user\_\newline{}id} & \textbf{username} & \textbf{email} & \textbf{password\_\newline{}hash} & \textbf{account\_\newline{}created\_\newline{}at} & \textbf{folder\_\newline{}id} & \textbf{folder\_\newline{}name} & \textbf{folder\_\newline{}created\_\newline{}at} & \textbf{journey\_\newline{}id} & \textbf{journey\_\newline{}name} & \textbf{route\_\newline{}summary} & \textbf{route\_\newline{}data} & \textbf{saved\_\newline{}at} \\\midrule
+U001 & Aina & aina@\allowbreak{}mail.com & \$2y\$10\$ab\ldots{} & 2026-10-01 & F01 & Work & 2026-10-02 & J001 & To office & KL Sentral -- Bukit Bintang & \{\ldots{}\} & 2026-10-03 \\
+ &  &  &  &  &  &  &  & J002 & Client visit & KL Sentral -- KLCC & \{\ldots{}\} & 2026-10-05 \\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering
+\caption{Journey Session Records in UNF}\label{tab:norm4}
+\scriptsize\hyphenpenalty=10000\exhyphenpenalty=10000\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{\hspace{4pt}}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1129\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0743\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1129\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0872\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1129\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1644\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1129\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0872\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1303\linewidth-0.000\linewidth*0-8pt\relax}@{\hspace{4pt}}}\toprule
+\textbf{session\_\allowbreak{}id} & \textbf{user\_\allowbreak{}id} & \textbf{username} & \textbf{route\_\allowbreak{}id} & \textbf{origin\_\allowbreak{}station\_\allowbreak{}id} & \textbf{destination\_\allowbreak{}station\_\allowbreak{}id} & \textbf{started\_\allowbreak{}at} & \textbf{ended\_\allowbreak{}at} & \textbf{status} \\\midrule
+S001 & U001 & Aina & R001 & ST01 & ST03 & 2026-10-03 08:00 & 2026-10-03 08:14 & Completed \\
+S002 & U001 & Aina & R002 & ST01 & ST04 & 2026-10-05 09:00 & NULL & Active \\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering
+\caption{Station Notice Records in UNF}\label{tab:norm5}
+\scriptsize\hyphenpenalty=10000\exhyphenpenalty=10000\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{\hspace{4pt}}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0919\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1037\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1037\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1037\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1037\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0828\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0919\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1629\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0801\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0705\linewidth-0.000\linewidth*0-8pt\relax}@{\hspace{4pt}}}\toprule
+\textbf{notice\_\allowbreak{}id} & \textbf{station\_\allowbreak{}id} & \textbf{station\_\allowbreak{}name} & \textbf{manager\_\allowbreak{}id} & \textbf{manager\_\allowbreak{}name} & \textbf{title} & \textbf{message} & \textbf{availability\_\allowbreak{}status} & \textbf{start\_\allowbreak{}at} & \textbf{end\_\allowbreak{}at} \\\midrule
+N001 & ST02 & Pasar Seni & U009 & Hakim & Lift repair & Lift A closed & Limited & 2026-10-04 06:00 & 2026-10-06 23:00 \\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering
+\caption{Forum Note Records in UNF}\label{tab:norm6}
+\scriptsize\hyphenpenalty=10000\exhyphenpenalty=10000\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{\hspace{4pt}}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0614\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0934\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0934\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0827\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0827\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1147\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1147\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0827\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0934\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0934\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0827\linewidth-0.000\linewidth*0-8pt\relax}@{\hspace{4pt}}}\toprule
+\textbf{note\_\allowbreak{}id} & \textbf{station\_\allowbreak{}id} & \textbf{station\_\allowbreak{}name} & \textbf{author\_\allowbreak{}id} & \textbf{author\_\allowbreak{}name} & \textbf{moderator\_\allowbreak{}id} & \textbf{moderator\_\allowbreak{}name} & \textbf{content} & \textbf{created\_\allowbreak{}at} & \textbf{updated\_\allowbreak{}at} & \textbf{is\_\allowbreak{}removed} \\\midrule
+P001 & ST02 & Pasar Seni & U001 & Aina & NULL & NULL & Use Exit B & 2026-10-04 & 2026-10-04 & FALSE \\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering
+\caption{Flagged Conversation Records in UNF}\label{tab:norm7}
+\scriptsize\hyphenpenalty=10000\exhyphenpenalty=10000\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{\hspace{4pt}}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1308\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0548\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0833\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0928\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0928\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0833\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0643\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0643\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0862\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0665\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0833\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0928\linewidth-0.000\linewidth*0-8pt\relax}@{\hspace{4pt}}}\toprule
+\textbf{conversation\_\allowbreak{}id} & \textbf{user\_\allowbreak{}id} & \textbf{username} & \textbf{reviewer\_\allowbreak{}id} & \textbf{reviewer\_\allowbreak{}name} & \textbf{question} & \textbf{answer} & \textbf{asked\_\allowbreak{}at} & \textbf{flag\_\allowbreak{}status} & \textbf{flag\_\allowbreak{}reason} & \textbf{flagged\_\allowbreak{}at} & \textbf{reviewed\_\allowbreak{}at} \\\midrule
+C001 & U001 & Aina & U009 & Hakim & Is the lift open? & Yes, it is open. & 2026-10-04 07:00 & Reviewed & Wrong answer & 2026-10-04 07:05 & 2026-10-04 10:00 \\
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{First Normal Form (1NF)}
+Repeating groups are expanded so that each row holds one value per field and has a primary key. Route uses (route\_id, sequence\_number) and Station--Line uses (station\_id, line\_id). route\_data is treated as one saved snapshot that the database does not search inside.
+
+\begin{table}[H]\centering
+\caption{Route Table in 1NF}\label{tab:norm8}
+\tiny\hyphenpenalty=10000\exhyphenpenalty=10000\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{\hspace{3pt}}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0391\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0565\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0507\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0507\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0738\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0738\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0507\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0507\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0738\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0681\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0334\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0405\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0334\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0565\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0565\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0623\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0623\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0623\linewidth-0.000\linewidth*0-6pt\relax}@{\hspace{3pt}}}\toprule
+\textbf{route\_\newline{}id} & \textbf{sequence\_\newline{}number} & \textbf{origin\_\newline{}station\_\newline{}id} & \textbf{origin\_\newline{}station\_\newline{}name} & \textbf{destination\_\newline{}station\_\newline{}id} & \textbf{destination\_\newline{}station\_\newline{}name} & \textbf{total\_\newline{}duration} & \textbf{total\_\newline{}distance} & \textbf{interchange\_\newline{}count} & \textbf{is\_\newline{}recommended} & \textbf{line\_\newline{}id} & \textbf{line\_\newline{}name} & \textbf{line\_\newline{}type} & \textbf{boarding\_\newline{}station\_\newline{}id} & \textbf{boarding\_\newline{}station\_\newline{}name} & \textbf{alighting\_\newline{}station\_\newline{}id} & \textbf{alighting\_\newline{}station\_\newline{}name} & \textbf{estimated\_\newline{}duration} \\\midrule
+R001 & 1 & ST01 & KL Sentral & ST03 & Bukit Bintang & 14 & 5.2 & 1 & TRUE & L01 & Kelana Jaya & LRT & ST01 & KL Sentral & ST02 & Pasar Seni & 4 \\
+R001 & 2 & ST01 & KL Sentral & ST03 & Bukit Bintang & 14 & 5.2 & 1 & TRUE & L02 & Kajang & MRT & ST02 & Pasar Seni & ST03 & Bukit Bintang & 5 \\
+R002 & 1 & ST01 & KL Sentral & ST04 & KLCC & 11 & 6.0 & 0 & TRUE & L01 & Kelana Jaya & LRT & ST01 & KL Sentral & ST04 & KLCC & 11 \\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=1.00\linewidth,height=0.42\textheight,keepaspectratio]{figures/normalization/image1.png}
+\caption{1NF Functional Dependency Diagram for Route Table}\label{fig:norm1}
+\end{figure}
+
+\begin{table}[H]\centering
+\caption{Station Line Table in 1NF}\label{tab:norm9}
+\scriptsize\hyphenpenalty=10000\exhyphenpenalty=10000\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{\hspace{4pt}}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1598\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1051\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1598\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1598\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1780\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1275\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1051\linewidth-0.000\linewidth*0-8pt\relax}@{\hspace{4pt}}}\toprule
+\textbf{station\_\allowbreak{}id} & \textbf{line\_\allowbreak{}id} & \textbf{station\_\allowbreak{}name} & \textbf{latitude} & \textbf{longitude} & \textbf{line\_\allowbreak{}name} & \textbf{line\_\allowbreak{}type} \\\midrule
+ST01 & L01 & KL Sentral & 3.1343 & 101.6863 & Kelana Jaya & LRT \\
+ST02 & L01 & Pasar Seni & 3.1424 & 101.6953 & Kelana Jaya & LRT \\
+ST02 & L02 & Pasar Seni & 3.1424 & 101.6953 & Kajang & MRT \\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.49\linewidth,height=0.42\textheight,keepaspectratio]{figures/normalization/image2.png}
+\caption{1NF Functional Dependency Diagram for Station Line Table}\label{fig:norm2}
+\end{figure}
+
+\begin{table}[H]\centering
+\caption{Saved Journey Table in 1NF}\label{tab:norm10}
+\tiny\hyphenpenalty=10000\exhyphenpenalty=10000\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{\hspace{3pt}}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0816\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0537\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0816\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0844\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1038\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0816\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0723\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0723\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0816\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0816\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0748\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0630\linewidth-0.000\linewidth*0-6pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0630\linewidth-0.000\linewidth*0-6pt\relax}@{\hspace{3pt}}}\toprule
+\textbf{journey\_\newline{}id} & \textbf{user\_\newline{}id} & \textbf{username} & \textbf{email} & \textbf{password\_\newline{}hash} & \textbf{account\_\newline{}created\_\newline{}at} & \textbf{folder\_\newline{}id} & \textbf{folder\_\newline{}name} & \textbf{folder\_\newline{}created\_\newline{}at} & \textbf{journey\_\newline{}name} & \textbf{route\_\newline{}summary} & \textbf{route\_\newline{}data} & \textbf{saved\_\newline{}at} \\\midrule
+J001 & U001 & Aina & aina@\allowbreak{}mail.com & \$2y\$10\$ab\ldots{} & 2026-10-01 & F01 & Work & 2026-10-02 & To office & KL Sentral -- Bukit Bintang & \{\ldots{}\} & 2026-10-03 \\
+J002 & U001 & Aina & aina@\allowbreak{}mail.com & \$2y\$10\$ab\ldots{} & 2026-10-01 & F01 & Work & 2026-10-02 & Client visit & KL Sentral -- KLCC & \{\ldots{}\} & 2026-10-05 \\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.81\linewidth,height=0.42\textheight,keepaspectratio]{figures/normalization/image3.png}
+\caption{1NF Functional Dependency Diagram for Saved Journey Table}\label{fig:norm3}
+\end{figure}
+
+\begin{table}[H]\centering
+\caption{Journey Session Table in 1NF}\label{tab:norm11}
+\scriptsize\hyphenpenalty=10000\exhyphenpenalty=10000\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{\hspace{4pt}}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1129\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0743\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1129\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0872\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1129\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1644\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1129\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0872\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1303\linewidth-0.000\linewidth*0-8pt\relax}@{\hspace{4pt}}}\toprule
+\textbf{session\_\allowbreak{}id} & \textbf{user\_\allowbreak{}id} & \textbf{username} & \textbf{route\_\allowbreak{}id} & \textbf{origin\_\allowbreak{}station\_\allowbreak{}id} & \textbf{destination\_\allowbreak{}station\_\allowbreak{}id} & \textbf{started\_\allowbreak{}at} & \textbf{ended\_\allowbreak{}at} & \textbf{status} \\\midrule
+S001 & U001 & Aina & R001 & ST01 & ST03 & 2026-10-03 08:00 & 2026-10-03 08:14 & Completed \\
+S002 & U001 & Aina & R002 & ST01 & ST04 & 2026-10-05 09:00 & NULL & Active \\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.63\linewidth,height=0.42\textheight,keepaspectratio]{figures/normalization/image4.png}
+\caption{1NF Functional Dependency Diagram for Journey Session Table}\label{fig:norm4}
+\end{figure}
+
+\begin{table}[H]\centering
+\caption{Station Notice Table in 1NF}\label{tab:norm12}
+\scriptsize\hyphenpenalty=10000\exhyphenpenalty=10000\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{\hspace{4pt}}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0919\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1037\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1037\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1037\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1037\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0828\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0919\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1629\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0801\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0705\linewidth-0.000\linewidth*0-8pt\relax}@{\hspace{4pt}}}\toprule
+\textbf{notice\_\allowbreak{}id} & \textbf{station\_\allowbreak{}id} & \textbf{station\_\allowbreak{}name} & \textbf{manager\_\allowbreak{}id} & \textbf{manager\_\allowbreak{}name} & \textbf{title} & \textbf{message} & \textbf{availability\_\allowbreak{}status} & \textbf{start\_\allowbreak{}at} & \textbf{end\_\allowbreak{}at} \\\midrule
+N001 & ST02 & Pasar Seni & U009 & Hakim & Lift repair & Lift A closed & Limited & 2026-10-04 06:00 & 2026-10-06 23:00 \\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.60\linewidth,height=0.42\textheight,keepaspectratio]{figures/normalization/image5.png}
+\caption{1NF Functional Dependency Diagram for Station Notice Table}\label{fig:norm5}
+\end{figure}
+
+\begin{table}[H]\centering
+\caption{Forum Note Table in 1NF}\label{tab:norm13}
+\scriptsize\hyphenpenalty=10000\exhyphenpenalty=10000\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{\hspace{4pt}}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0614\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0934\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0934\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0827\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0827\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1147\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1147\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0827\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0934\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0934\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0827\linewidth-0.000\linewidth*0-8pt\relax}@{\hspace{4pt}}}\toprule
+\textbf{note\_\allowbreak{}id} & \textbf{station\_\allowbreak{}id} & \textbf{station\_\allowbreak{}name} & \textbf{author\_\allowbreak{}id} & \textbf{author\_\allowbreak{}name} & \textbf{moderator\_\allowbreak{}id} & \textbf{moderator\_\allowbreak{}name} & \textbf{content} & \textbf{created\_\allowbreak{}at} & \textbf{updated\_\allowbreak{}at} & \textbf{is\_\allowbreak{}removed} \\\midrule
+P001 & ST02 & Pasar Seni & U001 & Aina & NULL & NULL & Use Exit B & 2026-10-04 & 2026-10-04 & FALSE \\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.73\linewidth,height=0.42\textheight,keepaspectratio]{figures/normalization/image6.png}
+\caption{1NF Functional Dependency Diagram for Forum Note Table}\label{fig:norm6}
+\end{figure}
+
+\begin{table}[H]\centering
+\caption{Flagged Conversation Table in 1NF}\label{tab:norm14}
+\scriptsize\hyphenpenalty=10000\exhyphenpenalty=10000\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{\hspace{4pt}}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1308\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0548\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0833\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0928\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0928\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0833\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0643\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0643\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0862\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0665\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0833\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0928\linewidth-0.000\linewidth*0-8pt\relax}@{\hspace{4pt}}}\toprule
+\textbf{conversation\_\allowbreak{}id} & \textbf{user\_\allowbreak{}id} & \textbf{username} & \textbf{reviewer\_\allowbreak{}id} & \textbf{reviewer\_\allowbreak{}name} & \textbf{question} & \textbf{answer} & \textbf{asked\_\allowbreak{}at} & \textbf{flag\_\allowbreak{}status} & \textbf{flag\_\allowbreak{}reason} & \textbf{flagged\_\allowbreak{}at} & \textbf{reviewed\_\allowbreak{}at} \\\midrule
+C001 & U001 & Aina & U009 & Hakim & Is the lift open? & Yes, it is open. & 2026-10-04 07:00 & Reviewed & Wrong answer & 2026-10-04 07:05 & 2026-10-04 10:00 \\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.80\linewidth,height=0.42\textheight,keepaspectratio]{figures/normalization/image7.png}
+\caption{1NF Functional Dependency Diagram for Flagged Conversation Table}\label{fig:norm7}
+\end{figure}
+
+\end{landscape}
+
+\subsection{Second Normal Form (2NF)}
+Partial dependencies are removed. Only Route and Station--Line have composite keys, so only they are decomposed.
+
+\begin{table}[H]\centering
+\caption{Route Table in 2NF}\label{tab:norm15}
+\scriptsize\hyphenpenalty=10000\exhyphenpenalty=10000\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{\hspace{4pt}}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0733\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0949\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0949\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1382\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1382\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0949\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0949\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1382\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1274\linewidth-0.000\linewidth*0-8pt\relax}@{\hspace{4pt}}}\toprule
+\textbf{route\_\allowbreak{}id} & \textbf{origin\_\allowbreak{}station\_\allowbreak{}id} & \textbf{origin\_\allowbreak{}station\_\allowbreak{}name} & \textbf{destination\_\allowbreak{}station\_\allowbreak{}id} & \textbf{destination\_\allowbreak{}station\_\allowbreak{}name} & \textbf{total\_\allowbreak{}duration} & \textbf{total\_\allowbreak{}distance} & \textbf{interchange\_\allowbreak{}count} & \textbf{is\_\allowbreak{}recommended} \\\midrule
+R001 & ST01 & KL Sentral & ST03 & Bukit Bintang & 14 & 5.2 & 1 & TRUE \\
+R002 & ST01 & KL Sentral & ST04 & KLCC & 11 & 6.0 & 0 & TRUE \\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth,height=0.42\textheight,keepaspectratio]{figures/normalization/image8.png}
+\caption{2NF Functional Dependency Diagram for Route Table}\label{fig:norm8}
+\end{figure}
+
+\begin{table}[H]\centering
+\caption{Route Segment Table in 2NF}\label{tab:norm16}
+\scriptsize\hyphenpenalty=10000\exhyphenpenalty=10000\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{\hspace{4pt}}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0775\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1118\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0660\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0801\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0660\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1118\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1118\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1233\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1233\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1233\linewidth-0.000\linewidth*0-8pt\relax}@{\hspace{4pt}}}\toprule
+\textbf{route\_\allowbreak{}id} & \textbf{sequence\_\allowbreak{}number} & \textbf{line\_\allowbreak{}id} & \textbf{line\_\allowbreak{}name} & \textbf{line\_\allowbreak{}type} & \textbf{boarding\_\allowbreak{}station\_\allowbreak{}id} & \textbf{boarding\_\allowbreak{}station\_\allowbreak{}name} & \textbf{alighting\_\allowbreak{}station\_\allowbreak{}id} & \textbf{alighting\_\allowbreak{}station\_\allowbreak{}name} & \textbf{estimated\_\allowbreak{}duration} \\\midrule
+R001 & 1 & L01 & Kelana Jaya & LRT & ST01 & KL Sentral & ST02 & Pasar Seni & 4 \\
+R001 & 2 & L02 & Kajang & MRT & ST02 & Pasar Seni & ST03 & Bukit Bintang & 5 \\
+R002 & 1 & L01 & Kelana Jaya & LRT & ST01 & KL Sentral & ST04 & KLCC & 11 \\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.88\linewidth,height=0.42\textheight,keepaspectratio]{figures/normalization/image9.png}
+\caption{2NF Functional Dependency Diagram for Route Segment Table}\label{fig:norm9}
+\end{figure}
+
+\begin{table}[H]\centering
+\caption{Station Table in 2NF}\label{tab:norm17}
+\scriptsize\hyphenpenalty=10000\exhyphenpenalty=10000\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{\hspace{4pt}}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.2419\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.2419\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.2419\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.2694\linewidth-0.000\linewidth*0-8pt\relax}@{\hspace{4pt}}}\toprule
+\textbf{station\_\allowbreak{}id} & \textbf{station\_\allowbreak{}name} & \textbf{latitude} & \textbf{longitude} \\\midrule
+ST01 & KL Sentral & 3.1343 & 101.6863 \\
+ST02 & Pasar Seni & 3.1424 & 101.6953 \\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.40\linewidth,height=0.42\textheight,keepaspectratio]{figures/normalization/image10.png}
+\caption{2NF Functional Dependency Diagram for Station Table}\label{fig:norm10}
+\end{figure}
+
+\begin{table}[H]\centering
+\caption{Line Table in 2NF}\label{tab:norm18}
+\scriptsize\hyphenpenalty=10000\exhyphenpenalty=10000\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{\hspace{4pt}}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.3096\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.3757\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.3096\linewidth-0.000\linewidth*0-8pt\relax}@{\hspace{4pt}}}\toprule
+\textbf{line\_\allowbreak{}id} & \textbf{line\_\allowbreak{}name} & \textbf{line\_\allowbreak{}type} \\\midrule
+L01 & Kelana Jaya & LRT \\
+L02 & Kajang & MRT \\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.32\linewidth,height=0.42\textheight,keepaspectratio]{figures/normalization/image11.png}
+\caption{2NF Functional Dependency Diagram for Line Table}\label{fig:norm11}
+\end{figure}
+
+\begin{table}[H]\centering
+\caption{Station Line Table in 2NF}\label{tab:norm19}
+\scriptsize\hyphenpenalty=10000\exhyphenpenalty=10000\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{\hspace{4pt}}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.6002\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.3948\linewidth-0.000\linewidth*0-8pt\relax}@{\hspace{4pt}}}\toprule
+\textbf{station\_\allowbreak{}id} & \textbf{line\_\allowbreak{}id} \\\midrule
+ST01 & L01 \\
+ST02 & L01 \\
+ST02 & L02 \\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.30\linewidth,height=0.42\textheight,keepaspectratio]{figures/normalization/image12.png}
+\caption{2NF Functional Dependency Diagram for Station Line Table}\label{fig:norm12}
+\end{figure}
+
+The Saved Journey, Journey Session, Station Notice, Forum Note and Flagged Conversation tables have single-column primary keys, so they have no partial dependency and are unchanged from 1NF. Their diagrams are the same as in 1NF.
+
+\subsection{Third Normal Form (3NF)}
+Transitive dependencies are removed by keeping each descriptive attribute only in its own table and linking the tables with foreign keys. Route Segment is renamed Interchange Line, with segment\_id as a surrogate primary key; (route\_id, sequence\_number) stays unique.
+
+\begin{table}[H]\centering
+\caption{Account Table in 3NF}\label{tab:norm20}
+\scriptsize\hyphenpenalty=10000\exhyphenpenalty=10000\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{\hspace{4pt}}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1318\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.2004\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.2074\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.2549\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.2004\linewidth-0.000\linewidth*0-8pt\relax}@{\hspace{4pt}}}\toprule
+\textbf{user\_\allowbreak{}id} & \textbf{username} & \textbf{email} & \textbf{password\_\allowbreak{}hash} & \textbf{created\_\allowbreak{}at} \\\midrule
+U001 & Aina & aina@\allowbreak{}mail.com & \$2y\$10\$ab\ldots{} & 2026-10-01 \\
+U009 & Hakim & hakim@\allowbreak{}mail.com & \$2y\$10\$cd\ldots{} & 2026-09-01 \\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.49\linewidth,height=0.42\textheight,keepaspectratio]{figures/normalization/image13.png}
+\caption{3NF Functional Dependency Diagram for Account Table}\label{fig:norm13}
+\end{figure}
+
+\begin{table}[H]\centering
+\caption{Registered User Table in 3NF}\label{tab:norm21}
+\scriptsize\hyphenpenalty=10000\exhyphenpenalty=10000\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{\hspace{4pt}}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.9950\linewidth-0.000\linewidth*0-8pt\relax}@{\hspace{4pt}}}\toprule
+\textbf{user\_\allowbreak{}id} \\\midrule
+U001 \\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.14\linewidth,height=0.42\textheight,keepaspectratio]{figures/normalization/image14.png}
+\caption{3NF Functional Dependency Diagram for Registered User Table}\label{fig:norm14}
+\end{figure}
+
+\begin{table}[H]\centering
+\caption{Train Manager Table in 3NF}\label{tab:norm22}
+\scriptsize\hyphenpenalty=10000\exhyphenpenalty=10000\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{\hspace{4pt}}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.9950\linewidth-0.000\linewidth*0-8pt\relax}@{\hspace{4pt}}}\toprule
+\textbf{user\_\allowbreak{}id} \\\midrule
+U009 \\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.14\linewidth,height=0.42\textheight,keepaspectratio]{figures/normalization/image14.png}
+\caption{3NF Functional Dependency Diagram for Train Manager Table}\label{fig:norm15}
+\end{figure}
+
+\begin{table}[H]\centering
+\caption{Station Table in 3NF}\label{tab:norm23}
+\scriptsize\hyphenpenalty=10000\exhyphenpenalty=10000\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{\hspace{4pt}}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.2419\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.2419\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.2419\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.2694\linewidth-0.000\linewidth*0-8pt\relax}@{\hspace{4pt}}}\toprule
+\textbf{station\_\allowbreak{}id} & \textbf{station\_\allowbreak{}name} & \textbf{latitude} & \textbf{longitude} \\\midrule
+ST01 & KL Sentral & 3.1343 & 101.6863 \\
+ST02 & Pasar Seni & 3.1424 & 101.6953 \\
+ST03 & Bukit Bintang & 3.1461 & 101.7111 \\
+ST04 & KLCC & 3.159 & 101.713 \\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.40\linewidth,height=0.42\textheight,keepaspectratio]{figures/normalization/image10.png}
+\caption{3NF Functional Dependency Diagram for Station Table}\label{fig:norm16}
+\end{figure}
+
+\begin{table}[H]\centering
+\caption{Line Table in 3NF}\label{tab:norm24}
+\scriptsize\hyphenpenalty=10000\exhyphenpenalty=10000\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{\hspace{4pt}}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.3096\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.3757\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.3096\linewidth-0.000\linewidth*0-8pt\relax}@{\hspace{4pt}}}\toprule
+\textbf{line\_\allowbreak{}id} & \textbf{line\_\allowbreak{}name} & \textbf{line\_\allowbreak{}type} \\\midrule
+L01 & Kelana Jaya & LRT \\
+L02 & Kajang & MRT \\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.32\linewidth,height=0.42\textheight,keepaspectratio]{figures/normalization/image11.png}
+\caption{3NF Functional Dependency Diagram for Line Table}\label{fig:norm17}
+\end{figure}
+
+\begin{table}[H]\centering
+\caption{Station Line Table in 3NF}\label{tab:norm25}
+\scriptsize\hyphenpenalty=10000\exhyphenpenalty=10000\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{\hspace{4pt}}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.6002\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.3948\linewidth-0.000\linewidth*0-8pt\relax}@{\hspace{4pt}}}\toprule
+\textbf{station\_\allowbreak{}id} & \textbf{line\_\allowbreak{}id} \\\midrule
+ST01 & L01 \\
+ST02 & L01 \\
+ST02 & L02 \\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.30\linewidth,height=0.42\textheight,keepaspectratio]{figures/normalization/image12.png}
+\caption{3NF Functional Dependency Diagram for Station Line Table}\label{fig:norm18}
+\end{figure}
+
+\begin{table}[H]\centering
+\caption{Route Table in 3NF}\label{tab:norm26}
+\scriptsize\hyphenpenalty=10000\exhyphenpenalty=10000\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{\hspace{4pt}}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0957\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1240\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1805\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1240\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1240\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1805\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1664\linewidth-0.000\linewidth*0-8pt\relax}@{\hspace{4pt}}}\toprule
+\textbf{route\_\allowbreak{}id} & \textbf{origin\_\allowbreak{}station\_\allowbreak{}id} & \textbf{destination\_\allowbreak{}station\_\allowbreak{}id} & \textbf{total\_\allowbreak{}duration} & \textbf{total\_\allowbreak{}distance} & \textbf{interchange\_\allowbreak{}count} & \textbf{is\_\allowbreak{}recommended} \\\midrule
+R001 & ST01 & ST03 & 14 & 5.2 & 1 & TRUE \\
+R002 & ST01 & ST04 & 11 & 6.0 & 0 & TRUE \\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.77\linewidth,height=0.42\textheight,keepaspectratio]{figures/normalization/image15.png}
+\caption{3NF Functional Dependency Diagram for Route Table}\label{fig:norm19}
+\end{figure}
+
+\begin{table}[H]\centering
+\caption{Interchange Line Table in 3NF}\label{tab:norm27}
+\scriptsize\hyphenpenalty=10000\exhyphenpenalty=10000\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{\hspace{4pt}}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1399\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1080\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0920\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1558\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1718\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1558\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1718\linewidth-0.000\linewidth*0-8pt\relax}@{\hspace{4pt}}}\toprule
+\textbf{segment\_\allowbreak{}id} & \textbf{route\_\allowbreak{}id} & \textbf{line\_\allowbreak{}id} & \textbf{boarding\_\allowbreak{}station\_\allowbreak{}id} & \textbf{alighting\_\allowbreak{}station\_\allowbreak{}id} & \textbf{sequence\_\allowbreak{}number} & \textbf{estimated\_\allowbreak{}duration} \\\midrule
+G001 & R001 & L01 & ST01 & ST02 & 1 & 4 \\
+G002 & R001 & L02 & ST02 & ST03 & 2 & 5 \\
+G003 & R002 & L01 & ST01 & ST04 & 1 & 11 \\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.72\linewidth,height=0.42\textheight,keepaspectratio]{figures/normalization/image16.png}
+\caption{3NF Functional Dependency Diagram for Interchange Line Table}\label{fig:norm20}
+\end{figure}
+
+\begin{table}[H]\centering
+\caption{Journey Folder Table in 3NF}\label{tab:norm28}
+\scriptsize\hyphenpenalty=10000\exhyphenpenalty=10000\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{\hspace{4pt}}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.2570\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1909\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.2570\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.2901\linewidth-0.000\linewidth*0-8pt\relax}@{\hspace{4pt}}}\toprule
+\textbf{folder\_\allowbreak{}id} & \textbf{user\_\allowbreak{}id} & \textbf{folder\_\allowbreak{}name} & \textbf{created\_\allowbreak{}at} \\\midrule
+F01 & U001 & Work & 2026-10-02 \\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.44\linewidth,height=0.42\textheight,keepaspectratio]{figures/normalization/image17.png}
+\caption{3NF Functional Dependency Diagram for Journey Folder Table}\label{fig:norm21}
+\end{figure}
+
+\begin{table}[H]\centering
+\caption{Saved Journey Table in 3NF}\label{tab:norm29}
+\scriptsize\hyphenpenalty=10000\exhyphenpenalty=10000\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{\hspace{4pt}}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1657\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1090\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1468\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1657\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1519\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1279\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1279\linewidth-0.000\linewidth*0-8pt\relax}@{\hspace{4pt}}}\toprule
+\textbf{journey\_\allowbreak{}id} & \textbf{user\_\allowbreak{}id} & \textbf{folder\_\allowbreak{}id} & \textbf{journey\_\allowbreak{}name} & \textbf{route\_\allowbreak{}summary} & \textbf{route\_\allowbreak{}data} & \textbf{saved\_\allowbreak{}at} \\\midrule
+J001 & U001 & F01 & To office & KL Sentral -- Bukit Bintang & \{\ldots{}\} & 2026-10-03 \\
+J002 & U001 & F01 & Client visit & KL Sentral -- KLCC & \{\ldots{}\} & 2026-10-05 \\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.69\linewidth,height=0.42\textheight,keepaspectratio]{figures/normalization/image18.png}
+\caption{3NF Functional Dependency Diagram for Saved Journey Table}\label{fig:norm22}
+\end{figure}
+
+\begin{table}[H]\centering
+\caption{Journey Session Table in 3NF}\label{tab:norm30}
+\scriptsize\hyphenpenalty=10000\exhyphenpenalty=10000\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{\hspace{4pt}}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1858\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1222\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1434\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1858\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1434\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.2143\linewidth-0.000\linewidth*0-8pt\relax}@{\hspace{4pt}}}\toprule
+\textbf{session\_\allowbreak{}id} & \textbf{user\_\allowbreak{}id} & \textbf{route\_\allowbreak{}id} & \textbf{started\_\allowbreak{}at} & \textbf{ended\_\allowbreak{}at} & \textbf{status} \\\midrule
+S001 & U001 & R001 & 2026-10-03 08:00 & 2026-10-03 08:14 & Completed \\
+S002 & U001 & R002 & 2026-10-05 09:00 & NULL & Active \\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.56\linewidth,height=0.42\textheight,keepaspectratio]{figures/normalization/image19.png}
+\caption{3NF Functional Dependency Diagram for Journey Session Table}\label{fig:norm23}
+\end{figure}
+
+\begin{table}[H]\centering
+\caption{Station Notice Table in 3NF}\label{tab:norm31}
+\scriptsize\hyphenpenalty=10000\exhyphenpenalty=10000\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{\hspace{4pt}}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1161\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1311\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1311\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1046\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1161\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.2058\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1012\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0891\linewidth-0.000\linewidth*0-8pt\relax}@{\hspace{4pt}}}\toprule
+\textbf{notice\_\allowbreak{}id} & \textbf{station\_\allowbreak{}id} & \textbf{manager\_\allowbreak{}id} & \textbf{title} & \textbf{message} & \textbf{availability\_\allowbreak{}status} & \textbf{start\_\allowbreak{}at} & \textbf{end\_\allowbreak{}at} \\\midrule
+N001 & ST02 & U009 & Lift repair & Lift A closed & Limited & 2026-10-04 06:00 & 2026-10-06 23:00 \\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.75\linewidth,height=0.42\textheight,keepaspectratio]{figures/normalization/image20.png}
+\caption{3NF Functional Dependency Diagram for Station Notice Table}\label{fig:norm24}
+\end{figure}
+
+\begin{table}[H]\centering
+\caption{Forum Note Table in 3NF}\label{tab:norm32}
+\scriptsize\hyphenpenalty=10000\exhyphenpenalty=10000\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{\hspace{4pt}}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0868\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1319\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1169\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1620\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1169\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1319\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1319\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1169\linewidth-0.000\linewidth*0-8pt\relax}@{\hspace{4pt}}}\toprule
+\textbf{note\_\allowbreak{}id} & \textbf{station\_\allowbreak{}id} & \textbf{author\_\allowbreak{}id} & \textbf{moderator\_\allowbreak{}id} & \textbf{content} & \textbf{created\_\allowbreak{}at} & \textbf{updated\_\allowbreak{}at} & \textbf{is\_\allowbreak{}removed} \\\midrule
+P001 & ST02 & U001 & NULL & Use Exit B & 2026-10-04 & 2026-10-04 & FALSE \\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.82\linewidth,height=0.42\textheight,keepaspectratio]{figures/normalization/image21.png}
+\caption{3NF Functional Dependency Diagram for Forum Note Table}\label{fig:norm25}
+\end{figure}
+
+\begin{table}[H]\centering
+\caption{Flagged Conversation Table in 3NF}\label{tab:norm33}
+\scriptsize\hyphenpenalty=10000\exhyphenpenalty=10000\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{\hspace{4pt}}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1589\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0666\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1127\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1012\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0781\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0781\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1047\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.0808\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1012\linewidth-0.000\linewidth*0-8pt\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.1127\linewidth-0.000\linewidth*0-8pt\relax}@{\hspace{4pt}}}\toprule
+\textbf{conversation\_\allowbreak{}id} & \textbf{user\_\allowbreak{}id} & \textbf{reviewer\_\allowbreak{}id} & \textbf{question} & \textbf{answer} & \textbf{asked\_\allowbreak{}at} & \textbf{flag\_\allowbreak{}status} & \textbf{flag\_\allowbreak{}reason} & \textbf{flagged\_\allowbreak{}at} & \textbf{reviewed\_\allowbreak{}at} \\\midrule
+C001 & U001 & U009 & Is the lift open? & Yes, it is open. & 2026-10-04 07:00 & Reviewed & Wrong answer & 2026-10-04 07:05 & 2026-10-04 10:00 \\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.92\linewidth,height=0.42\textheight,keepaspectratio]{figures/normalization/image22.png}
+\caption{3NF Functional Dependency Diagram for Flagged Conversation Table}\label{fig:norm26}
+\end{figure}

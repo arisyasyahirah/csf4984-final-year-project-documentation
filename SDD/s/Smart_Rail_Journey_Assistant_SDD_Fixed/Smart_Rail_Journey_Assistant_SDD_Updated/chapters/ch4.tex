@@ -1,0 +1,70 @@
+% !TEX root = ../main.tex
+\chapter{UI/UX Design}\label{ch:ui}
+
+\section{User Interface Overview}\label{sec:ui-overview}
+The Smart Rails Journey Assistant is designed as a responsive web application that can be used on desktop and mobile browsers. The interface should prioritize station selection, clear route results and readable journey steps. Navigation and available actions depend on the actor's role.
+
+\begin{table}[htbp]\centering\small
+\caption{User roles and interface access}\label{tab:roles}
+\begin{tabularx}{\textwidth}{@{}p{0.2\textwidth}Y@{}}\toprule
+\textbf{Actor} & \textbf{Main interface access}\\\midrule
+Guest & Search rail routes, view route details and station information, and read public station forum notes. Registration is required for account-based functions.\\
+Registered User & All guest functions, plus journey tracking/session features, saved journeys, folders, journey history, AI journey assistant, and creating or managing own forum notes.\\
+Train Manager & Manage station notices, review flagged AI conversations and moderate inappropriate forum notes.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Screen Designs by User Role}\label{sec:ui-screens}
+The final UI/UX mock-ups will be inserted in this section by the project developer. Each screen should have a screen identifier, title, actor, related approved SRS requirement identifier and a short explanation. The following screen groups are recommended as the minimum design coverage.
+
+\begin{table}[htbp]\centering\small
+\caption{Planned interface screens}\label{tab:planned-screens}
+\begin{tabularx}{\textwidth}{@{}p{0.14\textwidth}p{0.27\textwidth}p{0.18\textwidth}Y@{}}\toprule
+\textbf{Screen ID} & \textbf{Screen} & \textbf{Actor} & \textbf{Main purpose}\\\midrule
+UI-01 & Home / Route Search & Guest, Registered User & Select origin and destination stations.\\
+UI-02 & Route Results and Details & Guest, Registered User & Compare route options and view line changes and journey steps.\\
+UI-03 & Journey Map / Tracker & Registered User & View the selected route, own location when permitted, and scheduled train markers.\\
+UI-04 & Login and Registration & Guest & Register or authenticate an account.\\
+UI-05 & AI Journey Assistant & Registered User & Ask journey-related questions and view assistant responses.\\
+UI-06 & Saved Journeys and Folders & Registered User & View, rename, delete and optionally organize complete saved journeys.\\
+UI-07 & Station Forum & Guest, Registered User, Train Manager & Read notes; registered users post/manage own notes; manager moderates notes.\\
+UI-08 & Station Notice Management & Train Manager & Create, update and delete station notices.\\
+UI-09 & Flagged Conversation Review & Train Manager & Review flagged assistant responses and update moderation status.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent\textbf{Insert mock-ups below:} Add one or more labelled figures for the screens above. The UI/UX mock-ups are intentionally not generated in this draft so that the final visual design remains consistent with the developer's own design work.
+
+\section{Screen Objects, Actions, and Validation}\label{sec:ui-actions}
+\begin{table}[htbp]\centering\small
+\caption{Example screen specification: route search}\label{tab:ui-route-search}
+\begin{tabularx}{\textwidth}{@{}p{0.25\textwidth}Y@{}}\toprule
+\textbf{Item} & \textbf{Specification}\\\midrule
+Screen ID / name & UI-01 / Home and Route Search\\
+User role & Guest and Registered User\\
+Inputs & Origin station and destination station.\\
+Primary action & Search Route.\\
+Validation & Both stations must be selected and the origin must differ from the destination.\\
+Success response & Display available route options, estimated journey details and step-by-step directions.\\
+Failure response & Explain missing or invalid station selections, or indicate when no route is available.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]\centering\small
+\caption{Example screen specification: scheduled journey tracker}\label{tab:ui-tracker}
+\begin{tabularx}{\textwidth}{@{}p{0.25\textwidth}Y@{}}\toprule
+\textbf{Item} & \textbf{Specification}\\\midrule
+Screen ID / name & UI-03 / Journey Map and Tracker\\
+User role & Registered User\\
+Inputs & Active journey and current time; browser location permission if the user's own location is to be displayed.\\
+Primary action & Open or refresh the journey map.\\
+Validation & The selected route and timetable data must be available. Location display requires user permission.\\
+Success response & Show scheduled train markers calculated from the timetable and label them as scheduled.\\
+Failure response & If timetable data is unavailable, show a message; retain the journey view and show the user's position only when permission and location data are available. Do not display a marker as an actual live train location.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{User Interaction and Navigation}\label{sec:ui-navigation}
+A typical route-planning workflow is: the user opens the route-search page, selects an origin and destination, submits the search, reviews the available route options, and opens one route to view its journey steps. A registered user may start a journey session and view the map tracker. The system calculates scheduled train markers from the timetable data and refreshes them at the configured interval. If timetable data cannot be obtained, the interface communicates this limitation and does not imply that scheduled positions are live GPS data.
+
+A registered user may save the complete journey. The saved journey can remain outside a folder or be placed in a folder later. The user can ask the AI journey assistant for help; if the assistant service is unavailable, the manual route planner remains available. A guest can use route search but must register or log in before accessing registered-user functions.

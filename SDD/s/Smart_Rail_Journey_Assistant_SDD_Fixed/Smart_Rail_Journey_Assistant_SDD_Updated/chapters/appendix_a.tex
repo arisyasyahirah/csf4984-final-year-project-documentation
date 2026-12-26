@@ -1,0 +1,24 @@
+% !TEX root = ../main.tex
+\chapter{Design Traceability Matrix}\label{app:traceability}
+The table below is a working matrix. Replace each bracketed requirement reference with the exact identifier and title from the approved SRS. Do not submit provisional identifiers.
+
+\begingroup\footnotesize
+\begin{longtable}{@{}p{0.19\textwidth}p{0.28\textwidth}p{0.23\textwidth}p{0.21\textwidth}@{}}
+\caption{SRS-to-SDD design traceability matrix}\label{tab:traceability}\\
+\toprule
+\textbf{SRS ID} & \textbf{Component(s)} & \textbf{Entity / Data} & \textbf{UI / Flow}\\\midrule
+\endfirsthead
+\toprule
+\textbf{SRS ID} & \textbf{Component(s)} & \textbf{Entity / Data} & \textbf{UI / Flow}\\\midrule
+\endhead
+\texttt{FR-... Registration} & Authentication Controller and Service & Account & UI-04\\
+\texttt{FR-... Route search} & Route Controller; Route Planning Service & Station; Line; Route; InterchangeLine & UI-01; UI-02\\
+\texttt{FR-... Scheduled train markers} & Timetable / Train Position Service & GTFS trip and stop-time data & UI-03\\
+\texttt{FR-... Journey session} & Journey Session Service & JourneySession & UI-03\\
+\texttt{FR-... AI assistant} & AI Assistant Service & FlaggedConversation (when flagged) & UI-05; UI-09\\
+\texttt{FR-... Save journey} & Saved Journey Service & SavedJourney; JourneyFolder & UI-06\\
+\texttt{FR-... Station notices} & Notice Service & StationNotice; Station & UI-08\\
+\texttt{FR-... Station forum} & Forum Service & ForumNote; Station; Account & UI-07\\
+\bottomrule
+\end{longtable}
+\endgroup

@@ -1,0 +1,144 @@
+% !TEX root = ../main.tex
+\chapter{Database Design}\label{ch:database}
+
+\section{Data Storage Overview}\label{sec:data-overview}
+A relational database is proposed for persistent information because the system contains related entities such as accounts, stations, lines, journeys, notices and forum notes. MySQL is a proposed implementation choice and should be confirmed against the final technology stack. Railway reference data may be imported from the official GTFS Static feed and stored in normalized station, line, trip and stop-time tables or equivalent structures. The application should distinguish imported reference data from user-generated data.
+
+The proposed persistent entities are Account, Station, Line, Route, InterchangeLine, JourneySession, SavedJourney, JourneyFolder, FlaggedConversation, StationNotice and ForumNote. A route's step-by-step instructions and last-stretch map suggestion can be generated when requested; they do not need separate persistent tables unless implementation later requires them to be stored.
+
+\input{chapters/normalization}
+
+\section{Entity Relationship Diagram / Data Model}\label{sec:erd}
+The ERD below represents the proposed persistent data structure. It is a database model and may use foreign keys and join tables that are not shown as separate application classes in the UML class diagram. Route instructions and last-stretch suggestions are generated outputs and are not represented as persistent entities in this version.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{smart_rail_erd.png}
+\caption{Proposed entity relationship diagram for the Smart Rail Journey Assistant.}\label{fig:erd}
+\end{figure}
+
+\section{Data Dictionary}\label{sec:dictionary}
+The following data dictionary uses one table per database relation. This keeps field names, SQL data types and key constraints readable. PK denotes a primary key, FK denotes a foreign key, and UNIQUE denotes a uniqueness constraint. A question mark in the constraint column indicates that the field may contain NULL.
+
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\newcommand{\dicthead}[1]{\begin{longtable}{@{}p{0.24\textwidth}p{0.17\textwidth}p{0.12\textwidth}p{0.35\textwidth}@{}}\caption{#1}\\\toprule\textbf{Field} & \textbf{Type} & \textbf{Key} & \textbf{Description}\\\midrule\endfirsthead\toprule\textbf{Field} & \textbf{Type} & \textbf{Key} & \textbf{Description}\\\midrule\endhead}
+\newcommand{\dictend}{\bottomrule\end{longtable}}
+
+\dicthead{Account table}
+user\_id & VARCHAR(36) & PK & Unique account identifier.\\
+username & VARCHAR(80) & -- & Account display name.\\
+email & VARCHAR(150) & UNIQUE & Login email address.\\
+password\_hash & VARCHAR(255) & -- & Hashed password; plain-text passwords are not stored.\\
+created\_at & DATETIME & -- & Account creation date and time.\\
+\dictend
+
+\dicthead{Registered user table}
+user\_id & VARCHAR(36) & PK, FK & References Account.user\_id.\\
+\dictend
+
+\dicthead{Train manager table}
+user\_id & VARCHAR(36) & PK, FK & References Account.user\_id.\\
+\dictend
+
+\dicthead{Station table}
+station\_id & VARCHAR(36) & PK & Unique station identifier, mapped to the railway source data.\\
+station\_name & VARCHAR(150) & -- & Official station name.\\
+latitude & DECIMAL(10,7) & -- & Station latitude.\\
+longitude & DECIMAL(10,7) & -- & Station longitude.\\
+\dictend
+
+\dicthead{Line table}
+line\_id & VARCHAR(36) & PK & Unique rail line identifier.\\
+line\_name & VARCHAR(100) & -- & Rail line display name.\\
+line\_type & VARCHAR(50) & -- & Rail service type.\\
+\dictend
+
+\dicthead{Station line junction table}
+station\_id & VARCHAR(36) & PK, FK & References Station.station\_id.\\
+line\_id & VARCHAR(36) & PK, FK & References Line.line\_id.\\
+\dictend
+
+\dicthead{Route table}
+route\_id & VARCHAR(36) & PK & Unique calculated route identifier.\\
+origin\_station\_id & VARCHAR(36) & FK & References the route's origin Station.\\
+destination\_station\_id & VARCHAR(36) & FK & References the route's destination Station.\\
+total\_duration & INT & -- & Estimated total journey duration in minutes.\\
+total\_distance & DECIMAL(8,2) & -- & Estimated total journey distance.\\
+interchange\_count & INT & -- & Number of line changes.\\
+is\_recommended & BOOLEAN & -- & Indicates the recommended route option.\\
+\dictend
+
+\dicthead{Interchange line table}
+segment\_id & VARCHAR(36) & PK & Unique line segment identifier.\\
+route\_id & VARCHAR(36) & FK & References Route.route\_id.\\
+line\_id & VARCHAR(36) & FK & References Line.line\_id.\\
+boarding\_station\_id & VARCHAR(36) & FK & References the station where the passenger boards.\\
+alighting\_station\_id & VARCHAR(36) & FK & References the station where the passenger gets off.\\
+sequence\_number & INT & -- & Order of this segment in the complete route.\\
+estimated\_duration & INT & -- & Estimated duration in minutes.\\
+\dictend
+
+\dicthead{Journey session table}
+session\_id & VARCHAR(36) & PK & Unique active or completed journey session.\\
+user\_id & VARCHAR(36) & FK & References RegisteredUser.user\_id.\\
+route\_id & VARCHAR(36) & FK & References Route.route\_id.\\
+started\_at & DATETIME & -- & Journey start timestamp.\\
+ended\_at & DATETIME & NULL & Journey end timestamp; NULL while active.\\
+status & VARCHAR(30) & -- & Current session status.\\
+\dictend
+
+\dicthead{Journey folder table}
+folder\_id & VARCHAR(36) & PK & Unique folder identifier.\\
+user\_id & VARCHAR(36) & FK & References RegisteredUser.user\_id.\\
+folder\_name & VARCHAR(100) & -- & User-defined folder name.\\
+created\_at & DATETIME & -- & Folder creation timestamp.\\
+\dictend
+
+\dicthead{Saved journey table}
+journey\_id & VARCHAR(36) & PK & Unique saved journey identifier.\\
+user\_id & VARCHAR(36) & FK & References RegisteredUser.user\_id.\\
+folder\_id & VARCHAR(36) & FK, NULL & Optional folder reference; NULL means the journey is unfiled.\\
+journey\_name & VARCHAR(120) & -- & User-defined name for the complete journey.\\
+route\_summary & TEXT & -- & Readable summary of the complete journey.\\
+route\_data & JSON & -- & Complete saved route details, including ordered stations, lines and changes.\\
+saved\_at & DATETIME & -- & Date and time the journey was saved.\\
+\dictend
+
+\dicthead{Station notice table}
+notice\_id & VARCHAR(36) & PK & Unique notice identifier.\\
+station\_id & VARCHAR(36) & FK & References Station.station\_id.\\
+manager\_id & VARCHAR(36) & FK & References TrainManager.user\_id.\\
+title & VARCHAR(150) & -- & Notice heading.\\
+message & TEXT & -- & Notice content.\\
+availability\_status & VARCHAR(40) & -- & Status of the station or service.\\
+start\_at & DATETIME & -- & Notice start time.\\
+end\_at & DATETIME & -- & Notice end time.\\
+\dictend
+
+\dicthead{Forum note table}
+note\_id & VARCHAR(36) & PK & Unique forum note identifier.\\
+station\_id & VARCHAR(36) & FK & References Station.station\_id.\\
+author\_id & VARCHAR(36) & FK & References RegisteredUser.user\_id.\\
+moderator\_id & VARCHAR(36) & FK, NULL & Optional Train Manager who moderated the note.\\
+content & VARCHAR(500) & -- & User note; maximum 500 characters.\\
+created\_at & DATETIME & -- & Note creation timestamp.\\
+updated\_at & DATETIME & -- & Last update timestamp.\\
+is\_removed & BOOLEAN & -- & Indicates whether the note has been removed.\\
+\dictend
+
+\dicthead{Flagged conversation table}
+conversation\_id & VARCHAR(36) & PK & Unique identifier for a flagged conversation.\\
+user\_id & VARCHAR(36) & FK & References RegisteredUser.user\_id.\\
+reviewer\_id & VARCHAR(36) & FK, NULL & Optional Train Manager reviewer.\\
+question & TEXT & -- & User's flagged question.\\
+answer & TEXT & -- & Assistant response associated with the flag.\\
+asked\_at & DATETIME & -- & Time the question was asked.\\
+flag\_status & VARCHAR(30) & -- & Moderation status.\\
+flag\_reason & VARCHAR(100) & -- & Reason for flagging.\\
+flagged\_at & DATETIME & -- & Time the conversation was flagged.\\
+reviewed\_at & DATETIME & NULL & Review timestamp; NULL until reviewed.\\
+\dictend
+\normalsize
+
+The proposed schema stores a complete saved journey as one SavedJourney record. It does not create a JourneyLeg table. Route instructions and last-stretch suggestions are generated by application logic and are not stored as separate database tables. The StationLine junction table resolves the many-to-many relationship between stations and rail lines. GTFS trip and stop-time data may be imported into additional timetable tables if the implementation requires timetable-based train-position calculations.
