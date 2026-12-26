@@ -1,0 +1,33 @@
+\contentsline {chapter}{List of Figures}{ii}{chapter*.2}%
+\contentsline {chapter}{List of Tables}{iii}{chapter*.3}%
+\contentsline {chapter}{\numberline {1}Introduction}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Purpose}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Scope}{1}{section.1.2}%
+\contentsline {section}{\numberline {1.3}System Context and External Interfaces}{2}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Definitions, Acronyms, and Abbreviations}{2}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Document Overview}{3}{section.1.5}%
+\contentsline {chapter}{\numberline {2}System Architecture}{4}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Architectural Overview}{4}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Architectural Components and Responsibilities}{4}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Component Communication and External Integration}{5}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Quality Attribute Design}{6}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Design Rationale}{6}{section.2.5}%
+\contentsline {section}{\numberline {2.6}Non-functional Requirements and Design Dependencies}{8}{section.2.6}%
+\contentsline {chapter}{\numberline {3}Database Design}{10}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Data Storage Overview}{10}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Database Normalization}{11}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Unnormalized Form (UNF)}{11}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}First Normal Form (1NF)}{13}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3}Second Normal Form (2NF)}{20}{subsection.3.2.3}%
+\contentsline {subsection}{\numberline {3.2.4}Third Normal Form (3NF)}{22}{subsection.3.2.4}%
+\contentsline {section}{\numberline {3.3}Entity Relationship Diagram / Data Model}{26}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Data Dictionary}{28}{section.3.4}%
+\contentsline {chapter}{\numberline {4}UI/UX Design}{33}{chapter.4}%
+\contentsline {section}{\numberline {4.1}User Interface Overview}{33}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Screen Designs by User Role}{33}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Screen Objects, Actions, and Validation}{35}{section.4.3}%
+\contentsline {section}{\numberline {4.4}User Interaction and Navigation}{35}{section.4.4}%
+\contentsline {chapter}{\numberline {5}Conclusion}{36}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Design Summary}{36}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Implementation Readiness and Outstanding Design Considerations}{36}{section.5.2}%
+\contentsline {chapter}{Appendix \numberline {A}Design Traceability Matrix}{38}{appendix.1.A}%

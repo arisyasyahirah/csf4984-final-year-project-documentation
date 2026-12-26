@@ -1,0 +1,65 @@
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {1.1}{\ignorespaces Design scope of the Smart Rail Journey Assistant}}{1}{table.caption.4}%
+\contentsline {table}{\numberline {1.2}{\ignorespaces Definitions and abbreviations}}{2}{table.caption.6}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {2.1}{\ignorespaces Main software components and responsibilities}}{5}{table.2.1}%
+\contentsline {table}{\numberline {2.2}{\ignorespaces Component interfaces and dependencies}}{6}{table.caption.8}%
+\contentsline {table}{\numberline {2.3}{\ignorespaces Quality attributes and proposed design responses}}{7}{table.caption.9}%
+\contentsline {table}{\numberline {2.4}{\ignorespaces Architecture decisions and trade-offs}}{7}{table.caption.10}%
+\contentsline {table}{\numberline {2.5}{\ignorespaces Non-functional requirements and design dependencies}}{8}{table.2.5}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {3.1}{\ignorespaces Route Records in UNF}}{11}{table.caption.11}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Station and Line Records in UNF}}{11}{table.caption.12}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces Saved Journey Records in UNF}}{12}{table.caption.13}%
+\contentsline {table}{\numberline {3.4}{\ignorespaces Journey Session Records in UNF}}{12}{table.caption.14}%
+\contentsline {table}{\numberline {3.5}{\ignorespaces Station Notice Records in UNF}}{12}{table.caption.15}%
+\contentsline {table}{\numberline {3.6}{\ignorespaces Forum Note Records in UNF}}{12}{table.caption.16}%
+\contentsline {table}{\numberline {3.7}{\ignorespaces Flagged Conversation Records in UNF}}{13}{table.caption.17}%
+\contentsline {table}{\numberline {3.8}{\ignorespaces Route Table in 1NF}}{13}{table.caption.18}%
+\contentsline {table}{\numberline {3.9}{\ignorespaces Station Line Table in 1NF}}{14}{table.caption.20}%
+\contentsline {table}{\numberline {3.10}{\ignorespaces Saved Journey Table in 1NF}}{15}{table.caption.22}%
+\contentsline {table}{\numberline {3.11}{\ignorespaces Journey Session Table in 1NF}}{16}{table.caption.24}%
+\contentsline {table}{\numberline {3.12}{\ignorespaces Station Notice Table in 1NF}}{16}{table.caption.26}%
+\contentsline {table}{\numberline {3.13}{\ignorespaces Forum Note Table in 1NF}}{17}{table.caption.28}%
+\contentsline {table}{\numberline {3.14}{\ignorespaces Flagged Conversation Table in 1NF}}{18}{table.caption.30}%
+\contentsline {table}{\numberline {3.15}{\ignorespaces Route Table in 2NF}}{20}{table.caption.32}%
+\contentsline {table}{\numberline {3.16}{\ignorespaces Route Segment Table in 2NF}}{20}{table.caption.34}%
+\contentsline {table}{\numberline {3.17}{\ignorespaces Station Table in 2NF}}{21}{table.caption.36}%
+\contentsline {table}{\numberline {3.18}{\ignorespaces Line Table in 2NF}}{21}{table.caption.38}%
+\contentsline {table}{\numberline {3.19}{\ignorespaces Station Line Table in 2NF}}{21}{table.caption.40}%
+\contentsline {table}{\numberline {3.20}{\ignorespaces Account Table in 3NF}}{22}{table.caption.42}%
+\contentsline {table}{\numberline {3.21}{\ignorespaces Registered User Table in 3NF}}{22}{table.caption.44}%
+\contentsline {table}{\numberline {3.22}{\ignorespaces Train Manager Table in 3NF}}{23}{table.caption.46}%
+\contentsline {table}{\numberline {3.23}{\ignorespaces Station Table in 3NF}}{23}{table.caption.48}%
+\contentsline {table}{\numberline {3.24}{\ignorespaces Line Table in 3NF}}{23}{table.caption.50}%
+\contentsline {table}{\numberline {3.25}{\ignorespaces Station Line Table in 3NF}}{23}{table.caption.52}%
+\contentsline {table}{\numberline {3.26}{\ignorespaces Route Table in 3NF}}{24}{table.caption.54}%
+\contentsline {table}{\numberline {3.27}{\ignorespaces Interchange Line Table in 3NF}}{24}{table.caption.56}%
+\contentsline {table}{\numberline {3.28}{\ignorespaces Journey Folder Table in 3NF}}{24}{table.caption.58}%
+\contentsline {table}{\numberline {3.29}{\ignorespaces Saved Journey Table in 3NF}}{25}{table.caption.60}%
+\contentsline {table}{\numberline {3.30}{\ignorespaces Journey Session Table in 3NF}}{25}{table.caption.62}%
+\contentsline {table}{\numberline {3.31}{\ignorespaces Station Notice Table in 3NF}}{25}{table.caption.64}%
+\contentsline {table}{\numberline {3.32}{\ignorespaces Forum Note Table in 3NF}}{26}{table.caption.66}%
+\contentsline {table}{\numberline {3.33}{\ignorespaces Flagged Conversation Table in 3NF}}{26}{table.caption.68}%
+\contentsline {table}{\numberline {3.34}{\ignorespaces Account table}}{28}{table.3.34}%
+\contentsline {table}{\numberline {3.35}{\ignorespaces Registered user table}}{28}{table.3.35}%
+\contentsline {table}{\numberline {3.36}{\ignorespaces Train manager table}}{28}{table.3.36}%
+\contentsline {table}{\numberline {3.37}{\ignorespaces Station table}}{28}{table.3.37}%
+\contentsline {table}{\numberline {3.38}{\ignorespaces Line table}}{29}{table.3.38}%
+\contentsline {table}{\numberline {3.39}{\ignorespaces Station line junction table}}{29}{table.3.39}%
+\contentsline {table}{\numberline {3.40}{\ignorespaces Route table}}{29}{table.3.40}%
+\contentsline {table}{\numberline {3.41}{\ignorespaces Interchange line table}}{29}{table.3.41}%
+\contentsline {table}{\numberline {3.42}{\ignorespaces Journey session table}}{30}{table.3.42}%
+\contentsline {table}{\numberline {3.43}{\ignorespaces Journey folder table}}{30}{table.3.43}%
+\contentsline {table}{\numberline {3.44}{\ignorespaces Saved journey table}}{30}{table.3.44}%
+\contentsline {table}{\numberline {3.45}{\ignorespaces Station notice table}}{31}{table.3.45}%
+\contentsline {table}{\numberline {3.46}{\ignorespaces Forum note table}}{31}{table.3.46}%
+\contentsline {table}{\numberline {3.47}{\ignorespaces Flagged conversation table}}{32}{table.3.47}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {4.1}{\ignorespaces User roles and interface access}}{33}{table.caption.71}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Planned interface screens}}{34}{table.caption.72}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Example screen specification: route search}}{34}{table.caption.73}%
+\contentsline {table}{\numberline {4.4}{\ignorespaces Example screen specification: scheduled journey tracker}}{35}{table.caption.74}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {A.1}{\ignorespaces SRS-to-SDD design traceability matrix}}{38}{table.1.A.1}%
