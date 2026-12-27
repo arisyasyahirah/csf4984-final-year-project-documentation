@@ -23,27 +23,28 @@
 \contentsline {paragraph}{Table 4: Journey session records in UNF.}{12}{paragraph*.14}%
 \contentsline {paragraph}{Table 5: Station notice records in UNF.}{12}{paragraph*.15}%
 \contentsline {paragraph}{Table 6: Forum note records in UNF.}{12}{paragraph*.16}%
-\contentsline {paragraph}{Table 7: Flagged conversation records in UNF.}{12}{paragraph*.17}%
+\contentsline {paragraph}{Table 7: Flagged conversation records in UNF.}{13}{paragraph*.17}%
+\contentsline {paragraph}{Table 8: Train Manager login records in UNF.}{13}{paragraph*.18}%
 \contentsline {subsection}{\numberline {3.2.2}First Normal Form (1NF)}{13}{subsection.3.2.2}%
-\contentsline {paragraph}{Table 8: Route table in 1NF.}{13}{paragraph*.18}%
-\contentsline {paragraph}{Table 9: StationLine table in 1NF.}{15}{paragraph*.19}%
-\contentsline {paragraph}{Saved journey snapshot.}{15}{paragraph*.20}%
+\contentsline {paragraph}{Table 9: Route table in 1NF.}{13}{paragraph*.19}%
+\contentsline {paragraph}{Table 10: StationLine table in 1NF.}{15}{paragraph*.20}%
+\contentsline {paragraph}{Saved journey snapshot.}{15}{paragraph*.21}%
 \contentsline {subsection}{\numberline {3.2.3}Second Normal Form (2NF)}{15}{subsection.3.2.3}%
-\contentsline {paragraph}{Route decomposition.}{15}{paragraph*.21}%
-\contentsline {paragraph}{StationLine decomposition.}{16}{paragraph*.22}%
+\contentsline {paragraph}{Route decomposition.}{15}{paragraph*.22}%
+\contentsline {paragraph}{StationLine decomposition.}{16}{paragraph*.23}%
 \contentsline {subsection}{\numberline {3.2.4}Third Normal Form (3NF)}{17}{subsection.3.2.4}%
 \contentsline {section}{\numberline {3.3}Entity Relationship Diagram (ERD)}{18}{section.3.3}%
-\contentsline {section}{\numberline {3.4}Data Dictionary}{18}{section.3.4}%
-\contentsline {chapter}{\numberline {4}UI/UX Design}{24}{chapter.4}%
-\contentsline {section}{\numberline {4.1}User Interface Overview}{24}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Screen Designs by User Role}{24}{section.4.2}%
-\contentsline {subsection}{\numberline {4.2.1}Guest and Account Access}{26}{subsection.4.2.1}%
-\contentsline {subsection}{\numberline {4.2.2}Registered User}{29}{subsection.4.2.2}%
-\contentsline {subsection}{\numberline {4.2.3}Train Manager}{39}{subsection.4.2.3}%
-\contentsline {subsection}{\numberline {4.2.4}Shared Components and States}{42}{subsection.4.2.4}%
-\contentsline {section}{\numberline {4.3}Screen Objects, Actions, and Validation}{44}{section.4.3}%
-\contentsline {section}{\numberline {4.4}User Interaction and Navigation}{44}{section.4.4}%
-\contentsline {chapter}{\numberline {5}Conclusion}{46}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Design Summary}{46}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Implementation Readiness and Outstanding Design Considerations}{46}{section.5.2}%
-\contentsline {chapter}{Appendix \numberline {A}Design Traceability Matrix}{48}{appendix.1.A}%
+\contentsline {section}{\numberline {3.4}Data Dictionary}{19}{section.3.4}%
+\contentsline {chapter}{\numberline {4}UI/UX Design}{25}{chapter.4}%
+\contentsline {section}{\numberline {4.1}User Interface Overview}{25}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Screen Designs by User Role}{25}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Guest and Account Access}{27}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Registered User}{30}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Train Manager}{40}{subsection.4.2.3}%
+\contentsline {subsection}{\numberline {4.2.4}Shared Components and States}{43}{subsection.4.2.4}%
+\contentsline {section}{\numberline {4.3}Screen Objects, Actions, and Validation}{45}{section.4.3}%
+\contentsline {section}{\numberline {4.4}User Interaction and Navigation}{45}{section.4.4}%
+\contentsline {chapter}{\numberline {5}Conclusion}{47}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Design Summary}{47}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Implementation Readiness and Outstanding Design Considerations}{47}{section.5.2}%
+\contentsline {chapter}{Appendix \numberline {A}Design Traceability Matrix}{49}{appendix.1.A}%

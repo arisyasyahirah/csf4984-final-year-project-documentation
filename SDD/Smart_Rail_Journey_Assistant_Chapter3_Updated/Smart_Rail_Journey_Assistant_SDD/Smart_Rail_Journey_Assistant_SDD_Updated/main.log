@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.16)  27 DEC 2026 11:25
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.16)  27 DEC 2026 11:31
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -683,7 +683,7 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 pdfTeX warning (ext4): destination with the same identifier (name{page.i}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.49 ...ign Traceability Matrix}{48}{appendix.1.A}
+l.50 ...ign Traceability Matrix}{49}{appendix.1.A}
                                                   % [1
 
 ])
@@ -1123,241 +1123,246 @@ Underfull \hbox (badness 10000) in paragraph at lines 31--31
 
 
 ]
-Underfull \hbox (badness 6047) in paragraph at lines 52--52
+Underfull \hbox (badness 6047) in paragraph at lines 54--54
 []|\T1/lmr/m/n/12 userId, user-name,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 52--52
+Underfull \hbox (badness 10000) in paragraph at lines 54--54
 \T1/lmr/m/n/12 email, pass-word-
  []
 
 
-Underfull \hbox (badness 3907) in paragraph at lines 52--52
+Underfull \hbox (badness 3907) in paragraph at lines 54--54
 \T1/lmr/m/n/12 Hash, user-Cre-ate-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 53--53
+Underfull \hbox (badness 10000) in paragraph at lines 55--55
 []|\T1/lmr/m/n/12 folderId, fold-er-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 53--53
+Underfull \hbox (badness 10000) in paragraph at lines 55--55
 \T1/lmr/m/n/12 Name, fold-er-Cre-
  []
 
 
-Underfull \hbox (badness 6300) in paragraph at lines 54--54
+Underfull \hbox (badness 6300) in paragraph at lines 56--56
 \T1/lmr/m/n/12 Name, route-Sum-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 54--54
+Underfull \hbox (badness 10000) in paragraph at lines 56--56
 \T1/lmr/m/n/12 mary, route-Data,
  []
 
 [11]
-Overfull \hbox (5.58792pt too wide) in paragraph at lines 74--74
+Overfull \hbox (5.58792pt too wide) in paragraph at lines 76--76
 []|[]|  
  []
 
 
-Overfull \hbox (22.26717pt too wide) in paragraph at lines 86--86
+Overfull \hbox (22.26717pt too wide) in paragraph at lines 88--88
 []|[]|  
  []
 
 
-Overfull \hbox (6.07022pt too wide) in paragraph at lines 87--88
+Overfull \hbox (6.07022pt too wide) in paragraph at lines 89--90
 []|\T1/lmr/m/n/10.95 FALSE|  
  []
 
 
-Overfull \hbox (11.70488pt too wide) in paragraph at lines 98--98
+Overfull \hbox (11.70488pt too wide) in paragraph at lines 100--100
 []|[]|  
  []
 
 [12] [13]
-Overfull \hbox (9.3662pt too wide) in paragraph at lines 116--116
+Overfull \hbox (9.3662pt too wide) in paragraph at lines 127--127
 []|[]|  
  []
 
 
-Overfull \hbox (26.56688pt too wide) in paragraph at lines 116--116
+Overfull \hbox (26.56688pt too wide) in paragraph at lines 127--127
 []|[]|  
  []
 
 [14
 
 ]
-Overfull \hbox (8.43286pt too wide) in paragraph at lines 163--163
+Overfull \hbox (8.43286pt too wide) in paragraph at lines 174--174
 []|[]|  
  []
 
 
-Overfull \hbox (6.24736pt too wide) in paragraph at lines 163--163
+Overfull \hbox (6.24736pt too wide) in paragraph at lines 174--174
 []|[]|  
  []
 
 
-Overfull \hbox (22.16985pt too wide) in paragraph at lines 163--163
+Overfull \hbox (22.16985pt too wide) in paragraph at lines 174--174
 []|[]|  
  []
 
 
-Overfull \hbox (39.37053pt too wide) in paragraph at lines 163--163
+Overfull \hbox (39.37053pt too wide) in paragraph at lines 174--174
 []|[]|  
  []
 
 [15
 
 ]
-Overfull \hbox (8.23639pt too wide) in paragraph at lines 175--175
+Overfull \hbox (8.23639pt too wide) in paragraph at lines 186--186
 []|[]|  
  []
 
 
-Overfull \hbox (2.99205pt too wide) in paragraph at lines 175--175
+Overfull \hbox (2.99205pt too wide) in paragraph at lines 186--186
 []|[]|  
  []
 
 
-Overfull \hbox (8.43843pt too wide) in paragraph at lines 175--175
+Overfull \hbox (8.43843pt too wide) in paragraph at lines 186--186
 []|[]|  
  []
 
 
-Overfull \hbox (7.01015pt too wide) in paragraph at lines 175--175
+Overfull \hbox (7.01015pt too wide) in paragraph at lines 186--186
 []|[]|  
  []
 
 [16]
-Overfull \hbox (2.57765pt too wide) in paragraph at lines 238--238
+Underfull \hbox (badness 10000) in paragraph at lines 245--246
+[]|\T1/lmr/m/n/12 folderId (PK), userId (FK), fold-er-Name, cre-ate-dAt;
+ []
+
+
+Overfull \hbox (2.57765pt too wide) in paragraph at lines 249--249
 []|\T1/lmr/m/n/12 FlaggedConversation| 
  []
 
 [17]
-<Smart_Rail_Organized_ERD.png, id=434, 2658.93375pt x 1686.3pt>
+<Smart_Rail_Organized_ERD.png, id=437, 2658.93375pt x 1686.3pt>
 File: Smart_Rail_Organized_ERD.png Graphic file (type png)
 <use Smart_Rail_Organized_ERD.png>
-Package pdftex.def Info: Smart_Rail_Organized_ERD.png  used on input line 254.
+Package pdftex.def Info: Smart_Rail_Organized_ERD.png  used on input line 267.
 (pdftex.def)             Requested size: 455.21796pt x 288.69994pt.
-
-Overfull \hbox (2.90897pt too wide) in paragraph at lines 271--271
+ [18]
+Overfull \hbox (2.90897pt too wide) in paragraph at lines 284--284
 []|\T1/lmr/m/n/10.95 VARCHAR(150)| 
  []
 
 
-Overfull \hbox (2.90897pt too wide) in paragraph at lines 272--272
-[]|\T1/lmr/m/n/10.95 VARCHAR(255)| 
- []
-
-[18]
-Overfull \hbox (2.90897pt too wide) in paragraph at lines 279--279
-[]|\T1/lmr/m/n/10.95 VARCHAR(150)| 
- []
-
-
-Overfull \hbox (2.90897pt too wide) in paragraph at lines 280--280
+Overfull \hbox (2.90897pt too wide) in paragraph at lines 285--285
 []|\T1/lmr/m/n/10.95 VARCHAR(255)| 
  []
 
 
-Overfull \hbox (2.90897pt too wide) in paragraph at lines 286--286
+Overfull \hbox (2.90897pt too wide) in paragraph at lines 292--292
 []|\T1/lmr/m/n/10.95 VARCHAR(150)| 
  []
 
 
-Overfull \hbox (3.36577pt too wide) in paragraph at lines 287--287
-[]|\T1/lmr/m/n/10.95 DECIMAL(10,7)| 
- []
-
-
-Overfull \hbox (3.36577pt too wide) in paragraph at lines 288--288
-[]|\T1/lmr/m/n/10.95 DECIMAL(10,7)| 
+Overfull \hbox (2.90897pt too wide) in paragraph at lines 293--293
+[]|\T1/lmr/m/n/10.95 VARCHAR(255)| 
  []
 
 [19 <./Smart_Rail_Organized_ERD.png>]
-Overfull \hbox (2.90897pt too wide) in paragraph at lines 293--293
-[]|\T1/lmr/m/n/10.95 VARCHAR(100)| 
+Overfull \hbox (2.90897pt too wide) in paragraph at lines 299--299
+[]|\T1/lmr/m/n/10.95 VARCHAR(150)| 
  []
 
 
-Underfull \hbox (badness 1178) in paragraph at lines 317--318
+Overfull \hbox (3.36577pt too wide) in paragraph at lines 300--300
+[]|\T1/lmr/m/n/10.95 DECIMAL(10,7)| 
+ []
+
+
+Overfull \hbox (3.36577pt too wide) in paragraph at lines 301--301
+[]|\T1/lmr/m/n/10.95 DECIMAL(10,7)| 
+ []
+
+
+Overfull \hbox (2.90897pt too wide) in paragraph at lines 306--306
+[]|\T1/lmr/m/n/10.95 VARCHAR(100)| 
+ []
+
+[20]
+Underfull \hbox (badness 1178) in paragraph at lines 330--331
 []|\T1/lmr/m/n/10.95 References the sta-tion where the
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 318--318
+Underfull \hbox (badness 10000) in paragraph at lines 331--331
 []|\T1/lmr/m/n/10.95 UNIQUE
  []
 
-[20]
-Overfull \hbox (2.90897pt too wide) in paragraph at lines 334--334
+[21]
+Overfull \hbox (2.90897pt too wide) in paragraph at lines 347--347
 []|\T1/lmr/m/n/10.95 VARCHAR(100)| 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 341--342
-[]|\T1/lmr/m/n/10.95 Optional ref-er-ence to Jour-ney-
+Underfull \hbox (badness 10000) in paragraph at lines 354--355
+\T1/lmr/m/n/10.95 ref-er-ences Jour-ney-Folder.(userId,
  []
 
 
-Overfull \hbox (2.90897pt too wide) in paragraph at lines 342--342
+Overfull \hbox (2.90897pt too wide) in paragraph at lines 355--355
 []|\T1/lmr/m/n/10.95 VARCHAR(120)| 
  []
 
 
-Overfull \hbox (2.90897pt too wide) in paragraph at lines 343--343
+Overfull \hbox (2.90897pt too wide) in paragraph at lines 356--356
 []|\T1/lmr/m/n/10.95 VARCHAR(500)| 
  []
 
 
-Underfull \hbox (badness 5161) in paragraph at lines 344--345
+Underfull \hbox (badness 5161) in paragraph at lines 357--358
 []|\T1/lmr/m/n/10.95 Complete saved route snap-shot,
  []
 
 
-Underfull \hbox (badness 1888) in paragraph at lines 345--346
+Underfull \hbox (badness 1888) in paragraph at lines 358--359
 []|\T1/lmr/m/n/10.95 Date and time the jour-ney was
  []
 
-[21]
-Underfull \hbox (badness 2521) in paragraph at lines 351--352
+
+Underfull \hbox (badness 2521) in paragraph at lines 364--365
 []|\T1/lmr/m/n/10.95 Train Man-ager who cre-ated the
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 351--352
+Underfull \hbox (badness 10000) in paragraph at lines 364--365
 \T1/lmr/m/n/10.95 no-tice; ref-er-ences Train-Man-
  []
 
 
-Overfull \hbox (2.90897pt too wide) in paragraph at lines 352--352
+Overfull \hbox (2.90897pt too wide) in paragraph at lines 365--365
 []|\T1/lmr/m/n/10.95 VARCHAR(150)| 
  []
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 363--364
+[22]
+Underfull \hbox (badness 10000) in paragraph at lines 376--377
 []|\T1/lmr/m/n/10.95 Train Man-ager who mod-er-ated
  []
 
 
-Underfull \hbox (badness 6220) in paragraph at lines 363--364
+Underfull \hbox (badness 6220) in paragraph at lines 376--377
 \T1/lmr/m/n/10.95 the note; ref-er-ences Train-Man-
  []
 
-[22]
-Underfull \hbox (badness 1102) in paragraph at lines 376--377
+
+Underfull \hbox (badness 1102) in paragraph at lines 389--390
 []|\T1/lmr/m/n/10.95 Date and time the ques-tion was
  []
 
 
-Overfull \hbox (2.90897pt too wide) in paragraph at lines 378--378
+Overfull \hbox (2.90897pt too wide) in paragraph at lines 391--391
 []|\T1/lmr/m/n/10.95 VARCHAR(255)| 
  []
 
-) [23]
+[23]) [24]
 \openout2 = `chapters/ch4.aux'.
 
  (./chapters/ch4.tex
@@ -1387,159 +1392,159 @@ Underfull \hbox (badness 10000) in paragraph at lines 27--27
 []|\T1/lmr/m/n/10.95 Guest, Reg-is-tered
  []
 
-[24
+[25
 
 
 
 
-] [25]
-<figures/ui/ui-01.pdf, id=470, 1084.05pt x 770.88pt>
+] [26]
+<figures/ui/ui-01.pdf, id=477, 1084.05pt x 770.88pt>
 File: figures/ui/ui-01.pdf Graphic file (type pdf)
 <use figures/ui/ui-01.pdf>
 Package pdftex.def Info: figures/ui/ui-01.pdf  used on input line 33.
 (pdftex.def)             Requested size: 499.3307pt x 355.07962pt.
- [26
+ [27
 
  <./figures/ui/ui-01.pdf>]
-<figures/ui/ui-02.pdf, id=504, 1084.05pt x 770.88pt>
+<figures/ui/ui-02.pdf, id=510, 1084.05pt x 770.88pt>
 File: figures/ui/ui-02.pdf Graphic file (type pdf)
 <use figures/ui/ui-02.pdf>
 Package pdftex.def Info: figures/ui/ui-02.pdf  used on input line 38.
 (pdftex.def)             Requested size: 499.3307pt x 355.07962pt.
- [27
+ [28
 
  <./figures/ui/ui-02.pdf>]
-<figures/ui/ui-03.pdf, id=529, 1084.05pt x 770.88pt>
+<figures/ui/ui-03.pdf, id=535, 1084.05pt x 770.88pt>
 File: figures/ui/ui-03.pdf Graphic file (type pdf)
 <use figures/ui/ui-03.pdf>
 Package pdftex.def Info: figures/ui/ui-03.pdf  used on input line 43.
 (pdftex.def)             Requested size: 499.3307pt x 355.07962pt.
- [28
+ [29
 
  <./figures/ui/ui-03.pdf>]
-<figures/ui/ui-04.pdf, id=555, 1084.05pt x 770.88pt>
+<figures/ui/ui-04.pdf, id=561, 1084.05pt x 770.88pt>
 File: figures/ui/ui-04.pdf Graphic file (type pdf)
 <use figures/ui/ui-04.pdf>
 Package pdftex.def Info: figures/ui/ui-04.pdf  used on input line 49.
 (pdftex.def)             Requested size: 499.3307pt x 355.07962pt.
- [29
+ [30
 
  <./figures/ui/ui-04.pdf>]
-<figures/ui/ui-05.pdf, id=594, 1084.05pt x 770.88pt>
+<figures/ui/ui-05.pdf, id=600, 1084.05pt x 770.88pt>
 File: figures/ui/ui-05.pdf Graphic file (type pdf)
 <use figures/ui/ui-05.pdf>
 Package pdftex.def Info: figures/ui/ui-05.pdf  used on input line 54.
 (pdftex.def)             Requested size: 499.3307pt x 355.07962pt.
- [30
+ [31
 
  <./figures/ui/ui-05.pdf>]
-<figures/ui/ui-06.pdf, id=636, 1084.05pt x 770.88pt>
+<figures/ui/ui-06.pdf, id=642, 1084.05pt x 770.88pt>
 File: figures/ui/ui-06.pdf Graphic file (type pdf)
 <use figures/ui/ui-06.pdf>
 Package pdftex.def Info: figures/ui/ui-06.pdf  used on input line 59.
 (pdftex.def)             Requested size: 499.3307pt x 355.07962pt.
- [31
+ [32
 
  <./figures/ui/ui-06.pdf>]
-<figures/ui/ui-07.pdf, id=683, 1084.05pt x 770.88pt>
+<figures/ui/ui-07.pdf, id=690, 1084.05pt x 770.88pt>
 File: figures/ui/ui-07.pdf Graphic file (type pdf)
 <use figures/ui/ui-07.pdf>
 Package pdftex.def Info: figures/ui/ui-07.pdf  used on input line 64.
 (pdftex.def)             Requested size: 499.3307pt x 355.07962pt.
- [32
+ [33
 
  <./figures/ui/ui-07.pdf>]
-<figures/ui/ui-08.pdf, id=723, 1084.05pt x 770.88pt>
+<figures/ui/ui-08.pdf, id=729, 1084.05pt x 770.88pt>
 File: figures/ui/ui-08.pdf Graphic file (type pdf)
 <use figures/ui/ui-08.pdf>
 Package pdftex.def Info: figures/ui/ui-08.pdf  used on input line 69.
 (pdftex.def)             Requested size: 499.3307pt x 355.07962pt.
- [33
+ [34
 
  <./figures/ui/ui-08.pdf>]
-<figures/ui/ui-09.pdf, id=769, 1084.05pt x 770.88pt>
+<figures/ui/ui-09.pdf, id=775, 1084.05pt x 770.88pt>
 File: figures/ui/ui-09.pdf Graphic file (type pdf)
 <use figures/ui/ui-09.pdf>
 Package pdftex.def Info: figures/ui/ui-09.pdf  used on input line 74.
 (pdftex.def)             Requested size: 499.3307pt x 355.07962pt.
- [34
+ [35
 
  <./figures/ui/ui-09.pdf>]
-<figures/ui/ui-10.pdf, id=794, 1084.05pt x 770.88pt>
+<figures/ui/ui-10.pdf, id=800, 1084.05pt x 770.88pt>
 File: figures/ui/ui-10.pdf Graphic file (type pdf)
 <use figures/ui/ui-10.pdf>
 Package pdftex.def Info: figures/ui/ui-10.pdf  used on input line 79.
 (pdftex.def)             Requested size: 499.3307pt x 355.07962pt.
- [35
+ [36
 
  <./figures/ui/ui-10.pdf>]
-<figures/ui/ui-11.pdf, id=827, 1084.05pt x 770.88pt>
+<figures/ui/ui-11.pdf, id=833, 1084.05pt x 770.88pt>
 File: figures/ui/ui-11.pdf Graphic file (type pdf)
 <use figures/ui/ui-11.pdf>
 Package pdftex.def Info: figures/ui/ui-11.pdf  used on input line 84.
 (pdftex.def)             Requested size: 499.3307pt x 355.07962pt.
- [36
+ [37
 
  <./figures/ui/ui-11.pdf>]
-<figures/ui/ui-12.pdf, id=866, 1084.05pt x 770.88pt>
+<figures/ui/ui-12.pdf, id=872, 1084.05pt x 770.88pt>
 File: figures/ui/ui-12.pdf Graphic file (type pdf)
 <use figures/ui/ui-12.pdf>
 Package pdftex.def Info: figures/ui/ui-12.pdf  used on input line 89.
 (pdftex.def)             Requested size: 499.3307pt x 355.07962pt.
- [37
+ [38
 
  <./figures/ui/ui-12.pdf>]
-<figures/ui/ui-13.pdf, id=891, 1084.05pt x 770.88pt>
+<figures/ui/ui-13.pdf, id=898, 1084.05pt x 770.88pt>
 File: figures/ui/ui-13.pdf Graphic file (type pdf)
 <use figures/ui/ui-13.pdf>
 Package pdftex.def Info: figures/ui/ui-13.pdf  used on input line 94.
 (pdftex.def)             Requested size: 499.3307pt x 355.07962pt.
- [38
+ [39
 
  <./figures/ui/ui-13.pdf>]
-<figures/ui/ui-14.pdf, id=917, 1084.05pt x 770.88pt>
+<figures/ui/ui-14.pdf, id=923, 1084.05pt x 770.88pt>
 File: figures/ui/ui-14.pdf Graphic file (type pdf)
 <use figures/ui/ui-14.pdf>
 Package pdftex.def Info: figures/ui/ui-14.pdf  used on input line 100.
 (pdftex.def)             Requested size: 499.3307pt x 355.07962pt.
- [39
+ [40
 
  <./figures/ui/ui-14.pdf>]
-<figures/ui/ui-15.pdf, id=957, 1084.05pt x 770.88pt>
+<figures/ui/ui-15.pdf, id=963, 1084.05pt x 770.88pt>
 File: figures/ui/ui-15.pdf Graphic file (type pdf)
 <use figures/ui/ui-15.pdf>
 Package pdftex.def Info: figures/ui/ui-15.pdf  used on input line 105.
 (pdftex.def)             Requested size: 499.3307pt x 355.07962pt.
- [40
+ [41
 
  <./figures/ui/ui-15.pdf>]
-<figures/ui/ui-16.pdf, id=982, 1084.05pt x 770.88pt>
+<figures/ui/ui-16.pdf, id=988, 1084.05pt x 770.88pt>
 File: figures/ui/ui-16.pdf Graphic file (type pdf)
 <use figures/ui/ui-16.pdf>
 Package pdftex.def Info: figures/ui/ui-16.pdf  used on input line 110.
 (pdftex.def)             Requested size: 499.3307pt x 355.07962pt.
- [41
+ [42
 
  <./figures/ui/ui-16.pdf>]
-<figures/ui/ui-00.pdf, id=1003, 677.53125pt x 677.53125pt>
+<figures/ui/ui-00.pdf, id=1009, 677.53125pt x 677.53125pt>
 File: figures/ui/ui-00.pdf Graphic file (type pdf)
 <use figures/ui/ui-00.pdf>
 Package pdftex.def Info: figures/ui/ui-00.pdf  used on input line 116.
 (pdftex.def)             Requested size: 355.09927pt x 355.09927pt.
- [42
+ [43
 
  <./figures/ui/ui-00.pdf>]
-<figures/ui/ui-17.pdf, id=1026, 1084.05pt x 1204.5pt>
+<figures/ui/ui-17.pdf, id=1032, 1084.05pt x 1204.5pt>
 File: figures/ui/ui-17.pdf Graphic file (type pdf)
 <use figures/ui/ui-17.pdf>
 Package pdftex.def Info: figures/ui/ui-17.pdf  used on input line 121.
 (pdftex.def)             Requested size: 319.57695pt x 355.0855pt.
- [43
+ [44
 
- <./figures/ui/ui-17.pdf>])) [44
+ <./figures/ui/ui-17.pdf>])) [45
 
 
-] [45]
+] [46]
 \openout2 = `chapters/ch5.aux'.
 
  (./chapters/ch5.tex
@@ -1547,12 +1552,12 @@ Chapter 5.
 LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 12.
 (c:/texlive/2026/texmf-dist/tex/latex/lm/ts1lmr.fd
 File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-) [46
+) [47
 
 
 
 
-{c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc}]) [47]
+{c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc}]) [48]
 \openout2 = `chapters/appendix_a.aux'.
 
  (./chapters/appendix_a.tex
@@ -1635,7 +1640,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 21--21
 []|\T1/lmr/m/n/10 ForumNote; Sta-tion;
  []
 
-) [48
+) [49
 
 
 
@@ -1649,18 +1654,18 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 324BCA3538C119A5C80A595DFE6C6D07;6788.
  ) 
 Here is how much of TeX's memory you used:
- 24299 strings out of 466879
- 457210 string characters out of 5405523
- 882622 words of memory out of 5000000
- 53222 multiletter control sequences out of 15000+600000
+ 24303 strings out of 466879
+ 457249 string characters out of 5405523
+ 881704 words of memory out of 5000000
+ 53223 multiletter control sequences out of 15000+600000
  685117 words of font info for 70 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 97i,11n,103p,850b,609s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 97i,11n,103p,857b,609s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/texlive/2026/texmf-dist/fonts/type1/public/inter/Inter-Bold.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/inter/Inter-Medium.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/inter/Inter-Regular.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/inter/Inter-SemiBold.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx12.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr12.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmri12.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmsy10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt10.pfb>
-Output written on main.pdf (53 pages, 3496676 bytes).
+Output written on main.pdf (54 pages, 3498761 bytes).
 PDF statistics:
- 1148 PDF objects out of 1200 (max. 8388607)
- 933 compressed objects within 10 object streams
- 165 named destinations out of 1000 (max. 500000)
+ 1154 PDF objects out of 1200 (max. 8388607)
+ 938 compressed objects within 10 object streams
+ 168 named destinations out of 1000 (max. 500000)
  419 words of extra memory for PDF output out of 10000 (max. 10000000)
 
