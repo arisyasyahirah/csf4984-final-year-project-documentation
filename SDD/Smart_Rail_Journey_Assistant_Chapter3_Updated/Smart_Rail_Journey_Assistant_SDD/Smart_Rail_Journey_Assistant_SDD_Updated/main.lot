@@ -16,18 +16,18 @@
 \contentsline {table}{\numberline {3.14}{\ignorespaces Line table in 2NF}}{16}{table.3.14}%
 \contentsline {table}{\numberline {3.15}{\ignorespaces StationLine table in 2NF}}{17}{table.3.15}%
 \contentsline {table}{\numberline {3.16}{\ignorespaces Final 3NF relations}}{17}{table.3.16}%
-\contentsline {table}{\numberline {3.17}{\ignorespaces Account}}{20}{table.3.17}%
-\contentsline {table}{\numberline {3.18}{\ignorespaces RegisteredUser}}{20}{table.3.18}%
+\contentsline {table}{\numberline {3.17}{\ignorespaces Account}}{19}{table.3.17}%
+\contentsline {table}{\numberline {3.18}{\ignorespaces RegisteredUser}}{19}{table.3.18}%
 \contentsline {table}{\numberline {3.19}{\ignorespaces TrainManager}}{20}{table.3.19}%
 \contentsline {table}{\numberline {3.20}{\ignorespaces Station}}{20}{table.3.20}%
 \contentsline {table}{\numberline {3.21}{\ignorespaces Line}}{20}{table.3.21}%
-\contentsline {table}{\numberline {3.22}{\ignorespaces StationLine}}{21}{table.3.22}%
-\contentsline {table}{\numberline {3.23}{\ignorespaces Route}}{21}{table.3.23}%
+\contentsline {table}{\numberline {3.22}{\ignorespaces StationLine}}{20}{table.3.22}%
+\contentsline {table}{\numberline {3.23}{\ignorespaces Route}}{20}{table.3.23}%
 \contentsline {table}{\numberline {3.24}{\ignorespaces InterchangeLine}}{21}{table.3.24}%
-\contentsline {table}{\numberline {3.25}{\ignorespaces JourneySession}}{22}{table.3.25}%
+\contentsline {table}{\numberline {3.25}{\ignorespaces JourneySession}}{21}{table.3.25}%
 \contentsline {table}{\numberline {3.26}{\ignorespaces JourneyFolder}}{22}{table.3.26}%
 \contentsline {table}{\numberline {3.27}{\ignorespaces SavedJourney}}{22}{table.3.27}%
-\contentsline {table}{\numberline {3.28}{\ignorespaces StationNotice}}{23}{table.3.28}%
+\contentsline {table}{\numberline {3.28}{\ignorespaces StationNotice}}{22}{table.3.28}%
 \contentsline {table}{\numberline {3.29}{\ignorespaces ForumNote}}{23}{table.3.29}%
 \contentsline {table}{\numberline {3.30}{\ignorespaces FlaggedConversation}}{23}{table.3.30}%
 \addvspace {10\p@ }
