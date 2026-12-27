@@ -1,0 +1,50 @@
+digraph ERD {
+  graph [rankdir=LR, splines=ortho, nodesep=0.45, ranksep=0.8, pad=0.25, bgcolor="white",
+         fontname="Arial", label="SMART RAIL JOURNEY ASSISTANT — CROW'S FOOT ERD\nPK = Primary Key | FK = Foreign Key | UQ = Unique | NULL = Optional",
+         labelloc=t, fontsize=18];
+  node [shape=plain, fontname="Arial"];
+  edge [dir=both, arrowtail=tee, arrowhead=crow, color="#263746", penwidth=1.2,
+        fontname="Arial", fontsize=9];
+
+  Account [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#DCEAF3"><B>Account</B></TD></TR><TR><TD ALIGN="LEFT">PK userId<BR ALIGN="LEFT"/>username<BR ALIGN="LEFT"/>email (UQ)<BR ALIGN="LEFT"/>passwordHash<BR ALIGN="LEFT"/>createdAt</TD></TR></TABLE>>];
+  RegisteredUser [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#DCEAF3"><B>RegisteredUser</B></TD></TR><TR><TD ALIGN="LEFT">PK/FK userId</TD></TR></TABLE>>];
+  TrainManager [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#DCEAF3"><B>TrainManager</B></TD></TR><TR><TD ALIGN="LEFT">PK/FK userId</TD></TR></TABLE>>];
+
+  Station [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#DCEAF3"><B>Station</B></TD></TR><TR><TD ALIGN="LEFT">PK stationId<BR ALIGN="LEFT"/>stationName<BR ALIGN="LEFT"/>latitude<BR ALIGN="LEFT"/>longitude</TD></TR></TABLE>>];
+  Line [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#DCEAF3"><B>Line</B></TD></TR><TR><TD ALIGN="LEFT">PK lineId<BR ALIGN="LEFT"/>lineName<BR ALIGN="LEFT"/>lineType</TD></TR></TABLE>>];
+  StationLine [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E7F2E7"><B>StationLine</B></TD></TR><TR><TD ALIGN="LEFT">PK/FK stationId<BR ALIGN="LEFT"/>PK/FK lineId</TD></TR></TABLE>>];
+
+  Route [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#DCEAF3"><B>Route</B></TD></TR><TR><TD ALIGN="LEFT">PK routeId<BR ALIGN="LEFT"/>FK startStationId<BR ALIGN="LEFT"/>FK endStationId<BR ALIGN="LEFT"/>totalDuration<BR ALIGN="LEFT"/>totalDistance<BR ALIGN="LEFT"/>interchangeCount<BR ALIGN="LEFT"/>isRecommended</TD></TR></TABLE>>];
+  InterchangeLine [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#DCEAF3"><B>InterchangeLine</B></TD></TR><TR><TD ALIGN="LEFT">PK segmentId<BR ALIGN="LEFT"/>FK routeId<BR ALIGN="LEFT"/>FK lineId<BR ALIGN="LEFT"/>FK boardStationId<BR ALIGN="LEFT"/>FK leavingStationId<BR ALIGN="LEFT"/>sequenceNo (UQ with routeId)<BR ALIGN="LEFT"/>sectionDuration</TD></TR></TABLE>>];
+
+  JourneySession [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#DCEAF3"><B>JourneySession</B></TD></TR><TR><TD ALIGN="LEFT">PK sessionId<BR ALIGN="LEFT"/>FK userId<BR ALIGN="LEFT"/>FK routeId<BR ALIGN="LEFT"/>startedAt<BR ALIGN="LEFT"/>endedAt (NULL)<BR ALIGN="LEFT"/>status</TD></TR></TABLE>>];
+  JourneyFolder [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#DCEAF3"><B>JourneyFolder</B></TD></TR><TR><TD ALIGN="LEFT">PK folderId<BR ALIGN="LEFT"/>FK userId<BR ALIGN="LEFT"/>folderName<BR ALIGN="LEFT"/>createdAt</TD></TR></TABLE>>];
+  SavedJourney [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#DCEAF3"><B>SavedJourney</B></TD></TR><TR><TD ALIGN="LEFT">PK journeyId<BR ALIGN="LEFT"/>FK userId<BR ALIGN="LEFT"/>FK folderId (NULL)<BR ALIGN="LEFT"/>journeyName<BR ALIGN="LEFT"/>routeSummary<BR ALIGN="LEFT"/>routeData (JSON)<BR ALIGN="LEFT"/>savedAt</TD></TR></TABLE>>];
+
+  StationNotice [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#DCEAF3"><B>StationNotice</B></TD></TR><TR><TD ALIGN="LEFT">PK noticeId<BR ALIGN="LEFT"/>FK stationId<BR ALIGN="LEFT"/>FK managerId<BR ALIGN="LEFT"/>title<BR ALIGN="LEFT"/>message<BR ALIGN="LEFT"/>availabilityStatus<BR ALIGN="LEFT"/>startAt<BR ALIGN="LEFT"/>endAt</TD></TR></TABLE>>];
+  ForumNote [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#DCEAF3"><B>ForumNote</B></TD></TR><TR><TD ALIGN="LEFT">PK noteId<BR ALIGN="LEFT"/>FK stationId<BR ALIGN="LEFT"/>FK authorId<BR ALIGN="LEFT"/>FK managerId (NULL)<BR ALIGN="LEFT"/>content<BR ALIGN="LEFT"/>createdAt<BR ALIGN="LEFT"/>updatedAt<BR ALIGN="LEFT"/>isRemoved</TD></TR></TABLE>>];
+  FlaggedConversation [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#DCEAF3"><B>FlaggedConversation</B></TD></TR><TR><TD ALIGN="LEFT">PK conversationId<BR ALIGN="LEFT"/>FK userId<BR ALIGN="LEFT"/>FK managerId (NULL)<BR ALIGN="LEFT"/>question<BR ALIGN="LEFT"/>answer<BR ALIGN="LEFT"/>askedAt<BR ALIGN="LEFT"/>flagStatus<BR ALIGN="LEFT"/>flagReason<BR ALIGN="LEFT"/>flaggedAt<BR ALIGN="LEFT"/>reviewedAt</TD></TR></TABLE>>];
+
+  Account -> RegisteredUser [label="role subtype"];
+  Account -> TrainManager [label="role subtype"];
+  Station -> StationLine;
+  Line -> StationLine;
+  Route -> InterchangeLine;
+  Line -> InterchangeLine;
+  Station -> Route [label="start station"];
+  Station -> Route [label="end station"];
+  Station -> InterchangeLine [label="boarding station"];
+  Station -> InterchangeLine [label="leaving station"];
+  RegisteredUser -> JourneySession;
+  Route -> JourneySession;
+  RegisteredUser -> JourneyFolder;
+  RegisteredUser -> SavedJourney;
+  JourneyFolder -> SavedJourney [arrowtail=odot, label="optional folder"];
+  Station -> StationNotice;
+  TrainManager -> StationNotice [label="creates"];
+  Station -> ForumNote;
+  RegisteredUser -> ForumNote [label="author"];
+  TrainManager -> ForumNote [arrowtail=odot, label="moderates (optional)"];
+  RegisteredUser -> FlaggedConversation;
+  TrainManager -> FlaggedConversation [arrowtail=odot, label="reviews (optional)"];
+}

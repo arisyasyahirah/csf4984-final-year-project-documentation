@@ -1,0 +1,208 @@
+% !TEX root = ../main.tex
+\section{Database Normalization}\label{sec:normalization}
+The proposed database is normalized up to Third Normal Form (3NF). The examples in this section are illustrative and are used to explain the normalization process. Attribute names use camelCase consistently.
+
+\subsection{Unnormalized Form (UNF)}
+The initial records combine information from more than one entity. Some records also contain repeating groups. The following tables show the starting point before normalization.
+
+\paragraph{Table 1: Route records in UNF.}
+A route can contain several travel sections. The section attributes therefore repeat for a route.
+\begin{longtable}{@{}p{0.23\linewidth}p{0.70\linewidth}@{}}
+\toprule
+\textbf{Column} & \textbf{Illustrative value for route R001}\\\midrule
+routeId & R001\\
+startStationId, startStationName & ST01, KL Sentral\\
+endStationId, endStationName & ST03, Bukit Bintang\\
+totalDuration, totalDistance & 14 minutes, 5.2 km\\
+interchangeCount, isRecommended & 1, TRUE\\
+sequenceNo & 1, 2 (repeating group)\\
+lineId, lineName, lineType & L01 / Kelana Jaya / LRT; L02 / Kajang / MRT\\
+boardStationId, boardStationName & ST01 / KL Sentral; ST02 / Pasar Seni\\
+leavingStationId, leavingStationName & ST02 / Pasar Seni; ST03 / Bukit Bintang\\
+sectionDuration & 4, 5 minutes (repeating group)\\
+\bottomrule
+\end{longtable}
+
+\paragraph{Table 2: Station and line records in UNF.}
+The station and line descriptions are stored together. Pasar Seni appears more than once because it is connected to two lines.
+\begin{longtable}{@{}llllll@{}}
+\toprule
+stationId & stationName & latitude & longitude & lineId & lineName / lineType\\\midrule
+ST01 & KL Sentral & 3.1343 & 101.6863 & L01 & Kelana Jaya / LRT\\
+ST02 & Pasar Seni & 3.1424 & 101.6953 & L01 & Kelana Jaya / LRT\\
+ST02 & Pasar Seni & 3.1424 & 101.6953 & L02 & Kajang / MRT\\
+\bottomrule
+\end{longtable}
+
+\paragraph{Table 3: Saved journey records in UNF.}
+Account, folder and saved-journey information are combined in one record. More than one journey may belong to the same user and folder.
+\begin{longtable}{@{}p{0.22\linewidth}p{0.70\linewidth}@{}}
+\toprule
+\textbf{Column} & \textbf{Illustrative value}\\\midrule
+userId, username, email, passwordHash, accountCreatedAt & U001, Aina, aina@mail.com, [hashed value], 2026-10-01\\
+folderId, folderName, folderCreatedAt & F01, Work, 2026-10-02\\
+journeyId, journeyName, routeSummary, routeData, savedAt & J001, To office, KL Sentral--Bukit Bintang, [complete route snapshot], 2026-10-03\\
+\bottomrule
+\end{longtable}
+
+\paragraph{Table 4: Journey session records in UNF.}
+User information is repeated when the same user has multiple journey sessions.
+\begin{longtable}{@{}lllllll@{}}
+\toprule
+sessionId & userId & username & routeId & startedAt & endedAt & status\\\midrule
+S001 & U001 & Aina & R001 & 2026-10-03 08:00 & 2026-10-03 08:14 & Completed\\
+S002 & U001 & Aina & R002 & 2026-10-05 09:00 & NULL & Active\\
+\bottomrule
+\end{longtable}
+
+\paragraph{Table 5: Station notice records in UNF.}
+Station and Train Manager descriptions are stored with each notice.
+\begin{longtable}{@{}llllll@{}}
+\toprule
+noticeId & stationId / stationName & managerId / managerName & title & message & availabilityStatus\\\midrule
+N001 & ST02 / Pasar Seni & U009 / Hakim & Lift repair & Lift A closed & Limited\\
+\bottomrule
+\end{longtable}
+
+\paragraph{Table 6: Forum note records in UNF.}
+Station, author and Train Manager information are stored with each forum note. The manager fields are NULL until a Train Manager moderates the note.
+\begin{longtable}{@{}lllllll@{}}
+\toprule
+noteId & stationId / stationName & authorId / authorName & managerId / managerName & content & createdAt & isRemoved\\\midrule
+P001 & ST02 / Pasar Seni & U001 / Aina & NULL / NULL & Use Exit B & 2026-10-04 & FALSE\\
+\bottomrule
+\end{longtable}
+
+\paragraph{Table 7: Flagged conversation records in UNF.}
+User and Train Manager details are stored with the conversation record.
+\begin{longtable}{@{}p{0.15\linewidth}p{0.18\linewidth}p{0.18\linewidth}p{0.37\linewidth}@{}}
+\toprule
+conversationId & userId / username & managerId / managerName & question, answer, flagStatus, flagReason, flaggedAt, reviewedAt\\\midrule
+C001 & U001 / Aina & U009 / Hakim & Is the lift open? / Yes, it is open. / Reviewed / Wrong answer / 2026-10-04 07:05 / 2026-10-04 10:00\\
+\bottomrule
+\end{longtable}
+
+\subsection{First Normal Form (1NF)}
+A relation is in 1NF when each field contains one value, repeating groups are removed, and each row has a unique identifier. For Route, each travel section is represented by a separate row. The composite key is (routeId, sequenceNo). For StationLine, each station--line pairing is a separate row and the composite key is (stationId, lineId).
+
+\paragraph{Table 8: Route table in 1NF.}
+\begin{landscape}
+\tiny
+\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{}*{18}{>{\raggedright\arraybackslash}p{1.25cm}}@{}}
+\toprule
+routeId & sequenceNo & startStationId & startStationName & endStationId & endStationName & totalDuration & totalDistance & interchangeCount & isRecommended & lineId & lineName & lineType & boardStationId & boardStationName & leavingStationId & leavingStationName & sectionDuration\\\midrule
+R001 & 1 & ST01 & KL Sentral & ST03 & Bukit Bintang & 14 & 5.2 & 1 & TRUE & L01 & Kelana Jaya & LRT & ST01 & KL Sentral & ST02 & Pasar Seni & 4\\
+R001 & 2 & ST01 & KL Sentral & ST03 & Bukit Bintang & 14 & 5.2 & 1 & TRUE & L02 & Kajang & MRT & ST02 & Pasar Seni & ST03 & Bukit Bintang & 5\\
+R002 & 1 & ST01 & KL Sentral & ST04 & KLCC & 11 & 6.0 & 0 & TRUE & L01 & Kelana Jaya & LRT & ST01 & KL Sentral & ST04 & KLCC & 11\\
+\bottomrule
+\end{longtable}
+\end{landscape}
+The key (routeId, sequenceNo) uniquely identifies a section row. routeId alone is not unique in this table because one route can have multiple sections.
+
+\paragraph{Table 9: StationLine table in 1NF.}
+\begin{longtable}{@{}lllllll@{}}
+\toprule
+stationId & lineId & stationName & latitude & longitude & lineName & lineType\\\midrule
+ST01 & L01 & KL Sentral & 3.1343 & 101.6863 & Kelana Jaya & LRT\\
+ST02 & L01 & Pasar Seni & 3.1424 & 101.6953 & Kelana Jaya & LRT\\
+ST02 & L02 & Pasar Seni & 3.1424 & 101.6953 & Kajang & MRT\\
+\bottomrule
+\end{longtable}
+The composite key is (stationId, lineId). Each row represents one station--line association.
+
+\paragraph{Saved journey snapshot.}
+The routeData attribute is retained as one complete saved-route snapshot, as required by the project design. It is treated as an opaque serialized payload by the relational model and is not queried as individual relational columns. If individual details inside routeData must be searched or updated in SQL, the snapshot design must be revisited; storing structured JSON is a deliberate denormalized application-level choice rather than a conventional atomic scalar attribute.
+
+The remaining UNF records contain single-valued fields and do not have repeating groups in the examples. Their duplicated descriptive attributes are addressed through decomposition in the later normal forms.
+
+\subsection{Second Normal Form (2NF)}
+A relation is in 2NF when it is in 1NF and every non-key attribute depends on the whole candidate key, not only part of a composite key. The main partial dependencies occur in the Route and StationLine 1NF relations.
+
+\paragraph{Route decomposition.}
+In the 1NF Route relation, route-level attributes depend on routeId alone, which is only part of the composite key (routeId, sequenceNo). They are separated into Route. Section-level attributes remain in InterchangeLine and depend on the complete route-and-sequence key.
+
+\begin{longtable}{@{}lllllll@{}}
+\caption{Route table in 2NF}\label{tab:route2nf}\\
+\toprule
+routeId (PK) & startStationId & startStationName & endStationId & endStationName & totalDuration & totalDistance / interchanges / recommended\\\midrule
+R001 & ST01 & KL Sentral & ST03 & Bukit Bintang & 14 & 5.2 / 1 / TRUE\\
+R002 & ST01 & KL Sentral & ST04 & KLCC & 11 & 6.0 / 0 / TRUE\\
+\bottomrule
+\end{longtable}
+
+\begin{longtable}{@{}p{0.12\linewidth}p{0.09\linewidth}p{0.09\linewidth}p{0.14\linewidth}p{0.14\linewidth}p{0.14\linewidth}p{0.14\linewidth}p{0.10\linewidth}@{}}
+\caption{InterchangeLine table in 2NF}\label{tab:interchange2nf}\\
+\toprule
+routeId (PK, FK) & sequenceNo (PK) & lineId & lineName / lineType & boardStationId / name & leavingStationId / name & sectionDuration & --\\\midrule
+R001 & 1 & L01 & Kelana Jaya / LRT & ST01 / KL Sentral & ST02 / Pasar Seni & 4 & --\\
+R001 & 2 & L02 & Kajang / MRT & ST02 / Pasar Seni & ST03 / Bukit Bintang & 5 & --\\
+R002 & 1 & L01 & Kelana Jaya / LRT & ST01 / KL Sentral & ST04 / KLCC & 11 & --\\
+\bottomrule
+\end{longtable}
+The logical key for InterchangeLine at this stage is (routeId, sequenceNo). In the final schema, segmentId is used as a surrogate primary key and (routeId, sequenceNo) is retained as a UNIQUE constraint.
+
+\paragraph{StationLine decomposition.}
+In the 1NF StationLine relation, stationName, latitude and longitude depend on stationId only. Similarly, lineName and lineType depend on lineId only. These are partial dependencies on the composite key (stationId, lineId), so the relation is decomposed into Station, Line and StationLine.
+
+\begin{longtable}{@{}llll@{}}
+\caption{Station table in 2NF}\label{tab:station2nf}\\
+\toprule
+stationId (PK) & stationName & latitude & longitude\\\midrule
+ST01 & KL Sentral & 3.1343 & 101.6863\\
+ST02 & Pasar Seni & 3.1424 & 101.6953\\
+\bottomrule
+\end{longtable}
+
+\begin{longtable}{@{}lll@{}}
+\caption{Line table in 2NF}\label{tab:line2nf}\\
+\toprule
+lineId (PK) & lineName & lineType\\\midrule
+L01 & Kelana Jaya & LRT\\
+L02 & Kajang & MRT\\
+\bottomrule
+\end{longtable}
+
+\begin{longtable}{@{}ll@{}}
+\caption{StationLine table in 2NF}\label{tab:stationline2nf}\\
+\toprule
+stationId (PK, FK) & lineId (PK, FK)\\\midrule
+ST01 & L01\\
+ST02 & L01\\
+ST02 & L02\\
+\bottomrule
+\end{longtable}
+
+The other relations have single-attribute primary keys in the proposed design. Therefore, they do not have partial dependencies and are already in 2NF once their fields are atomic. Their transitive dependencies are considered in 3NF.
+
+\subsection{Third Normal Form (3NF)}
+A relation is in 3NF when it is in 2NF and has no transitive dependency of a non-key attribute on the primary key. Descriptive information about accounts, stations, lines and other entities is stored in its own relation. Other relations keep foreign keys instead of repeating names.
+
+The final relations are listed below. PK means primary key, FK means foreign key, and UNIQUE means a uniqueness constraint.
+
+\begin{longtable}{@{}p{0.23\linewidth}p{0.70\linewidth}@{}}
+\caption{Final 3NF relations}\label{tab:final3nf}\\
+\toprule
+\textbf{Relation} & \textbf{Attributes}\\\midrule
+Account & userId (PK), username, email (UNIQUE), passwordHash, createdAt\\
+RegisteredUser & userId (PK, FK to Account.userId)\\
+TrainManager & userId (PK, FK to Account.userId)\\
+Station & stationId (PK), stationName, latitude, longitude\\
+Line & lineId (PK), lineName, lineType\\
+StationLine & stationId (PK, FK), lineId (PK, FK)\\
+Route & routeId (PK), startStationId (FK), endStationId (FK), totalDuration, totalDistance, interchangeCount, isRecommended\\
+InterchangeLine & segmentId (PK), routeId (FK), lineId (FK), boardStationId (FK), leavingStationId (FK), sequenceNo, sectionDuration; UNIQUE(routeId, sequenceNo)\\
+JourneySession & sessionId (PK), userId (FK), routeId (FK), startedAt, endedAt, status\\
+JourneyFolder & folderId (PK), userId (FK), folderName, createdAt\\
+SavedJourney & journeyId (PK), userId (FK), folderId (nullable FK), journeyName, routeSummary, routeData (JSON snapshot), savedAt\\
+StationNotice & noticeId (PK), stationId (FK), managerId (FK), title, message, availabilityStatus, startAt, endAt\\
+ForumNote & noteId (PK), stationId (FK), authorId (FK), managerId (nullable FK), content, createdAt, updatedAt, isRemoved\\
+FlaggedConversation & conversationId (PK), userId (FK), managerId (nullable FK), question, answer, askedAt, flagStatus, flagReason, flaggedAt, reviewedAt\\
+\bottomrule
+\end{longtable}
+
+The Account relation stores common account details. RegisteredUser and TrainManager are subtype relations whose userId values also reference Account. Guest users are not stored as Account records. The managerId attribute consistently identifies the Train Manager who creates a notice, moderates a forum note, or reviews a flagged conversation. It is nullable in ForumNote and FlaggedConversation when no manager action has occurred.
+
+A SavedJourney belongs to one RegisteredUser and may optionally belong to one JourneyFolder. A journey can therefore remain saved without being placed in a folder. The routeData JSON field stores the complete route snapshot as one saved item; no separate JourneyLeg relation is introduced.
+
+The Route and InterchangeLine relations store the overall calculated route and its ordered line sections. Step-by-step directions and last-stretch suggestions are generated by the application and are not stored as separate relations in this design.

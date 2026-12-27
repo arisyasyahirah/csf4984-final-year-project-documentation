@@ -1,0 +1,111 @@
+% !TEX root = ../main.tex
+\chapter{System Architecture}\label{ch:architecture}
+
+\section{Architectural Overview}\label{sec:arch-overview}
+The proposed system uses a layered client--server architecture. The browser-based client presents the user interface, while the server-side application handles validation, access control, journey-planning logic and data operations. MVC-style separation is applied within the application: controllers receive requests, services execute application rules, and repositories manage database access. This is a modular monolithic design rather than a microservices architecture.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.96\textwidth]{smart_rail_architecture_diagram.png}
+\caption{Proposed layered client--server architecture.}\label{fig:architecture}
+\end{figure}
+
+\section{Architectural Components and Responsibilities}\label{sec:components}
+\begin{longtable}{@{}p{0.25\textwidth}p{0.43\textwidth}p{0.25\textwidth}@{}}
+\caption{Main software components and responsibilities}\label{tab:components}\\
+\toprule \textbf{Component} & \textbf{Responsibility} & \textbf{Dependencies}\\\midrule\endfirsthead
+\toprule \textbf{Component} & \textbf{Responsibility} & \textbf{Dependencies}\\\midrule\endhead
+Web UI / Client & Displays pages, forms, route results, map and journey controls. & Browser; application API\\
+Authentication Controller and Service & Handles registration, login, logout, profile updates and role checks. & Account repository; database\\
+Route Controller and Route Planning Service & Accepts origin/destination, obtains railway graph data, calculates a suitable route and prepares route details. & Station and Line repositories; route algorithm\\
+Timetable / Train Position Service & Reads scheduled trip and stop-time data and calculates the scheduled train markers for the selected route and current time. & GTFS Static data; map component\\
+Journey Session Service & Manages a registered user's active journey and progress-related information. & Account and route data; database\\
+Saved Journey Service & Saves and retrieves a complete journey, supports renaming/deleting, and optionally groups saved journeys in folders. & Saved journey and folder repositories\\
+AI Assistant Service & Sends the user's journey question and relevant context to an external AI service, then returns the response. & External AI API; route-planning service when relevant\\
+Notice and Forum Services & Manages station notices, forum notes and moderation actions. & Station, account and forum repositories\\
+Repositories / Data Access & Performs database reads and writes for the application entities. & MySQL database (proposed)\\
+External Map / Geocoding Service & Displays map tiles and may resolve a destination place for a last-stretch suggestion. & External map provider\\
+\bottomrule
+\end{longtable}
+
+\section{Component Communication and External Integration}\label{sec:communications}
+The browser sends requests to the server over HTTPS. Controllers validate incoming data and call the relevant service. Services apply business rules and use repositories to retrieve or update persistent records. The server returns structured responses for the browser to display.
+
+\begin{table}[htbp]\centering\small
+\caption{Component interfaces and dependencies}\label{tab:communication}
+\begin{tabularx}{\textwidth}{@{}p{0.29\textwidth}p{0.22\textwidth}Y@{}}\toprule
+\textbf{Source $\rightarrow$ Target} & \textbf{Mechanism} & \textbf{Purpose / Data}\\\midrule
+Browser $\rightarrow$ Application server & HTTPS request/response & Account details, route-search parameters, forum actions and user requests.\\
+Controller $\rightarrow$ Service & Internal method call & Validated request data and application operations.\\
+Service $\rightarrow$ Repository & Internal method call & Retrieve or persist account, journey, station, notice and forum records.\\
+Repository $\leftrightarrow$ Database & SQL connection & Query and update persistent application data.\\
+Timetable service $\rightarrow$ GTFS Static data & File import / scheduled data processing & Station, route, trip and stop-time information used to calculate scheduled train positions.\\
+AI Assistant Service $\leftrightarrow$ AI provider & HTTPS API (if integrated) & User question and limited journey context; generated assistant response.\\
+Client $\leftrightarrow$ Map provider & Provider-supported web map interface & Map display and destination-location information.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+The train markers are calculated from timetable information for the selected route and the current time. They must be labelled as \emph{scheduled}; the design does not claim that these markers represent GPS-confirmed train locations, actual delays or predicted arrival times. If timetable data is unavailable, the interface should display an appropriate unavailable-data message while retaining the user's own location marker when location permission is available. The scheduled marker refresh interval is configurable and must match the approved requirement.
+
+The last-stretch feature is a destination-location lookup and map suggestion after the passenger reaches the selected rail station. It is not a separate bus, taxi or e-hailing route-planning or booking module.
+
+\section{Quality Attribute Design}\label{sec:quality}
+\begin{table}[htbp]\centering\small
+\caption{Quality attributes and proposed design responses}\label{tab:quality}
+\begin{tabularx}{\textwidth}{@{}p{0.18\textwidth}p{0.25\textwidth}Y@{}}\toprule
+\textbf{Quality attribute} & \textbf{Design concern} & \textbf{Proposed response}\\\midrule
+Security & Protect accounts and administrative functions. & Store password hashes rather than plain-text passwords; enforce role permissions on the server; validate inputs.\\
+Reliability & Handle unavailable timetable or external API data. & Display clear fallback messages; keep manual route search available if the AI service is unavailable.\\
+Performance & Return route results and map updates in a reasonable time. & Index frequently searched station identifiers and avoid repeatedly loading unchanged railway reference data.\\
+Usability & Support users on mobile and desktop browsers. & Use responsive layouts, clear station selection and readable step-by-step directions.\\
+Maintainability & Keep features understandable and independently changeable. & Separate controllers, services and repositories within a modular application.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Design Rationale}\label{sec:arch-rationale}
+A layered client--server architecture with MVC-style organization is suitable for this project because the system is a web application with several related functions, shared railway data and role-based access. It provides separation between the interface, application rules and data access without requiring the operational complexity of independently deployed microservices. Microservices could be reconsidered if the system later grows into multiple independently scaled services, but they are not necessary for the current project scope.
+
+\begin{table}[htbp]\centering\small
+\caption{Architecture decisions and trade-offs}\label{tab:rationale}
+\begin{tabularx}{\textwidth}{@{}p{0.27\textwidth}Y Y@{}}\toprule
+\textbf{Decision} & \textbf{Reason} & \textbf{Trade-off / Alternative}\\\midrule
+Layered client--server & Fits a mobile-friendly web application and separates presentation, logic and storage. & Requires clear interfaces between layers; simpler to deploy than a distributed microservices system.\\
+MVC-style organization & Separates request handling, business operations and data access. & Adds some classes/modules but improves organization and testing.\\
+External AI integration & Provides conversational journey assistance without training a custom model. & Depends on provider availability, cost and response quality; manual route planning remains available.\\
+Timetable-derived train markers & Uses scheduled GTFS information to display calculated train positions. & Does not represent actual GPS tracking or real-time operational status.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Non-functional Requirements and Design Dependencies}\label{sec:nfr-dependencies}
+Table~\ref{tab:nfr-dependencies} maps the non-functional requirements from the SRS to the design components and external dependencies that support them. The requirement IDs and measurable acceptance criteria should remain aligned with the approved SRS.
+
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{0.10\textwidth}p{0.14\textwidth}p{0.32\textwidth}p{0.25\textwidth}p{0.08\textwidth}@{}}
+\caption{Non-functional requirements and design dependencies}\label{tab:nfr-dependencies}\\
+\toprule
+\textbf{ID} & \textbf{Quality} & \textbf{Requirement / target} & \textbf{Design dependency} & \textbf{Priority}\\
+\midrule\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Quality} & \textbf{Requirement / target} & \textbf{Design dependency} & \textbf{Priority}\\
+\midrule\endhead
+NFR-001 & Security / privacy & Use location only while the system is open; never store coordinates. & Browser geolocation; session handling; no location persistence. & High\\
+NFR-002 & Security / privacy & Warn that flagged AI conversations may be reviewed; store only flagged conversations. & AI Assistant Service; FlaggedConversation repository; notice/consent UI. & High\\
+NFR-003 & Reliability & If AI does not respond within 10 seconds, show an error and offer manual route planning. & External AI API; timeout handling; manual Route Planning Service. & High\\
+NFR-004 & Reliability & If map fails, retain text directions; if route data fails, show no route and an error. & Map provider; route data repository; fallback UI. & Medium\\
+NFR-005 & Reliability & If timetable data cannot calculate train positions, continue with the user's position only. & Timetable Service; location display; fallback message. & Low\\
+NFR-006 & Performance & At least 19 of 20 route searches complete within 3 seconds on Fast 4G. & Route Planning Service; indexed station/line data; database. & Medium\\
+NFR-007 & Performance & Station suggestions appear within 1 second for each tested input. & Station search service; station index; optional browser location. & Low\\
+NFR-008 & Performance & Scheduled train markers refresh every 30 seconds without page reload. & Timetable / Train Position Service; map update interface. & Low\\
+NFR-009 & Usability & All pages work at 360-pixel screen width without horizontal scrolling. & Responsive web UI; CSS layout and components. & Medium\\
+NFR-010 & Usability & Interface available in English and Malay. & Localization resources; translated UI labels and fixed replies. & Low\\
+NFR-011 & Usability & At least 4 of 5 unfamiliar users complete a one-interchange route without help. & Route directions UI; interchange guidance content; usability testing. & Low\\
+NFR-012 & Compatibility & Support current Google Chrome and Microsoft Edge. & Browser-compatible frontend libraries; cross-browser testing. & Medium\\
+NFR-013 & Security & Deployed website uses HTTPS only. & Hosting configuration; TLS certificate; secure geolocation context. & High\\
+NFR-014 & Security & Store passwords as hashes, never plain text. & Authentication Service; secure password-hashing library; Account table. & High\\
+NFR-015 & Security / access control & Deny manager pages/actions to non-managers; restrict notices and forum notes to registered users. & Server-side role authorization; RegisteredUser and TrainManager roles. & Medium\\
+NFR-016 & Compliance / attribution & Credit data.gov.my and name the CC BY 4.0 licence on pages using its data. & GTFS import/source metadata; attribution component in UI. & Low\\
+NFR-017 & Maintainability & Keep train-position sourcing in one component so a live feed can replace timetable simulation later. & Timetable / Train Position Service interface; map component abstraction. & Low\\
+\bottomrule
+\end{longtable}
+\normalsize

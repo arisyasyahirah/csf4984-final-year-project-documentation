@@ -1,0 +1,125 @@
+% !TEX root = ../main.tex
+\section{Screen Designs by User Role}\label{sec:ui-screens}
+The following mock-ups show the main screens of the system, grouped by user role. Each caption gives the screen identifier, title, role, related use case and purpose. Names, times, notices and notes on the screens are sample data.
+
+\begin{table}[H]\centering\small
+\caption{Interface screens}\label{tab:planned-screens}
+\begin{tabularx}{\textwidth}{@{}p{0.11\textwidth}p{0.36\textwidth}p{0.23\textwidth}Y@{}}\toprule
+\textbf{Screen ID} & \textbf{Screen} & \textbf{Role} & \textbf{Use case}\\\midrule
+UI-00 & Sidebar component and colour palette & All roles & --\\
+UI-01 & Landing page & Guest & UC-002\\
+UI-02 & Register & Guest & UC-001\\
+UI-03 & Log in & Registered User, Train Manager & UC-001\\
+UI-04 & Home: plan journey & Registered User & UC-002\\
+UI-05 & Home: expanded sidebar & Registered User & UC-002\\
+UI-06 & Route options & Guest, Registered User & UC-002\\
+UI-07 & Directions and interchange guidance & Guest, Registered User & UC-002, UC-005\\
+UI-08 & Journey map & Registered User & UC-002\\
+UI-09 & AI Journey Assistant & Registered User & UC-003\\
+UI-10 & Saved journeys & Registered User & UC-004\\
+UI-11 & Station notices & Registered User & UC-005\\
+UI-12 & Station forum & Registered User & UC-006\\
+UI-13 & Profile & Registered User & UC-001\\
+UI-14 & Manage station notices & Train Manager & UC-005\\
+UI-15 & Forum moderation & Train Manager & UC-006\\
+UI-16 & Flagged AI conversations & Train Manager & UC-003\\
+UI-17 & Dialogs and states & All roles & UC-001 to UC-006\\
+\bottomrule\end{tabularx}
+\end{table}
+
+\begin{landscape}
+\subsection{Guest and Account Access}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{figures/ui/ui-01.pdf}
+\caption[UI-01 Landing page]{UI-01 Landing page. Role: Guest. Use case: UC-002. Introduces the system and lets a visitor search for a route from the first page.}\label{fig:ui-01}
+\end{figure}
+\clearpage
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{figures/ui/ui-02.pdf}
+\caption[UI-02 Register]{UI-02 Register. Role: Guest. Use case: UC-001. Collects a name, email address and password to create an account.}\label{fig:ui-02}
+\end{figure}
+\clearpage
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{figures/ui/ui-03.pdf}
+\caption[UI-03 Log in]{UI-03 Log in. Role: Registered User, Train Manager. Use case: UC-001. Authenticates users by email and password and shows an error message when the details are incorrect.}\label{fig:ui-03}
+\end{figure}
+\clearpage
+\subsection{Registered User}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{figures/ui/ui-04.pdf}
+\caption[UI-04 Home: plan journey]{UI-04 Home: plan journey. Role: Registered User. Use case: UC-002. Selects the origin and destination with station suggestions, and offers popular routes and recent saved journeys.}\label{fig:ui-04}
+\end{figure}
+\clearpage
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{figures/ui/ui-05.pdf}
+\caption[UI-05 Home: expanded sidebar]{UI-05 Home: expanded sidebar. Role: Registered User. Use case: UC-002. Shows the sidebar expanded on hover, with the navigation labels visible.}\label{fig:ui-05}
+\end{figure}
+\clearpage
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{figures/ui/ui-06.pdf}
+\caption[UI-06 Route options]{UI-06 Route options. Role: Guest, Registered User. Use case: UC-002. Compares the available routes by duration, line changes and walking, with the recommended route shown first.}\label{fig:ui-06}
+\end{figure}
+\clearpage
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{figures/ui/ui-07.pdf}
+\caption[UI-07 Directions and interchange guidance]{UI-07 Directions and interchange guidance. Role: Guest, Registered User. Use case: UC-002, UC-005. Lists the journey step by step, with guidance at the interchange, notices on the route, and options to save or start the journey.}\label{fig:ui-07}
+\end{figure}
+\clearpage
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{figures/ui/ui-08.pdf}
+\caption[UI-08 Journey map]{UI-08 Journey map. Role: Registered User. Use case: UC-002. Shows the route, the current position and the scheduled train markers, and allows the current station to be chosen manually.}\label{fig:ui-08}
+\end{figure}
+\clearpage
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{figures/ui/ui-09.pdf}
+\caption[UI-09 AI Journey Assistant]{UI-09 AI Journey Assistant. Role: Registered User. Use case: UC-003. Accepts journey questions in everyday language, shows the suggested route and allows a reply to be flagged.}\label{fig:ui-09}
+\end{figure}
+\clearpage
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{figures/ui/ui-10.pdf}
+\caption[UI-10 Saved journeys]{UI-10 Saved journeys. Role: Registered User. Use case: UC-004. Organises saved journeys into folders, with actions to move, rename or delete them.}\label{fig:ui-10}
+\end{figure}
+\clearpage
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{figures/ui/ui-11.pdf}
+\caption[UI-11 Station notices]{UI-11 Station notices. Role: Registered User. Use case: UC-005. Lists the current station notices with their status and active period.}\label{fig:ui-11}
+\end{figure}
+\clearpage
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{figures/ui/ui-12.pdf}
+\caption[UI-12 Station forum]{UI-12 Station forum. Role: Registered User. Use case: UC-006. Shows the notes for a selected station and lets users post, edit and delete their own notes.}\label{fig:ui-12}
+\end{figure}
+\clearpage
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{figures/ui/ui-13.pdf}
+\caption[UI-13 Profile]{UI-13 Profile. Role: Registered User. Use case: UC-001. Updates account details and language, and provides account deletion.}\label{fig:ui-13}
+\end{figure}
+\clearpage
+\subsection{Train Manager}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{figures/ui/ui-14.pdf}
+\caption[UI-14 Manage station notices]{UI-14 Manage station notices. Role: Train Manager. Use case: UC-005. Creates, edits and deletes station notices, with validation of required fields and dates.}\label{fig:ui-14}
+\end{figure}
+\clearpage
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{figures/ui/ui-15.pdf}
+\caption[UI-15 Forum moderation]{UI-15 Forum moderation. Role: Train Manager. Use case: UC-006. Reviews station notes and removes inappropriate ones.}\label{fig:ui-15}
+\end{figure}
+\clearpage
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{figures/ui/ui-16.pdf}
+\caption[UI-16 Flagged AI conversations]{UI-16 Flagged AI conversations. Role: Train Manager. Use case: UC-003. Reviews flagged questions and answers, then marks them as reviewed, takes no action or deletes them.}\label{fig:ui-16}
+\end{figure}
+\clearpage
+\subsection{Shared Components and States}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{figures/ui/ui-00.pdf}
+\caption[UI-00 Sidebar component and colour palette]{UI-00 Sidebar component and colour palette. Role: All roles. Use case: --. The shared design elements: the sidebar in its collapsed and expanded states, the colour palette, buttons and input field.}\label{fig:ui-00}
+\end{figure}
+\clearpage
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{figures/ui/ui-17.pdf}
+\caption[UI-17 Dialogs and states]{UI-17 Dialogs and states. Role: All roles. Use case: UC-001 to UC-006. Collects the confirmation dialogs, error messages and empty states used across the screens.}\label{fig:ui-17}
+\end{figure}
+\clearpage
+\end{landscape}
