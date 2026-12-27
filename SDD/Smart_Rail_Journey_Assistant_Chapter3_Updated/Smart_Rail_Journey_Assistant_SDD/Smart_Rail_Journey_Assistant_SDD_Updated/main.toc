@@ -17,7 +17,7 @@
 \contentsline {section}{\numberline {3.1}Data Storage Overview}{10}{section.3.1}%
 \contentsline {section}{\numberline {3.2}Database Normalization}{10}{section.3.2}%
 \contentsline {subsection}{\numberline {3.2.1}Unnormalized Form (UNF)}{10}{subsection.3.2.1}%
-\contentsline {paragraph}{Table 1: Route records in UNF.}{10}{paragraph*.11}%
+\contentsline {paragraph}{Table 1: Route records in UNF.}{11}{paragraph*.11}%
 \contentsline {paragraph}{Table 2: Station and line records in UNF.}{11}{paragraph*.12}%
 \contentsline {paragraph}{Table 3: Saved journey records in UNF.}{11}{paragraph*.13}%
 \contentsline {paragraph}{Table 4: Journey session records in UNF.}{12}{paragraph*.14}%
@@ -34,16 +34,16 @@
 \contentsline {subsection}{\numberline {3.2.4}Third Normal Form (3NF)}{17}{subsection.3.2.4}%
 \contentsline {section}{\numberline {3.3}Entity Relationship Diagram (ERD)}{18}{section.3.3}%
 \contentsline {section}{\numberline {3.4}Data Dictionary}{18}{section.3.4}%
-\contentsline {chapter}{\numberline {4}UI/UX Design}{25}{chapter.4}%
-\contentsline {section}{\numberline {4.1}User Interface Overview}{25}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Screen Designs by User Role}{25}{section.4.2}%
-\contentsline {subsection}{\numberline {4.2.1}Guest and Account Access}{27}{subsection.4.2.1}%
-\contentsline {subsection}{\numberline {4.2.2}Registered User}{30}{subsection.4.2.2}%
-\contentsline {subsection}{\numberline {4.2.3}Train Manager}{40}{subsection.4.2.3}%
-\contentsline {subsection}{\numberline {4.2.4}Shared Components and States}{43}{subsection.4.2.4}%
-\contentsline {section}{\numberline {4.3}Screen Objects, Actions, and Validation}{45}{section.4.3}%
-\contentsline {section}{\numberline {4.4}User Interaction and Navigation}{45}{section.4.4}%
-\contentsline {chapter}{\numberline {5}Conclusion}{47}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Design Summary}{47}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Implementation Readiness and Outstanding Design Considerations}{47}{section.5.2}%
-\contentsline {chapter}{Appendix \numberline {A}Design Traceability Matrix}{49}{appendix.1.A}%
+\contentsline {chapter}{\numberline {4}UI/UX Design}{24}{chapter.4}%
+\contentsline {section}{\numberline {4.1}User Interface Overview}{24}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Screen Designs by User Role}{24}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Guest and Account Access}{26}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Registered User}{29}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Train Manager}{39}{subsection.4.2.3}%
+\contentsline {subsection}{\numberline {4.2.4}Shared Components and States}{42}{subsection.4.2.4}%
+\contentsline {section}{\numberline {4.3}Screen Objects, Actions, and Validation}{44}{section.4.3}%
+\contentsline {section}{\numberline {4.4}User Interaction and Navigation}{44}{section.4.4}%
+\contentsline {chapter}{\numberline {5}Conclusion}{46}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Design Summary}{46}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Implementation Readiness and Outstanding Design Considerations}{46}{section.5.2}%
+\contentsline {chapter}{Appendix \numberline {A}Design Traceability Matrix}{48}{appendix.1.A}%

@@ -9,7 +9,6 @@
 \@writefile{toc}{\contentsline {section}{\numberline {3.2}Database Normalization}{10}{section.3.2}\protected@file@percent }
 \newlabel{sec:normalization}{{3.2}{10}{Database Normalization}{section.3.2}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.2.1}Unnormalized Form (UNF)}{10}{subsection.3.2.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Table 1: Route records in UNF.}{10}{paragraph*.11}\protected@file@percent }
 \gdef \LT@iii {\LT@entry 
     {1}{107.7042pt}\LT@entry 
     {1}{321.66948pt}}
@@ -23,6 +22,7 @@
 \gdef \LT@v {\LT@entry 
     {1}{103.15425pt}\LT@entry 
     {1}{321.66948pt}}
+\@writefile{toc}{\contentsline {paragraph}{Table 1: Route records in UNF.}{11}{paragraph*.11}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Table 2: Station and line records in UNF.}{11}{paragraph*.12}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Table 3: Saved journey records in UNF.}{11}{paragraph*.13}\protected@file@percent }
 \gdef \LT@vi {\LT@entry 
@@ -158,8 +158,8 @@
     {1}{176.99498pt}}
 \@writefile{lof}{\contentsline {figure}{\numberline {3.1}{\ignorespaces Proposed Crow's Foot ERD for the Smart Rail Journey Assistant.}}{19}{figure.caption.23}\protected@file@percent }
 \newlabel{fig:erd}{{3.1}{19}{Proposed Crow's Foot ERD for the Smart Rail Journey Assistant}{figure.caption.23}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {3.17}{\ignorespaces Account}}{19}{table.3.17}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {3.18}{\ignorespaces RegisteredUser}}{19}{table.3.18}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3.17}{\ignorespaces RegisteredUser}}{19}{table.3.17}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3.18}{\ignorespaces TrainManager}}{19}{table.3.18}\protected@file@percent }
 \gdef \LT@xxi {\LT@entry 
     {1}{108.7042pt}\LT@entry 
     {1}{85.39066pt}\LT@entry 
@@ -180,16 +180,15 @@
     {1}{85.39066pt}\LT@entry 
     {1}{71.73389pt}\LT@entry 
     {1}{176.99498pt}}
+\@writefile{lot}{\contentsline {table}{\numberline {3.19}{\ignorespaces Station}}{20}{table.3.19}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3.20}{\ignorespaces Line}}{20}{table.3.20}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3.21}{\ignorespaces StationLine}}{20}{table.3.21}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3.22}{\ignorespaces Route}}{20}{table.3.22}\protected@file@percent }
 \gdef \LT@xxv {\LT@entry 
     {1}{108.7042pt}\LT@entry 
     {1}{85.39066pt}\LT@entry 
     {1}{71.73389pt}\LT@entry 
     {1}{176.99498pt}}
-\@writefile{lot}{\contentsline {table}{\numberline {3.19}{\ignorespaces TrainManager}}{20}{table.3.19}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {3.20}{\ignorespaces Station}}{20}{table.3.20}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {3.21}{\ignorespaces Line}}{20}{table.3.21}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {3.22}{\ignorespaces StationLine}}{20}{table.3.22}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {3.23}{\ignorespaces Route}}{20}{table.3.23}\protected@file@percent }
 \gdef \LT@xxvi {\LT@entry 
     {1}{108.7042pt}\LT@entry 
     {1}{85.39066pt}\LT@entry 
@@ -200,8 +199,9 @@
     {1}{85.39066pt}\LT@entry 
     {1}{71.73389pt}\LT@entry 
     {1}{176.99498pt}}
-\@writefile{lot}{\contentsline {table}{\numberline {3.24}{\ignorespaces InterchangeLine}}{21}{table.3.24}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {3.25}{\ignorespaces JourneySession}}{21}{table.3.25}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3.23}{\ignorespaces InterchangeLine}}{21}{table.3.23}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3.24}{\ignorespaces JourneySession}}{21}{table.3.24}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3.25}{\ignorespaces JourneyFolder}}{21}{table.3.25}\protected@file@percent }
 \gdef \LT@xxviii {\LT@entry 
     {1}{108.7042pt}\LT@entry 
     {1}{85.39066pt}\LT@entry 
@@ -217,23 +217,17 @@
     {1}{85.39066pt}\LT@entry 
     {1}{71.73389pt}\LT@entry 
     {1}{176.99498pt}}
-\@writefile{lot}{\contentsline {table}{\numberline {3.26}{\ignorespaces JourneyFolder}}{22}{table.3.26}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {3.27}{\ignorespaces SavedJourney}}{22}{table.3.27}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {3.28}{\ignorespaces StationNotice}}{22}{table.3.28}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3.26}{\ignorespaces SavedJourney}}{22}{table.3.26}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3.27}{\ignorespaces StationNotice}}{22}{table.3.27}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3.28}{\ignorespaces ForumNote}}{22}{table.3.28}\protected@file@percent }
 \gdef \LT@xxxi {\LT@entry 
     {1}{108.7042pt}\LT@entry 
     {1}{85.39066pt}\LT@entry 
     {1}{71.73389pt}\LT@entry 
     {1}{176.99498pt}}
-\gdef \LT@xxxii {\LT@entry 
-    {1}{108.7042pt}\LT@entry 
-    {1}{85.39066pt}\LT@entry 
-    {1}{71.73389pt}\LT@entry 
-    {1}{176.99498pt}}
-\@writefile{lot}{\contentsline {table}{\numberline {3.29}{\ignorespaces ForumNote}}{23}{table.3.29}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {3.30}{\ignorespaces FlaggedConversation}}{23}{table.3.30}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3.29}{\ignorespaces FlaggedConversation}}{23}{table.3.29}\protected@file@percent }
 \@setckpt{chapters/ch3}{
-\setcounter{page}{25}
+\setcounter{page}{24}
 \setcounter{equation}{0}
 \setcounter{enumi}{0}
 \setcounter{enumii}{0}
@@ -249,8 +243,8 @@
 \setcounter{paragraph}{0}
 \setcounter{subparagraph}{0}
 \setcounter{figure}{1}
-\setcounter{table}{30}
-\setcounter{LT@tables}{32}
+\setcounter{table}{29}
+\setcounter{LT@tables}{31}
 \setcounter{LT@chunks}{3}
 \setcounter{NAT@ctr}{0}
 \setcounter{section@level}{0}
