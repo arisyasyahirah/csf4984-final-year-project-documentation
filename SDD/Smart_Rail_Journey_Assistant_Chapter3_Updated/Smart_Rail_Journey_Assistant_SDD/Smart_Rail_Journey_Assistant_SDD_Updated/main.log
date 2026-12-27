@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.16)  27 DEC 2026 12:14
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.16)  27 DEC 2026 12:19
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1242,11 +1242,11 @@ Overfull \hbox (2.57765pt too wide) in paragraph at lines 249--249
  []
 
 [17]
-<Smart_Rail_Organized_ERD.png, id=437, 1166.1969pt x 608.5134pt>
+<Smart_Rail_Organized_ERD.png, id=437, 1184.2644pt x 607.068pt>
 File: Smart_Rail_Organized_ERD.png Graphic file (type png)
 <use Smart_Rail_Organized_ERD.png>
 Package pdftex.def Info: Smart_Rail_Organized_ERD.png  used on input line 267.
-(pdftex.def)             Requested size: 455.24203pt x 237.54211pt.
+(pdftex.def)             Requested size: 455.2475pt x 233.36526pt.
  [18]
 Overfull \hbox (2.90897pt too wide) in paragraph at lines 284--284
 []|\T1/lmr/m/n/10.95 VARCHAR(150)| 
@@ -1662,7 +1662,7 @@ Here is how much of TeX's memory you used:
  1141 hyphenation exceptions out of 8191
  97i,11n,103p,857b,609s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/texlive/2026/texmf-dist/fonts/type1/public/inter/Inter-Bold.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/inter/Inter-Medium.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/inter/Inter-Regular.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/inter/Inter-SemiBold.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx12.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr12.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmri12.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmsy10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt10.pfb>
-Output written on main.pdf (54 pages, 3575334 bytes).
+Output written on main.pdf (54 pages, 3588918 bytes).
 PDF statistics:
  1154 PDF objects out of 1200 (max. 8388607)
  938 compressed objects within 10 object streams
