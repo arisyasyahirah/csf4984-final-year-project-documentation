@@ -1,0 +1,149 @@
+digraph SmartRailERD {
+ graph [layout=neato, splines=ortho, overlap=false, outputorder=edgesfirst,
+        bgcolor="white", pad=0.35, margin=0.1, size="19,11!",
+        ratio=fill, fontname="Arial", fontsize=20, labelloc=t,
+        label="SMART RAIL JOURNEY ASSISTANT — ENTITY RELATIONSHIP DIAGRAM\nPK = Primary Key   FK = Foreign Key   UQ = Unique   NULL = Optional"];
+ node [shape=plain, fontname="Arial", fontsize=10, pin=true];
+ edge [dir=both, color="#263746", penwidth=1.15, fontname="Arial",
+       fontsize=8, arrowtail=tee, arrowhead=ocrow];
+
+ subgraph cluster_accounts {
+  label="ACCOUNT MANAGEMENT"; color="#8795a1"; style="rounded"; penwidth=1.2;
+  Account [pos="576.0,720.0!", label=<
+   <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD BORDER="1" BGCOLOR="#e8edf3"><B>Account</B></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B> userId</TD></TR><TR><TD ALIGN="LEFT">username</TD></TR>
+    <TR><TD ALIGN="LEFT">email (UQ)</TD></TR><TR><TD ALIGN="LEFT">passwordHash</TD></TR>
+    <TR><TD ALIGN="LEFT">createdAt</TD></TR>
+   </TABLE>>];
+  RegisteredUser [pos="576.0,561.6!", label=<
+   <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD BORDER="1" BGCOLOR="#e8edf3"><B>RegisteredUser</B></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK, FK</B> userId</TD></TR>
+   </TABLE>>];
+  TrainManager [pos="309.6,561.6!", label=<
+   <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD BORDER="1" BGCOLOR="#e8edf3"><B>TrainManager</B></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK, FK</B> userId</TD></TR>
+   </TABLE>>];
+ }
+
+ subgraph cluster_community {
+  label="STATION COMMUNITY & MODERATION"; color="#8795a1"; style="rounded"; penwidth=1.2;
+  ForumNote [pos="136.8,367.2!", label=<
+   <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD BORDER="1" BGCOLOR="#f8efe3"><B>ForumNote</B></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B> noteId</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> stationId</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>FK</B> authorId</TD></TR><TR><TD ALIGN="LEFT"><B>FK, NULL</B> managerId</TD></TR>
+    <TR><TD ALIGN="LEFT">content</TD></TR><TR><TD ALIGN="LEFT">createdAt, updatedAt</TD></TR>
+    <TR><TD ALIGN="LEFT">isRemoved</TD></TR>
+   </TABLE>>];
+  StationNotice [pos="136.8,144.0!", label=<
+   <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD BORDER="1" BGCOLOR="#f8efe3"><B>StationNotice</B></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B> noticeId</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> stationId</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>FK</B> managerId</TD></TR><TR><TD ALIGN="LEFT">title, message</TD></TR>
+    <TR><TD ALIGN="LEFT">availabilityStatus</TD></TR><TR><TD ALIGN="LEFT">startAt, endAt</TD></TR>
+   </TABLE>>];
+  FlaggedConversation [pos="374.4,338.4!", label=<
+   <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD BORDER="1" BGCOLOR="#f8efe3"><B>FlaggedConversation</B></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B> conversationId</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> userId</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>FK, NULL</B> managerId</TD></TR><TR><TD ALIGN="LEFT">question, answer</TD></TR>
+    <TR><TD ALIGN="LEFT">askedAt, flagStatus</TD></TR><TR><TD ALIGN="LEFT">flagReason</TD></TR>
+    <TR><TD ALIGN="LEFT">flaggedAt, reviewedAt</TD></TR>
+   </TABLE>>];
+ }
+
+ subgraph cluster_journeys {
+  label="USER JOURNEYS"; color="#8795a1"; style="rounded"; penwidth=1.2;
+  JourneyFolder [pos="590.4,381.6!", label=<
+   <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD BORDER="1" BGCOLOR="#eef3ea"><B>JourneyFolder</B></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B> folderId</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> userId</TD></TR>
+    <TR><TD ALIGN="LEFT">folderName</TD></TR><TR><TD ALIGN="LEFT">createdAt</TD></TR>
+   </TABLE>>];
+  SavedJourney [pos="842.4,367.2!", label=<
+   <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD BORDER="1" BGCOLOR="#eef3ea"><B>SavedJourney</B></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B> journeyId</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> userId</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>FK, NULL</B> folderId</TD></TR><TR><TD ALIGN="LEFT">journeyName</TD></TR>
+    <TR><TD ALIGN="LEFT">routeSummary</TD></TR><TR><TD ALIGN="LEFT">routeData (JSON)</TD></TR>
+    <TR><TD ALIGN="LEFT">savedAt</TD></TR>
+   </TABLE>>];
+  JourneySession [pos="590.4,144.0!", label=<
+   <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD BORDER="1" BGCOLOR="#eef3ea"><B>JourneySession</B></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B> sessionId</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> userId</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>FK</B> routeId</TD></TR><TR><TD ALIGN="LEFT">startedAt, endedAt</TD></TR>
+    <TR><TD ALIGN="LEFT">status</TD></TR>
+   </TABLE>>];
+ }
+
+ subgraph cluster_rail {
+  label="RAILWAY NETWORK & ROUTING"; color="#8795a1"; style="rounded"; penwidth=1.2;
+  Route [pos="993.6,244.8!", label=<
+   <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD BORDER="1" BGCOLOR="#e6f0f5"><B>Route</B></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B> routeId</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> startStationId</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>FK</B> endStationId</TD></TR><TR><TD ALIGN="LEFT">totalDuration</TD></TR>
+    <TR><TD ALIGN="LEFT">totalDistance</TD></TR><TR><TD ALIGN="LEFT">interchangeCount</TD></TR>
+    <TR><TD ALIGN="LEFT">isRecommended</TD></TR>
+   </TABLE>>];
+  InterchangeLine [pos="1238.4,244.8!", label=<
+   <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD BORDER="1" BGCOLOR="#e6f0f5"><B>InterchangeLine</B></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B> segmentId</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> routeId</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>FK</B> lineId</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> boardStationId</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>FK</B> leavingStationId</TD></TR><TR><TD ALIGN="LEFT">sequenceNo (UQ with routeId)</TD></TR>
+    <TR><TD ALIGN="LEFT">sectionDuration</TD></TR>
+   </TABLE>>];
+  Station [pos="957.6,28.8!", label=<
+   <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD BORDER="1" BGCOLOR="#e6f0f5"><B>Station</B></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B> stationId</TD></TR><TR><TD ALIGN="LEFT">stationName</TD></TR>
+    <TR><TD ALIGN="LEFT">latitude, longitude</TD></TR>
+   </TABLE>>];
+  StationLine [pos="1159.2,28.8!", label=<
+   <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD BORDER="1" BGCOLOR="#e6f0f5"><B>StationLine</B></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK, FK</B> stationId</TD></TR><TR><TD ALIGN="LEFT"><B>PK, FK</B> lineId</TD></TR>
+   </TABLE>>];
+  Line [pos="1332.0,28.8!", label=<
+   <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD BORDER="1" BGCOLOR="#e6f0f5"><B>Line</B></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B> lineId</TD></TR><TR><TD ALIGN="LEFT">lineName</TD></TR>
+    <TR><TD ALIGN="LEFT">lineType</TD></TR>
+   </TABLE>>];
+ }
+
+ /* Account inheritance mapping */
+ Account -> RegisteredUser [arrowtail=tee, arrowhead=tee];
+ Account -> TrainManager [arrowtail=tee, arrowhead=tee];
+
+ /* User-owned journey data */
+ RegisteredUser -> JourneyFolder;
+ RegisteredUser -> SavedJourney;
+ JourneyFolder -> SavedJourney [arrowtail=odot, arrowhead=ocrow];
+ RegisteredUser -> JourneySession;
+ Route -> JourneySession;
+
+ /* Station community and administration */
+ Station -> ForumNote;
+ RegisteredUser -> ForumNote;
+ TrainManager -> ForumNote [arrowtail=odot, arrowhead=ocrow];
+ Station -> StationNotice;
+ TrainManager -> StationNotice;
+ RegisteredUser -> FlaggedConversation;
+ TrainManager -> FlaggedConversation [arrowtail=odot, arrowhead=ocrow];
+
+ /* Railway network */
+ Station -> Route [constraint=false];
+ Station -> Route [constraint=false];
+ Route -> InterchangeLine [arrowhead=crow];
+ Line -> InterchangeLine;
+ Station -> InterchangeLine [constraint=false];
+ Station -> InterchangeLine [constraint=false];
+ Station -> StationLine;
+ Line -> StationLine;
+}
